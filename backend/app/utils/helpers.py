@@ -82,7 +82,7 @@ def admin_required():
             if token_ver is not None and token_ver != user.token_version:
                 return api_response(success=False, message="Phiên đăng nhập đã hết hiệu lực do thay đổi bảo mật.", status_code=401)
 
-            if user.role != "admin":
+            if user.role != "admin" and len(user.get_permissions()) == 0:
                 return api_response(success=False, message="Admin privilege required.", status_code=403)
             return fn(*args, **kwargs)
         return decorator

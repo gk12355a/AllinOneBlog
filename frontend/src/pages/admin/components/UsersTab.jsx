@@ -4,19 +4,59 @@ import {
   Search, AlertCircle, CheckCircle2, MoreVertical, 
   Clock, Laptop, Smartphone, Tablet, HelpCircle,
   ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight,
-  Radio, Wifi, Circle, KeyRound, Sparkles, Copy, Check, Eye, EyeOff
+  Radio, Wifi, Circle, KeyRound, Sparkles, Copy, Check, Eye, EyeOff,
+  UserPlus, SlidersHorizontal, X
 } from 'lucide-react';
 import userService from '../../../services/userService';
 import { useApp } from '../../../contexts/AppContext';
 import { getSocket } from '../../../services/socketService';
 import PaginationControl from './PaginationControl';
 
+const ALL_ADMIN_PERMISSIONS = [
+  { key: 'stats', labelVi: 'Thống kê tổng quan', labelEn: 'Overview Stats' },
+  { key: 'posts', labelVi: 'Quản lý bài viết', labelEn: 'Posts Manager' },
+  { key: 'series', labelVi: 'Chuỗi bài / Series', labelEn: 'Series & Roadmaps' },
+  { key: 'videos', labelVi: 'Video Showcase', labelEn: 'Videos' },
+  { key: 'albums', labelVi: 'Albums Nhiếp ảnh', labelEn: 'Albums & Photos' },
+  { key: 'media', labelVi: 'Media & Watermark', labelEn: 'Media & Watermark' },
+  { key: 'profile', labelVi: 'Hồ sơ & Trang chủ', labelEn: 'Profile & Home' },
+  { key: 'projects', labelVi: 'Dự án nổi bật', labelEn: 'Projects' },
+  { key: 'certificates', labelVi: 'Chứng chỉ & Bằng cấp', labelEn: 'Certificates' },
+  { key: 'messages', labelVi: 'Tin nhắn liên hệ', labelEn: 'Messages' },
+  { key: 'users', labelVi: 'Quản lý Người dùng', labelEn: 'User Management' },
+  { key: 'audit-logs', labelVi: 'Nhật ký hoạt động', labelEn: 'Audit Logs' }
+];
+
 export default function UsersTab({ users = [], currentUser, onRefresh }) {
-  const { lang } = useApp();
+  const { lang, showToast } = useApp();
   const [searchTerm, setSearchTerm] = useState('');
   const [roleFilter, setRoleFilter] = useState('all');
   const [statusFilter, setStatusFilter] = useState('all');
   const [onlineFilter, setOnlineFilter] = useState('all'); // 'all' | 'online' | 'offline'
+
+  // Create User Modal State
+  const [createModal, setCreateModal] = useState({
+    isOpen: false,
+    username: '',
+    email: '',
+    display_name: '',
+    password: '',
+    showPassword: true,
+    role: 'user',
+    permissions: [],
+    loading: false,
+    error: ''
+  });
+
+  // Permissions Modal State
+  const [permModal, setPermModal] = useState({
+    isOpen: false,
+    user: null,
+    role: 'user',
+    permissions: [],
+    loading: false,
+    error: ''
+  });
 
   // Phân trang & Tùy chỉnh số dòng hiển thị
   const [currentPage, setCurrentPage] = useState(1);
@@ -268,6 +308,26 @@ export default function UsersTab({ users = [], currentUser, onRefresh }) {
               : 'Manage registered users, assign roles, lock accounts and revoke active sessions instantly.'}
           </p>
         </div>
+
+        <button
+          type="button"
+          onClick={() => setCreateModal({
+            isOpen: true,
+            username: '',
+            email: '',
+            display_name: '',
+            password: '',
+            showPassword: true,
+            role: 'user',
+            permissions: [],
+            loading: false,
+            error: ''
+          })}
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition shrink-0"
+        >
+          <UserPlus className="w-4 h-4" />
+          <span>{lang === 'vi' ? 'Thêm người dùng' : 'Add User'}</span>
+        </button>
       </div>
 
       {/* Filter Toolbar */}
@@ -443,16 +503,34 @@ export default function UsersTab({ users = [], currentUser, onRefresh }) {
                       {/* Hành động */}
                       <td className="py-3.5 px-4 text-right">
                         <div className="flex items-center justify-end gap-1.5">
-                          {/* Đổi vai trò */}
+                          {/* Đổi vai trò & Phân quyền chi tiết */}
                           {!isCurrent && (
-                            <button
-                              type="button"
-                              onClick={() => handleOpenRoleModal(u, u.role === 'admin' ? 'user' : 'admin')}
-                              className="px-2.5 py-1.5 rounded-lg text-xs font-medium border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition"
-                              title={u.role === 'admin' ? 'Hạ quyền xuống User' : 'Thăng cấp lên Admin'}
-                            >
-                              {u.role === 'admin' ? 'Hạ quyền' : 'Lên Admin'}
-                            </button>
+                            <>
+                              <button
+                                type="button"
+                                onClick={() => setPermModal({
+                                  isOpen: true,
+                                  user: u,
+                                  role: u.role || 'user',
+                                  permissions: Array.isArray(u.permissions) ? u.permissions : [],
+                                  loading: false,
+                                  error: ''
+                                })}
+                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-indigo-200 dark:border-indigo-800/60 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 transition"
+                                title={lang === 'vi' ? 'Phân quyền chi tiết (Admin / User / Từng mục)' : 'Manage Permissions'}
+                              >
+                                <SlidersHorizontal className="w-3.5 h-3.5" />
+                                <span>{lang === 'vi' ? 'Phân quyền' : 'Permissions'}</span>
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleOpenRoleModal(u, u.role === 'admin' ? 'user' : 'admin')}
+                                className="px-2.5 py-1.5 rounded-lg text-xs font-medium border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition"
+                                title={u.role === 'admin' ? 'Hạ quyền xuống User' : 'Thăng cấp lên Admin'}
+                              >
+                                {u.role === 'admin' ? 'Hạ quyền' : 'Lên Admin'}
+                              </button>
+                            </>
                           )}
 
                           {/* Reset Mật khẩu */}
@@ -703,6 +781,296 @@ export default function UsersTab({ users = [], currentUser, onRefresh }) {
                 className="px-4 py-2 rounded-xl text-xs font-semibold bg-amber-600 hover:bg-amber-700 text-white shadow-lg shadow-amber-600/20 disabled:opacity-50"
               >
                 {resetModal.loading ? 'Đang đặt lại...' : 'Xác nhận đặt lại'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Modal Tạo Người Dùng Mới + Phân Quyền */}
+      {createModal.isOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+          <div className="bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 w-full max-w-xl max-h-[90vh] overflow-y-auto shadow-2xl p-6 space-y-4">
+            <div className="flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800 pb-3">
+              <h3 className="text-base font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
+                <UserPlus className="w-5 h-5 text-indigo-600" />
+                <span>{lang === 'vi' ? 'Thêm Người Dùng Mới' : 'Create New User'}</span>
+              </h3>
+              <button
+                type="button"
+                onClick={() => setCreateModal((prev) => ({ ...prev, isOpen: false }))}
+                className="p-1.5 rounded-lg text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {createModal.error && (
+              <div className="p-3 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900/50 text-xs text-red-600 dark:text-red-400">
+                {createModal.error}
+              </div>
+            )}
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div>
+                <label className="block font-semibold text-zinc-600 dark:text-zinc-400 mb-1">Tên đăng nhập *</label>
+                <input
+                  type="text"
+                  value={createModal.username}
+                  onChange={(e) => setCreateModal({ ...createModal, username: e.target.value })}
+                  placeholder="vd: editor_kien"
+                  className="w-full px-3 py-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                />
+              </div>
+              <div>
+                <label className="block font-semibold text-zinc-600 dark:text-zinc-400 mb-1">Email *</label>
+                <input
+                  type="email"
+                  value={createModal.email}
+                  onChange={(e) => setCreateModal({ ...createModal, email: e.target.value })}
+                  placeholder="user@domain.com"
+                  className="w-full px-3 py-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                />
+              </div>
+              <div>
+                <label className="block font-semibold text-zinc-600 dark:text-zinc-400 mb-1">Tên hiển thị</label>
+                <input
+                  type="text"
+                  value={createModal.display_name}
+                  onChange={(e) => setCreateModal({ ...createModal, display_name: e.target.value })}
+                  placeholder="Nguyễn Văn A"
+                  className="w-full px-3 py-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                />
+              </div>
+              <div>
+                <label className="block font-semibold text-zinc-600 dark:text-zinc-400 mb-1">Mật khẩu *</label>
+                <div className="relative">
+                  <input
+                    type={createModal.showPassword ? 'text' : 'password'}
+                    value={createModal.password}
+                    onChange={(e) => setCreateModal({ ...createModal, password: e.target.value })}
+                    placeholder="Tối thiểu 6 ký tự"
+                    className="w-full pl-3 pr-9 py-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setCreateModal((p) => ({ ...p, showPassword: !p.showPassword }))}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400"
+                  >
+                    {createModal.showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Chọn nhanh vai trò */}
+            <div className="space-y-2 pt-2 border-t border-zinc-100 dark:border-zinc-800 text-xs">
+              <div className="font-semibold text-zinc-700 dark:text-zinc-300">Vai trò & Mẫu phân quyền nhanh:</div>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => setCreateModal((p) => ({ ...p, role: 'admin', permissions: ALL_ADMIN_PERMISSIONS.map((x) => x.key) }))}
+                  className={`px-3 py-1.5 rounded-xl font-semibold border transition ${
+                    createModal.role === 'admin'
+                      ? 'bg-indigo-600 text-white border-indigo-600'
+                      : 'border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300'
+                  }`}
+                >
+                  Admin (Toàn quyền)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCreateModal((p) => ({ ...p, role: 'user', permissions: [] }))}
+                  className={`px-3 py-1.5 rounded-xl font-semibold border transition ${
+                    createModal.role === 'user' && createModal.permissions.length === 0
+                      ? 'bg-zinc-800 text-white dark:bg-zinc-200 dark:text-zinc-900 border-zinc-800'
+                      : 'border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300'
+                  }`}
+                >
+                  User thường (Không có quyền Admin)
+                </button>
+              </div>
+
+              <div className="font-semibold text-zinc-700 dark:text-zinc-300 pt-2">Hoặc tích chọn từng quyền riêng lẻ:</div>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                {ALL_ADMIN_PERMISSIONS.map((perm) => {
+                  const checked = createModal.role === 'admin' || createModal.permissions.includes(perm.key);
+                  return (
+                    <label
+                      key={perm.key}
+                      className="flex items-center gap-2 p-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-950/60 cursor-pointer hover:border-indigo-400 transition"
+                    >
+                      <input
+                        type="checkbox"
+                        checked={checked}
+                        disabled={createModal.role === 'admin'}
+                        onChange={(e) => {
+                          const next = e.target.checked
+                            ? [...createModal.permissions, perm.key]
+                            : createModal.permissions.filter((k) => k !== perm.key);
+                          setCreateModal((p) => ({ ...p, role: 'user', permissions: next }));
+                        }}
+                        className="accent-indigo-600 rounded"
+                      />
+                      <span className="truncate">{lang === 'vi' ? perm.labelVi : perm.labelEn}</span>
+                    </label>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="flex justify-end gap-2 pt-3 border-t border-zinc-100 dark:border-zinc-800">
+              <button
+                type="button"
+                onClick={() => setCreateModal((p) => ({ ...p, isOpen: false }))}
+                className="px-3.5 py-1.5 rounded-xl text-xs font-medium text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+              >
+                Hủy bỏ
+              </button>
+              <button
+                type="button"
+                disabled={createModal.loading}
+                onClick={async () => {
+                  setCreateModal((p) => ({ ...p, loading: true, error: '' }));
+                  try {
+                    await userService.createAdminUser({
+                      username: createModal.username,
+                      email: createModal.email,
+                      display_name: createModal.display_name,
+                      password: createModal.password,
+                      role: createModal.role,
+                      permissions: createModal.permissions
+                    });
+                    showToast?.(lang === 'vi' ? 'Đã tạo tài khoản thành công!' : 'User created!');
+                    setCreateModal((p) => ({ ...p, isOpen: false, loading: false }));
+                    onRefresh?.();
+                  } catch (err) {
+                    setCreateModal((p) => ({
+                      ...p,
+                      loading: false,
+                      error: err.response?.data?.message || err.message || 'Lỗi tạo tài khoản'
+                    }));
+                  }
+                }}
+                className="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm disabled:opacity-50"
+              >
+                {createModal.loading ? 'Đang tạo...' : 'Tạo tài khoản'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Modal Phân Quyền Chi Tiết Cho Tài Khoản Hiện Có */}
+      {permModal.isOpen && permModal.user && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+          <div className="bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 w-full max-w-xl max-h-[90vh] overflow-y-auto shadow-2xl p-6 space-y-4">
+            <div className="flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800 pb-3">
+              <h3 className="text-base font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
+                <SlidersHorizontal className="w-5 h-5 text-indigo-600" />
+                <span>Phân quyền cho @{permModal.user.username}</span>
+              </h3>
+              <button
+                type="button"
+                onClick={() => setPermModal((p) => ({ ...p, isOpen: false }))}
+                className="p-1.5 rounded-lg text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {permModal.error && (
+              <div className="p-3 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900/50 text-xs text-red-600 dark:text-red-400">
+                {permModal.error}
+              </div>
+            )}
+
+            <div className="space-y-3 text-xs">
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => setPermModal((p) => ({ ...p, role: 'admin', permissions: ALL_ADMIN_PERMISSIONS.map((x) => x.key) }))}
+                  className={`px-3 py-1.5 rounded-xl font-semibold border transition ${
+                    permModal.role === 'admin'
+                      ? 'bg-indigo-600 text-white border-indigo-600'
+                      : 'border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300'
+                  }`}
+                >
+                  Admin (Toàn quyền)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPermModal((p) => ({ ...p, role: 'user', permissions: [] }))}
+                  className={`px-3 py-1.5 rounded-xl font-semibold border transition ${
+                    permModal.role === 'user' && permModal.permissions.length === 0
+                      ? 'bg-zinc-800 text-white dark:bg-zinc-200 dark:text-zinc-900 border-zinc-800'
+                      : 'border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300'
+                  }`}
+                >
+                  User thường (Thu hồi quyền Admin)
+                </button>
+              </div>
+
+              <div className="font-semibold text-zinc-700 dark:text-zinc-300 pt-1">Tích chọn từng quyền riêng lẻ:</div>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                {ALL_ADMIN_PERMISSIONS.map((perm) => {
+                  const checked = permModal.role === 'admin' || permModal.permissions.includes(perm.key);
+                  return (
+                    <label
+                      key={perm.key}
+                      className="flex items-center gap-2 p-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-950/60 cursor-pointer hover:border-indigo-400 transition"
+                    >
+                      <input
+                        type="checkbox"
+                        checked={checked}
+                        disabled={permModal.role === 'admin'}
+                        onChange={(e) => {
+                          const next = e.target.checked
+                            ? [...permModal.permissions, perm.key]
+                            : permModal.permissions.filter((k) => k !== perm.key);
+                          setPermModal((p) => ({ ...p, role: 'user', permissions: next }));
+                        }}
+                        className="accent-indigo-600 rounded"
+                      />
+                      <span className="truncate">{lang === 'vi' ? perm.labelVi : perm.labelEn}</span>
+                    </label>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="flex justify-end gap-2 pt-3 border-t border-zinc-100 dark:border-zinc-800">
+              <button
+                type="button"
+                onClick={() => setPermModal((p) => ({ ...p, isOpen: false }))}
+                className="px-3.5 py-1.5 rounded-xl text-xs font-medium text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+              >
+                Hủy bỏ
+              </button>
+              <button
+                type="button"
+                disabled={permModal.loading}
+                onClick={async () => {
+                  setPermModal((p) => ({ ...p, loading: true, error: '' }));
+                  try {
+                    await userService.updateUserPermissions(permModal.user.id, {
+                      role: permModal.role,
+                      permissions: permModal.permissions
+                    });
+                    showToast?.(lang === 'vi' ? 'Đã cập nhật phân quyền!' : 'Permissions updated!');
+                    setPermModal((p) => ({ ...p, isOpen: false, loading: false }));
+                    onRefresh?.();
+                  } catch (err) {
+                    setPermModal((p) => ({
+                      ...p,
+                      loading: false,
+                      error: err.response?.data?.message || err.message || 'Lỗi cập nhật phân quyền'
+                    }));
+                  }
+                }}
+                className="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm disabled:opacity-50"
+              >
+                {permModal.loading ? 'Đang lưu...' : 'Lưu phân quyền'}
               </button>
             </div>
           </div>

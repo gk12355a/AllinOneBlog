@@ -49,6 +49,119 @@ def get_users():
 
     return api_response(success=True, data=user_dicts, meta={"online_user_ids": online_ids})
 
+
+@admin_users_bp.route("/admin/users", methods=["POST"])
+@admin_required()
+def create_admin_user():
+    """Admin tạo mới tài khoản người dùng kèm vai trò và danh sách quyền chi tiết."""
+    current_admin_id = int(get_jwt_identity())
+    admin_claims = get_jwt()
+    admin_username = admin_claims.get("username", "admin")
+
+    data = request.get_json() or {}
+    username = (data.get("username") or "").strip()
+    email = (data.get("email") or "").strip()
+    password = data.get("password") or ""
+    display_name = (data.get("display_name") or "").strip()
+    role = (data.get("role") or "user").strip().lower()
+    permissions = data.get("permissions") or []
+
+    if not username or not email or not password:
+        return api_response(success=False, message="Vui lòng nhập đầy đủ Tên đăng nhập, Email và Mật khẩu.", status_code=400)
+    if len(password) < 6:
+        return api_response(success=False, message="Mật khẩu phải có ít nhất 6 ký tự.", status_code=400)
+    if role not in ["admin", "user"]:
+        return api_response(success=False, message="Vai trò không hợp lệ.", status_code=400)
+
+    if User.query.filter_by(username=username).first():
+        return api_response(success=False, message="Tên đăng nhập đã tồn tại.", status_code=400)
+    if User.query.filter_by(email=email).first():
+        return api_response(success=False, message="Email đã được sử dụng.", status_code=400)
+
+    new_user = User(
+        username=username,
+        email=email,
+        display_name=display_name or username,
+        role=role
+    )
+    new_user.set_password(password)
+    if isinstance(permissions, list):
+        new_user.set_permissions(permissions)
+
+    db.session.add(new_user)
+    db.session.commit()
+
+    AuditService.log(
+        action=f"Tạo tài khoản mới @{new_user.username} ({role})",
+        feature="Quản trị người dùng",
+        status="success",
+        user_id=current_admin_id,
+        username=admin_username,
+        target_type="user",
+        target_id=str(new_user.id),
+        target_name=new_user.username,
+        details={"role": role, "permissions": new_user.get_permissions()},
+        req=request
+    )
+
+    return api_response(
+        success=True,
+        data=new_user.to_dict(),
+        message=f"Đã tạo tài khoản @{new_user.username} thành công.",
+        status_code=201
+    )
+
+
+@admin_users_bp.route("/admin/users/<int:user_id>/permissions", methods=["PUT"])
+@admin_required()
+def update_user_permissions(user_id: int):
+    """Cập nhật vai trò (admin/user) và danh sách quyền chi tiết cho người dùng."""
+    current_admin_id = int(get_jwt_identity())
+    admin_claims = get_jwt()
+    admin_username = admin_claims.get("username", "admin")
+
+    target_user = User.query.get(user_id)
+    if not target_user:
+        return api_response(success=False, message="Người dùng không tồn tại.", status_code=404)
+
+    data = request.get_json() or {}
+    new_role = (data.get("role") or target_user.role).strip().lower()
+    if new_role not in ["admin", "user"]:
+        return api_response(success=False, message="Vai trò không hợp lệ.", status_code=400)
+
+    if target_user.id == current_admin_id and new_role != "admin":
+        return api_response(success=False, message="Bạn không thể tự hạ quyền Quản trị viên của chính mình.", status_code=403)
+
+    if target_user.role == "admin" and new_role != "admin":
+        active_admins_count = User.query.filter_by(role="admin", is_active=True).count()
+        if active_admins_count <= 1:
+            return api_response(success=False, message="Hệ thống phải có ít nhất một Quản trị viên đang hoạt động.", status_code=403)
+
+    target_user.role = new_role
+    if "permissions" in data and isinstance(data["permissions"], list):
+        target_user.set_permissions(data["permissions"])
+
+    db.session.commit()
+
+    AuditService.log(
+        action=f"Cập nhật phân quyền cho @{target_user.username}",
+        feature="Quản trị người dùng",
+        status="success",
+        user_id=current_admin_id,
+        username=admin_username,
+        target_type="user",
+        target_id=str(target_user.id),
+        target_name=target_user.username,
+        details={"role": new_role, "permissions": target_user.get_permissions()},
+        req=request
+    )
+
+    return api_response(
+        success=True,
+        data=target_user.to_dict(),
+        message=f"Đã cập nhật phân quyền cho @{target_user.username}."
+    )
+
 @admin_users_bp.route("/admin/users/<int:user_id>/status", methods=["PUT"])
 @admin_required()
 def update_user_status(user_id: int):

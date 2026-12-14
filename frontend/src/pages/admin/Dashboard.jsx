@@ -94,7 +94,8 @@ export default function AdminDashboard() {
   };
 
   useEffect(() => {
-    if (!user || user.role !== 'admin') {
+    const hasAdminAccess = user && (user.role === 'admin' || (Array.isArray(user.permissions) && user.permissions.length > 0));
+    if (!hasAdminAccess) {
       navigate('/login?redirect=/admin');
       return;
     }
@@ -152,8 +153,11 @@ export default function AdminDashboard() {
   const unreadMessagesCount = messages.filter((m) => !m.is_read).length;
   const lockedUsersCount = usersList.filter((u) => !u.is_active || u.is_locked).length;
 
-  // Cấu hình Menu phân nhóm chuẩn Enterprise (Content, Portfolio, Community, System)
-  const NAV_GROUPS = [
+  const isFullAdmin = user?.role === 'admin';
+  const userPermissions = Array.isArray(user?.permissions) ? user.permissions : [];
+
+  // Cấu hình Menu phân nhóm chuẩn Enterprise (lọc theo quyền nếu không phải Full Admin)
+  const RAW_NAV_GROUPS = [
     {
       groupKey: 'overview',
       groupLabelVi: 'TỔNG QUAN',
@@ -214,6 +218,11 @@ export default function AdminDashboard() {
       ]
     }
   ];
+
+  const NAV_GROUPS = RAW_NAV_GROUPS.map((group) => ({
+    ...group,
+    items: group.items.filter((item) => isFullAdmin || userPermissions.includes(item.key))
+  })).filter((group) => group.items.length > 0);
 
   if (loading) {
     return (

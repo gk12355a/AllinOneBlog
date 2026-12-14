@@ -10,7 +10,9 @@ export default function ProtectedRoute({ allowedRoles = ['admin'] }) {
     return <Navigate to={`/login?redirect=${encodeURIComponent(location.pathname)}`} replace />;
   }
 
-  if (allowedRoles.length > 0 && !allowedRoles.includes(user.role)) {
+  const hasDelegatedAdmin = allowedRoles.includes('admin') && Array.isArray(user.permissions) && user.permissions.length > 0;
+
+  if (allowedRoles.length > 0 && !allowedRoles.includes(user.role) && !hasDelegatedAdmin) {
     return <Navigate to="/" replace />;
   }
 
