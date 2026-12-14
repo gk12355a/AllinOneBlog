@@ -69,6 +69,12 @@ def create_app(config_class=Config):
                 if "permissions_json" not in cols:
                     db.session.execute(text("ALTER TABLE users ADD COLUMN permissions_json TEXT DEFAULT '[]'"))
                     db.session.commit()
+                if "is_deleted" not in cols:
+                    db.session.execute(text("ALTER TABLE users ADD COLUMN is_deleted BOOLEAN DEFAULT 0 NOT NULL"))
+                    db.session.commit()
+                if "deleted_at" not in cols:
+                    db.session.execute(text("ALTER TABLE users ADD COLUMN deleted_at DATETIME"))
+                    db.session.commit()
             except Exception:
                 db.session.rollback()
             from app.models import User

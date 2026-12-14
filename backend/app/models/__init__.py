@@ -26,6 +26,8 @@ class User(db.Model):
 
     # Quản lý trạng thái, bảo mật & khóa tài khoản
     is_active = db.Column(db.Boolean, default=True, nullable=False)
+    is_deleted = db.Column(db.Boolean, default=False, nullable=False)
+    deleted_at = db.Column(db.DateTime, nullable=True)
     disabled_reason = db.Column(db.String(255), default="")
     disabled_by = db.Column(db.String(80), default="")
     disabled_at = db.Column(db.DateTime, nullable=True)
