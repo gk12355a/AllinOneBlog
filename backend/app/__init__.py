@@ -45,6 +45,7 @@ def create_app(config_class=Config):
     from app.routes.admin_users import admin_users_bp
     from app.routes.notifications import notifications_bp
     from app.routes.system import system_bp
+    from app.routes.mcp import mcp_bp
 
     app.register_blueprint(auth_bp, url_prefix="/api/auth")
     app.register_blueprint(profile_bp, url_prefix="/api")
@@ -56,6 +57,7 @@ def create_app(config_class=Config):
     app.register_blueprint(admin_users_bp, url_prefix="/api")
     app.register_blueprint(notifications_bp, url_prefix="/api")
     app.register_blueprint(system_bp, url_prefix="")
+    app.register_blueprint(mcp_bp, url_prefix="")
 
     # Tự động tạo bảng & tài khoản admin/demo mặc định nếu database trống (cho deploy Render)
     with app.app_context():
