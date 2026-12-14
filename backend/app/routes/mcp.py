@@ -5,7 +5,10 @@ from datetime import datetime
 from flask import Blueprint, request, jsonify
 from flask_jwt_extended import get_jwt_identity, get_jwt, jwt_required
 from app.extensions import db
-from app.models import Post, Series, Project, Certificate, User, Message, McpToken
+from app.models import (
+    Post, Series, Project, Certificate, User, Message, McpToken,
+    Album, Video, Profile, SavedPost, ReadingHistory, AuditLog
+)
 from app.services.audit_service import AuditService
 from app.utils.helpers import generate_slug, admin_required, api_response
 
@@ -132,6 +135,121 @@ MCP_TOOLS = [
         "name": "get_blog_stats",
         "description": "Lấy thống kê tổng quan của blog (số bài viết, lượt xem, người dùng, tin nhắn).",
         "inputSchema": {"type": "object", "properties": {}}
+    },
+    {
+        "name": "list_albums",
+        "description": "Liệt kê tất cả các Albums nhiếp ảnh và số lượng ảnh.",
+        "inputSchema": {"type": "object", "properties": {}}
+    },
+    {
+        "name": "list_videos",
+        "description": "Liệt kê tất cả các Video Showcase trên blog.",
+        "inputSchema": {"type": "object", "properties": {}}
+    },
+    {
+        "name": "get_profile",
+        "description": "Xem thông tin hồ sơ cá nhân (Portfolio Profile, kỹ năng, liên hệ).",
+        "inputSchema": {"type": "object", "properties": {}}
+    },
+    {
+        "name": "my_bookmarks",
+        "description": "Xem danh sách bài viết đã lưu (Bookmarks) của tài khoản sở hữu token.",
+        "inputSchema": {"type": "object", "properties": {}}
+    },
+    {
+        "name": "toggle_bookmark",
+        "description": "Lưu hoặc bỏ lưu một bài viết vào Bookmarks của tài khoản.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"post_id": {"type": "integer"}},
+            "required": ["post_id"]
+        }
+    },
+    {
+        "name": "delete_post",
+        "description": "Xóa một bài viết theo ID (yêu cầu quyền 'posts' hoặc Admin).",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"post_id": {"type": "integer"}},
+            "required": ["post_id"]
+        }
+    },
+    {
+        "name": "create_album",
+        "description": "Tạo Album ảnh mới (yêu cầu quyền 'albums' hoặc Admin).",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "title": {"type": "string"},
+                "description": {"type": "string"},
+                "cover_image": {"type": "string"}
+            },
+            "required": ["title"]
+        }
+    },
+    {
+        "name": "create_video",
+        "description": "Thêm Video Showcase mới (yêu cầu quyền 'videos' hoặc Admin).",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "title": {"type": "string"},
+                "video_url": {"type": "string"},
+                "description": {"type": "string"}
+            },
+            "required": ["title", "video_url"]
+        }
+    },
+    {
+        "name": "create_project",
+        "description": "Thêm Dự án nổi bật mới vào Portfolio (yêu cầu quyền 'projects' hoặc Admin).",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "title": {"type": "string"},
+                "description": {"type": "string"},
+                "tech_stack": {"type": "string"},
+                "demo_link": {"type": "string"},
+                "github_link": {"type": "string"}
+            },
+            "required": ["title"]
+        }
+    },
+    {
+        "name": "create_certificate",
+        "description": "Thêm Chứng chỉ / Bằng cấp mới (yêu cầu quyền 'certificates' hoặc Admin).",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "title": {"type": "string"},
+                "issuer": {"type": "string"},
+                "issue_date": {"type": "string"},
+                "credential_id": {"type": "string"},
+                "credential_url": {"type": "string"}
+            },
+            "required": ["title", "issuer"]
+        }
+    },
+    {
+        "name": "list_messages",
+        "description": "Xem danh sách tin nhắn liên hệ (yêu cầu quyền 'messages' hoặc Admin).",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"unread_only": {"type": "boolean", "default": False}}
+        }
+    },
+    {
+        "name": "list_users",
+        "description": "Xem danh sách người dùng hệ thống (yêu cầu quyền 'users' hoặc Admin).",
+        "inputSchema": {"type": "object", "properties": {}}
+    },
+    {
+        "name": "list_audit_logs",
+        "description": "Xem nhật ký hoạt động hệ thống (yêu cầu quyền 'audit-logs' hoặc Admin).",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"limit": {"type": "integer", "default": 20}}
+        }
     }
 ]
 
@@ -237,6 +355,128 @@ def _execute_tool(name: str, args: dict, user: User):
             "unread_messages": unread_messages
         }
 
+    if name == "list_albums":
+        return [a.to_dict() for a in Album.query.order_by(Album.created_at.desc()).all()]
+
+    if name == "list_videos":
+        return [v.to_dict() for v in Video.query.order_by(Video.created_at.desc()).all()]
+
+    if name == "get_profile":
+        prof = Profile.query.first()
+        return prof.to_dict() if prof else {}
+
+    if name == "my_bookmarks":
+        bms = SavedPost.query.filter_by(user_id=user.id).order_by(SavedPost.created_at.desc()).all()
+        return [
+            {"bookmark_id": b.id, "post_id": b.post_id, "title": b.post.title if b.post else "", "slug": b.post.slug if b.post else ""}
+            for b in bms
+        ]
+
+    if name == "toggle_bookmark":
+        post_id = int(args.get("post_id"))
+        existing = SavedPost.query.filter_by(user_id=user.id, post_id=post_id).first()
+        if existing:
+            db.session.delete(existing)
+            db.session.commit()
+            return {"bookmarked": False, "message": "Removed from bookmarks."}
+        bm = SavedPost(user_id=user.id, post_id=post_id)
+        db.session.add(bm)
+        db.session.commit()
+        return {"bookmarked": True, "message": "Added to bookmarks."}
+
+    if name == "delete_post":
+        if not can_manage_posts:
+            raise PermissionError("Yêu cầu quyền 'posts' hoặc Admin.")
+        post = Post.query.get(int(args.get("post_id")))
+        if not post:
+            raise ValueError("Post not found.")
+        db.session.delete(post)
+        db.session.commit()
+        return {"deleted": True, "post_id": post.id}
+
+    if name == "create_album":
+        if not _user_has_perm(user, "albums"):
+            raise PermissionError("Yêu cầu quyền 'albums' hoặc Admin.")
+        title = (args.get("title") or "").strip()
+        if not title:
+            raise ValueError("Title is required.")
+        slug = generate_slug(title)
+        if Album.query.filter_by(slug=slug).first():
+            slug = f"{slug}-{Album.query.count() + 1}"
+        album = Album(title=title, slug=slug, description=args.get("description") or "", cover_image=args.get("cover_image") or "")
+        db.session.add(album)
+        db.session.commit()
+        return album.to_dict()
+
+    if name == "create_video":
+        if not _user_has_perm(user, "videos"):
+            raise PermissionError("Yêu cầu quyền 'videos' hoặc Admin.")
+        title = (args.get("title") or "").strip()
+        video_url = (args.get("video_url") or "").strip()
+        if not title or not video_url:
+            raise ValueError("Title and video_url are required.")
+        slug = generate_slug(title)
+        if Video.query.filter_by(slug=slug).first():
+            slug = f"{slug}-{Video.query.count() + 1}"
+        video = Video(title=title, slug=slug, video_url=video_url, description=args.get("description") or "")
+        db.session.add(video)
+        db.session.commit()
+        return video.to_dict()
+
+    if name == "create_project":
+        if not _user_has_perm(user, "projects"):
+            raise PermissionError("Yêu cầu quyền 'projects' hoặc Admin.")
+        title = (args.get("title") or "").strip()
+        if not title:
+            raise ValueError("Title is required.")
+        proj = Project(
+            title=title,
+            description=args.get("description") or "",
+            tech_stack=args.get("tech_stack") or "",
+            demo_link=args.get("demo_link") or "",
+            github_link=args.get("github_link") or ""
+        )
+        db.session.add(proj)
+        db.session.commit()
+        return proj.to_dict()
+
+    if name == "create_certificate":
+        if not _user_has_perm(user, "certificates"):
+            raise PermissionError("Yêu cầu quyền 'certificates' hoặc Admin.")
+        title = (args.get("title") or "").strip()
+        issuer = (args.get("issuer") or "").strip()
+        if not title or not issuer:
+            raise ValueError("Title and issuer are required.")
+        cert = Certificate(
+            title=title,
+            issuer=issuer,
+            issue_date=args.get("issue_date") or "",
+            credential_id=args.get("credential_id") or "",
+            credential_url=args.get("credential_url") or ""
+        )
+        db.session.add(cert)
+        db.session.commit()
+        return cert.to_dict()
+
+    if name == "list_messages":
+        if not _user_has_perm(user, "messages"):
+            raise PermissionError("Yêu cầu quyền 'messages' hoặc Admin.")
+        q = Message.query
+        if args.get("unread_only"):
+            q = q.filter_by(is_read=False)
+        return [m.to_dict() for m in q.order_by(Message.created_at.desc()).limit(50).all()]
+
+    if name == "list_users":
+        if not _user_has_perm(user, "users"):
+            raise PermissionError("Yêu cầu quyền 'users' hoặc Admin.")
+        return [u.to_dict() for u in User.query.filter_by(is_deleted=False).order_by(User.created_at.desc()).all()]
+
+    if name == "list_audit_logs":
+        if not _user_has_perm(user, "audit-logs"):
+            raise PermissionError("Yêu cầu quyền 'audit-logs' hoặc Admin.")
+        limit = min(int(args.get("limit", 20)), 50)
+        return [a.to_dict() for a in AuditLog.query.order_by(AuditLog.created_at.desc()).limit(limit).all()]
+
     raise ValueError(f"Unknown tool: {name}")
 
 
@@ -281,12 +521,23 @@ def mcp_handler():
         return jsonify({"jsonrpc": "2.0", "id": req_id, "result": {}})
 
     if method == "tools/list":
+        tool_perm_map = {
+            "create_post": "posts",
+            "update_post": "posts",
+            "delete_post": "posts",
+            "get_blog_stats": "stats",
+            "create_album": "albums",
+            "create_video": "videos",
+            "create_project": "projects",
+            "create_certificate": "certificates",
+            "list_messages": "messages",
+            "list_users": "users",
+            "list_audit_logs": "audit-logs"
+        }
         allowed_tools = []
         for tool in MCP_TOOLS:
-            tname = tool["name"]
-            if tname in ("create_post", "update_post") and not _user_has_perm(mcp_user, "posts"):
-                continue
-            if tname == "get_blog_stats" and not _user_has_perm(mcp_user, "stats"):
+            req_perm = tool_perm_map.get(tool["name"])
+            if req_perm and not _user_has_perm(mcp_user, req_perm):
                 continue
             allowed_tools.append(tool)
         return jsonify({
