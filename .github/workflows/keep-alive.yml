@@ -1,0 +1,19 @@
+name: Keep Render Backend Alive
+
+on:
+  schedule:
+    # Ping every 10 minutes to prevent Render Free Tier from spinning down
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Render /health endpoint
+        run: |
+          status=$(curl -s -o /dev/null -w "%{http_code}" https://allinoneblog.onrender.com/health)
+          echo "Health check status: $status"
+          if [ "$status" -ne 200 ]; then
+            echo "Backend is waking up or returned $status"
+          fi
