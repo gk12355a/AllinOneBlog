@@ -13,6 +13,7 @@ class User(db.Model):
     email = db.Column(db.String(120), unique=True, nullable=False, index=True)
     password_hash = db.Column(db.String(255), nullable=False)
     role = db.Column(db.String(20), default="user", nullable=False)  # "admin" | "user"
+    permissions_json = db.Column(db.Text, default="[]")  # Danh sách quyền chi tiết (VD: ["posts", "videos"])
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
     avatar_url = db.Column(db.String(500), default="")
@@ -60,6 +61,17 @@ class User(db.Model):
             return True
         return False
 
+    def get_permissions(self) -> list:
+        try:
+            perms = json.loads(self.permissions_json or "[]")
+            return perms if isinstance(perms, list) else []
+        except Exception:
+            return []
+
+    def set_permissions(self, perms: list):
+        clean = [str(p).strip() for p in (perms or []) if str(p).strip()]
+        self.permissions_json = json.dumps(list(dict.fromkeys(clean)))
+
     def to_dict(self):
         try:
             settings = json.loads(self.settings_json or "{}")
@@ -71,6 +83,7 @@ class User(db.Model):
             "display_name": self.display_name or self.username,
             "email": self.email,
             "role": self.role,
+            "permissions": self.get_permissions(),
             "avatar_url": self.avatar_url or "",
             "bio": self.bio or "",
             "location": self.location or "",

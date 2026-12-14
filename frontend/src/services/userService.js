@@ -15,8 +15,10 @@ export const userService = {
   removeBookmark: (postId) => api.delete(`/user/bookmarks/${postId}`),
   // Admin User Management
   getAdminUsers: (params) => api.get('/admin/users', { params }),
+  createAdminUser: (data) => api.post('/admin/users', data),
   updateUserStatus: (userId, data) => api.put(`/admin/users/${userId}/status`, data),
   updateUserRole: (userId, data) => api.put(`/admin/users/${userId}/role`, data),
+  updateUserPermissions: (userId, data) => api.put(`/admin/users/${userId}/permissions`, data),
   resetUserPassword: (userId, data) => api.post(`/admin/users/${userId}/reset-password`, data),
   // 28-day Cycle Tracker
   verifyCyclePin: (data) => api.post('/admin/cycle/verify', data),

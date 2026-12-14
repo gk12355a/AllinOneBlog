@@ -61,6 +61,16 @@ def create_app(config_class=Config):
     with app.app_context():
         try:
             db.create_all()
+            # Tự động bổ sung cột permissions_json nếu DB cũ chưa có
+            try:
+                from sqlalchemy import inspect, text
+                inspector = inspect(db.engine)
+                cols = [c["name"] for c in inspector.get_columns("users")]
+                if "permissions_json" not in cols:
+                    db.session.execute(text("ALTER TABLE users ADD COLUMN permissions_json TEXT DEFAULT '[]'"))
+                    db.session.commit()
+            except Exception:
+                db.session.rollback()
             from app.models import User
             admin_user = User.query.filter_by(username="admin").first()
             if not admin_user:
