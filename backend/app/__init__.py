@@ -77,6 +77,11 @@ def create_app(config_class=Config):
                 if "deleted_at" not in cols:
                     db.session.execute(text("ALTER TABLE users ADD COLUMN deleted_at TIMESTAMP"))
                     db.session.commit()
+                if "mcp_tokens" in inspector.get_table_names():
+                    mcp_cols = [c["name"] for c in inspector.get_columns("mcp_tokens")]
+                    if "user_id" not in mcp_cols:
+                        db.session.execute(text("ALTER TABLE mcp_tokens ADD COLUMN user_id INTEGER"))
+                        db.session.commit()
             except Exception:
                 db.session.rollback()
             from app.models import User

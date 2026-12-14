@@ -3,17 +3,19 @@ import { useParams, useNavigate, Link } from 'react-router-dom';
 import { 
   User, Lock, Palette, BookOpen, ShieldAlert, 
   Upload, Trash2, Globe, CheckCircle2, 
-  AlertCircle, Eye, EyeOff, Save, Download, ChevronRight, Moon, Sun, Monitor
+  AlertCircle, Eye, EyeOff, Save, Download, ChevronRight, Moon, Sun, Monitor, Cpu
 } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from '../../components/SocialIcons';
 import { useApp } from '../../contexts/AppContext';
 import authService from '../../services/authService';
 import mediaService from '../../services/mediaService';
 import userService from '../../services/userService';
+import McpTokensTab from '../admin/components/McpTokensTab';
 
 const SECTIONS = [
   { id: 'profile', labelVi: 'Hồ sơ', labelEn: 'Profile', icon: User, descVi: 'Thông tin cá nhân, ảnh đại diện và liên kết mạng xã hội', descEn: 'Personal information, avatar, and social links' },
   { id: 'security', labelVi: 'Tài khoản & Bảo mật', labelEn: 'Account & Security', icon: Lock, descVi: 'Mật khẩu đăng nhập và thông tin phiên làm việc', descEn: 'Login credentials and active sessions' },
+  { id: 'mcp', labelVi: 'MCP & API Tokens', labelEn: 'MCP & API Tokens', icon: Cpu, descVi: 'Tạo token kết nối AI Client (kế thừa đúng quyền tài khoản của bạn)', descEn: 'Manage MCP tokens inheriting your account permissions' },
   { id: 'appearance', labelVi: 'Giao diện & Ngôn ngữ', labelEn: 'Appearance & Language', icon: Palette, descVi: 'Tùy chỉnh chủ đề sáng/tối, ngôn ngữ và cỡ chữ đọc bài', descEn: 'Theme preferences, language, and reading font size' },
   { id: 'reading', labelVi: 'Thư viện & Đọc', labelEn: 'Library & Reading', icon: BookOpen, descVi: 'Lịch sử đọc bài, xóa dữ liệu và tab mặc định', descEn: 'Reading history preferences and cleanup' },
   { id: 'privacy', labelVi: 'Quyền riêng tư & Vùng nguy hiểm', labelEn: 'Privacy & Danger Zone', icon: ShieldAlert, descVi: 'Tải về dữ liệu cá nhân hoặc xóa tài khoản vĩnh viễn', descEn: 'Export data bundle or permanently delete account' }
@@ -1070,6 +1072,10 @@ export default function Settings() {
           )}
 
           {/* 5. PRIVACY & DANGER ZONE SECTION */}
+          {activeSection === 'mcp' && (
+            <McpTokensTab userMode={true} />
+          )}
+
           {activeSection === 'privacy' && (
             <div className="space-y-6">
               {/* Data Export Card */}
