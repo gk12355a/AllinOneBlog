@@ -1,8 +1,13 @@
 import os
+import hashlib
+import secrets
+from datetime import datetime
 from flask import Blueprint, request, jsonify
+from flask_jwt_extended import get_jwt_identity, get_jwt
 from app.extensions import db
-from app.models import Post, Series, Project, Certificate, User, Message
-from app.utils.helpers import generate_slug
+from app.models import Post, Series, Project, Certificate, User, Message, McpToken
+from app.services.audit_service import AuditService
+from app.utils.helpers import generate_slug, admin_required, api_response
 
 mcp_bp = Blueprint("mcp", __name__)
 
@@ -10,12 +15,7 @@ MCP_PROTOCOL_VERSION = "2024-11-05"
 
 
 def _check_mcp_auth():
-    """Xác thực Bearer Token / X-API-Key cho MCP Server."""
-    expected_key = os.getenv("MCP_API_KEY", "").strip()
-    if not expected_key:
-        # Nếu chưa cấu hình MCP_API_KEY, dùng SECRET_KEY làm fallback an toàn
-        expected_key = os.getenv("SECRET_KEY", "dev_fallback_secret_key_minimum_256_bits_long_random")
-
+    """Xác thực Bearer Token / X-API-Key cho MCP Server (ưu tiên McpToken trong DB, fallback .env)."""
     auth_header = request.headers.get("Authorization", "")
     api_key_header = request.headers.get("X-API-Key", "")
     token = ""
@@ -24,7 +24,23 @@ def _check_mcp_auth():
     elif api_key_header:
         token = api_key_header.strip()
 
-    return bool(token and token == expected_key)
+    if not token:
+        return False
+
+    # 1. Kiểm tra trong bảng mcp_tokens (SHA-256 hash)
+    token_hash = hashlib.sha256(token.encode("utf-8")).hexdigest()
+    db_token = McpToken.query.filter_by(token_hash=token_hash, is_active=True).first()
+    if db_token:
+        db_token.last_used_at = datetime.utcnow()
+        db.session.commit()
+        return True
+
+    # 2. Fallback: kiểm tra MCP_API_KEY hoặc SECRET_KEY trong .env
+    expected_key = os.getenv("MCP_API_KEY", "").strip()
+    if not expected_key:
+        expected_key = os.getenv("SECRET_KEY", "dev_fallback_secret_key_minimum_256_bits_long_random")
+
+    return token == expected_key
 
 
 MCP_TOOLS = [
@@ -273,3 +289,89 @@ def mcp_handler():
         "id": req_id,
         "error": {"code": -32601, "message": f"Method not found: {method}"}
     }), 404
+
+
+# --- ADMIN MCP TOKEN MANAGEMENT ---
+
+@mcp_bp.route("/api/admin/mcp-tokens", methods=["GET"])
+@admin_required()
+def list_mcp_tokens():
+    """Liệt kê tất cả MCP API Tokens."""
+    tokens = McpToken.query.filter_by(is_active=True).order_by(McpToken.created_at.desc()).all()
+    return api_response(success=True, data=[t.to_dict() for t in tokens])
+
+
+@mcp_bp.route("/api/admin/mcp-tokens", methods=["POST"])
+@admin_required()
+def create_mcp_token():
+    """Tạo MCP API Token mới (trả về plaintext 1 lần duy nhất)."""
+    current_admin_id = int(get_jwt_identity())
+    admin_username = get_jwt().get("username", "admin")
+
+    data = request.get_json() or {}
+    name = (data.get("name") or "").strip()
+    if not name:
+        return api_response(success=False, message="Vui lòng nhập tên gợi nhớ cho Token.", status_code=400)
+
+    raw_token = f"mcp_{secrets.token_urlsafe(32)}"
+    token_prefix = raw_token[:12] + "..."
+    token_hash = hashlib.sha256(raw_token.encode("utf-8")).hexdigest()
+
+    new_token = McpToken(
+        name=name,
+        token_prefix=token_prefix,
+        token_hash=token_hash,
+        created_by=admin_username
+    )
+    db.session.add(new_token)
+    db.session.commit()
+
+    AuditService.log(
+        action=f"Tạo MCP Token '{name}' ({token_prefix})",
+        feature="MCP & API Tokens",
+        status="success",
+        user_id=current_admin_id,
+        username=admin_username,
+        target_type="mcp_token",
+        target_id=str(new_token.id),
+        target_name=name,
+        req=request
+    )
+
+    result = new_token.to_dict()
+    result["token"] = raw_token
+    return api_response(
+        success=True,
+        data=result,
+        message="Đã tạo MCP Token thành công! Hãy sao chép ngay vì token chỉ hiển thị 1 lần.",
+        status_code=201
+    )
+
+
+@mcp_bp.route("/api/admin/mcp-tokens/<int:token_id>", methods=["DELETE"])
+@admin_required()
+def revoke_mcp_token(token_id: int):
+    """Thu hồi / xóa MCP Token."""
+    current_admin_id = int(get_jwt_identity())
+    admin_username = get_jwt().get("username", "admin")
+
+    token_obj = McpToken.query.get(token_id)
+    if not token_obj or not token_obj.is_active:
+        return api_response(success=False, message="Token không tồn tại.", status_code=404)
+
+    token_obj.is_active = False
+    db.session.commit()
+
+    AuditService.log(
+        action=f"Thu hồi MCP Token '{token_obj.name}' ({token_obj.token_prefix})",
+        feature="MCP & API Tokens",
+        status="success",
+        user_id=current_admin_id,
+        username=admin_username,
+        target_type="mcp_token",
+        target_id=str(token_obj.id),
+        target_name=token_obj.name,
+        req=request
+    )
+
+    return api_response(success=True, message=f"Đã thu hồi token '{token_obj.name}'.")

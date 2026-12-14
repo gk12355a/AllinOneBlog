@@ -18,7 +18,8 @@ import {
   Menu,
   X,
   ExternalLink,
-  Award
+  Award,
+  Cpu
 } from 'lucide-react';
 import { profileApi, postApi, mediaApi, contentApi, seriesApi } from '../../services/api';
 import userService from '../../services/userService';
@@ -38,6 +39,7 @@ import UsersTab from './components/UsersTab';
 import AuditLogsTab from './components/AuditLogsTab';
 import CycleTrackerTab from './components/CycleTrackerTab';
 import CertificatesTab from './components/CertificatesTab';
+import McpTokensTab from './components/McpTokensTab';
 
 export default function AdminDashboard() {
   const { user, t, lang } = useApp();
@@ -214,7 +216,8 @@ export default function AdminDashboard() {
           badge: lockedUsersCount > 0 ? `${lockedUsersCount} khóa` : null,
           badgeColor: 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20'
         },
-        { key: 'audit-logs', label: t('admin.tab_audit_logs') || 'Nhật ký hoạt động', icon: History }
+        { key: 'audit-logs', label: t('admin.tab_audit_logs') || 'Nhật ký hoạt động', icon: History },
+        { key: 'mcp-tokens', label: 'MCP & API Tokens', icon: Cpu }
       ]
     }
   ];
@@ -406,6 +409,10 @@ export default function AdminDashboard() {
 
           {activeTab === 'audit-logs' && (
             <AuditLogsTab />
+          )}
+
+          {activeTab === 'mcp-tokens' && (
+            <McpTokensTab />
           )}
 
           {activeTab === 'posts' && (
