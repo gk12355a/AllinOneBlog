@@ -5,7 +5,7 @@ import {
   Clock, Laptop, Smartphone, Tablet, HelpCircle,
   ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight,
   Radio, Wifi, Circle, KeyRound, Sparkles, Copy, Check, Eye, EyeOff,
-  UserPlus, SlidersHorizontal, X
+  UserPlus, SlidersHorizontal, X, Trash2
 } from 'lucide-react';
 import userService from '../../../services/userService';
 import { useApp } from '../../../contexts/AppContext';
@@ -542,6 +542,30 @@ export default function UsersTab({ users = [], currentUser, onRefresh }) {
                           >
                             <KeyRound className="w-4 h-4" />
                           </button>
+
+                          {/* Xóa mềm tài khoản */}
+                          {!isCurrent && (
+                            <button
+                              type="button"
+                              onClick={async () => {
+                                const msg = lang === 'vi'
+                                  ? `Bạn có chắc muốn xóa tài khoản @${u.username}? (Tài khoản sẽ bị ẩn và thu hồi quyền truy cập ngay lập tức)`
+                                  : `Delete account @${u.username}?`;
+                                if (!window.confirm(msg)) return;
+                                try {
+                                  await userService.deleteAdminUser(u.id);
+                                  showToast?.(lang === 'vi' ? `Đã xóa tài khoản @${u.username}` : 'Account deleted');
+                                  onRefresh?.();
+                                } catch (err) {
+                                  showToast?.(err.response?.data?.message || err.message || 'Lỗi xóa tài khoản', 'error');
+                                }
+                              }}
+                              className="p-1.5 rounded-lg border border-red-200 dark:border-red-900/50 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 transition"
+                              title={lang === 'vi' ? 'Xóa tài khoản' : 'Delete user'}
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </button>
+                          )}
 
                           {/* Khóa / Mở khóa */}
                           {!isCurrent && (

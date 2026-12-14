@@ -74,7 +74,7 @@ def admin_required():
                 return api_response(success=False, message="Unauthorized access.", status_code=401)
             
             user = User.query.get(int(user_id))
-            if not user or not user.is_active:
+            if not user or not user.is_active or getattr(user, "is_deleted", False):
                 return api_response(success=False, message="Tài khoản đã bị vô hiệu hóa hoặc không tồn tại.", status_code=403)
             
             # Kiểm tra token_version nếu có trong claims

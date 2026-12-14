@@ -19,7 +19,7 @@ def get_users():
     role = request.args.get("role", "").strip()
     status = request.args.get("status", "").strip()
 
-    query = User.query
+    query = User.query.filter_by(is_deleted=False)
 
     if search:
         query = query.filter((User.username.ilike(f"%{search}%")) | (User.email.ilike(f"%{search}%")) | (User.display_name.ilike(f"%{search}%")))
@@ -161,6 +161,47 @@ def update_user_permissions(user_id: int):
         data=target_user.to_dict(),
         message=f"Đã cập nhật phân quyền cho @{target_user.username}."
     )
+
+
+@admin_users_bp.route("/admin/users/<int:user_id>", methods=["DELETE"])
+@admin_required()
+def soft_delete_user(user_id: int):
+    """Xóa mềm tài khoản người dùng (ẩn khỏi danh sách, giữ nguyên dữ liệu lịch sử)."""
+    current_admin_id = int(get_jwt_identity())
+    admin_claims = get_jwt()
+    admin_username = admin_claims.get("username", "admin")
+
+    target_user = User.query.get(user_id)
+    if not target_user or getattr(target_user, "is_deleted", False):
+        return api_response(success=False, message="Người dùng không tồn tại.", status_code=404)
+
+    if target_user.id == current_admin_id:
+        return api_response(success=False, message="Bạn không thể tự xóa tài khoản của chính mình.", status_code=403)
+
+    if target_user.role == "admin":
+        active_admins_count = User.query.filter_by(role="admin", is_active=True, is_deleted=False).count()
+        if active_admins_count <= 1:
+            return api_response(success=False, message="Không thể xóa Quản trị viên cuối cùng đang hoạt động.", status_code=403)
+
+    target_user.is_deleted = True
+    target_user.is_active = False
+    target_user.deleted_at = datetime.utcnow()
+    target_user.token_version = (target_user.token_version or 1) + 1
+    db.session.commit()
+
+    AuditService.log(
+        action=f"Xóa mềm tài khoản @{target_user.username}",
+        feature="Quản trị người dùng",
+        status="success",
+        user_id=current_admin_id,
+        username=admin_username,
+        target_type="user",
+        target_id=str(target_user.id),
+        target_name=target_user.username,
+        req=request
+    )
+
+    return api_response(success=True, message=f"Đã xóa tài khoản @{target_user.username} thành công.")
 
 @admin_users_bp.route("/admin/users/<int:user_id>/status", methods=["PUT"])
 @admin_required()

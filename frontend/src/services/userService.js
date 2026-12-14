@@ -19,6 +19,7 @@ export const userService = {
   updateUserStatus: (userId, data) => api.put(`/admin/users/${userId}/status`, data),
   updateUserRole: (userId, data) => api.put(`/admin/users/${userId}/role`, data),
   updateUserPermissions: (userId, data) => api.put(`/admin/users/${userId}/permissions`, data),
+  deleteAdminUser: (userId) => api.delete(`/admin/users/${userId}`),
   resetUserPassword: (userId, data) => api.post(`/admin/users/${userId}/reset-password`, data),
   // 28-day Cycle Tracker
   verifyCyclePin: (data) => api.post('/admin/cycle/verify', data),
