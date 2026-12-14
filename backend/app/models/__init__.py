@@ -1004,6 +1004,7 @@ class McpToken(db.Model):
     __tablename__ = "mcp_tokens"
 
     id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=True, index=True)
     name = db.Column(db.String(100), nullable=False)
     token_prefix = db.Column(db.String(20), nullable=False)
     token_hash = db.Column(db.String(64), unique=True, nullable=False, index=True)

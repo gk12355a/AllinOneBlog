@@ -3,7 +3,7 @@ import hashlib
 import secrets
 from datetime import datetime
 from flask import Blueprint, request, jsonify
-from flask_jwt_extended import get_jwt_identity, get_jwt
+from flask_jwt_extended import get_jwt_identity, get_jwt, jwt_required
 from app.extensions import db
 from app.models import Post, Series, Project, Certificate, User, Message, McpToken
 from app.services.audit_service import AuditService
@@ -14,8 +14,8 @@ mcp_bp = Blueprint("mcp", __name__)
 MCP_PROTOCOL_VERSION = "2024-11-05"
 
 
-def _check_mcp_auth():
-    """Xác thực Bearer Token / X-API-Key cho MCP Server (ưu tiên McpToken trong DB, fallback .env)."""
+def _authenticate_mcp_user():
+    """Xác thực Bearer Token / X-API-Key và trả về đối tượng User sở hữu token (hoặc None)."""
     auth_header = request.headers.get("Authorization", "")
     api_key_header = request.headers.get("X-API-Key", "")
     token = ""
@@ -25,22 +25,36 @@ def _check_mcp_auth():
         token = api_key_header.strip()
 
     if not token:
-        return False
+        return None
 
     # 1. Kiểm tra trong bảng mcp_tokens (SHA-256 hash)
     token_hash = hashlib.sha256(token.encode("utf-8")).hexdigest()
     db_token = McpToken.query.filter_by(token_hash=token_hash, is_active=True).first()
     if db_token:
+        owner = User.query.get(db_token.user_id) if db_token.user_id else User.query.filter_by(role="admin", is_active=True).first()
+        if not owner or not owner.is_active or getattr(owner, "is_deleted", False):
+            return None
         db_token.last_used_at = datetime.utcnow()
         db.session.commit()
-        return True
+        return owner
 
-    # 2. Fallback: kiểm tra MCP_API_KEY hoặc SECRET_KEY trong .env
+    # 2. Fallback: kiểm tra MCP_API_KEY hoặc SECRET_KEY trong .env (quyền Admin hệ thống)
     expected_key = os.getenv("MCP_API_KEY", "").strip()
     if not expected_key:
         expected_key = os.getenv("SECRET_KEY", "dev_fallback_secret_key_minimum_256_bits_long_random")
 
-    return token == expected_key
+    if token == expected_key:
+        return User.query.filter_by(role="admin", is_active=True).first() or User(id=1, username="admin", role="admin")
+
+    return None
+
+
+def _user_has_perm(user: User, perm: str) -> bool:
+    if not user:
+        return False
+    if user.role == "admin":
+        return True
+    return perm in (user.get_permissions() if hasattr(user, "get_permissions") else [])
 
 
 MCP_TOOLS = [
@@ -122,13 +136,18 @@ MCP_TOOLS = [
 ]
 
 
-def _execute_tool(name: str, args: dict):
+def _execute_tool(name: str, args: dict, user: User):
+    can_manage_posts = _user_has_perm(user, "posts")
+    can_view_stats = _user_has_perm(user, "stats")
+
     if name == "list_posts":
         status = args.get("status", "all")
         q = (args.get("q") or "").strip()
         limit = min(int(args.get("limit", 20)), 50)
         query = Post.query
-        if status in ("published", "draft"):
+        if not can_manage_posts:
+            query = query.filter_by(status="published", visibility="public")
+        elif status in ("published", "draft"):
             query = query.filter_by(status=status)
         if q:
             query = query.filter(Post.title.ilike(f"%{q}%"))
@@ -152,14 +171,17 @@ def _execute_tool(name: str, args: dict):
         post = Post.query.get(int(ident)) if ident.isdigit() else Post.query.filter_by(slug=ident).first()
         if not post:
             raise ValueError(f"Post '{ident}' not found.")
+        if not can_manage_posts and (post.status != "published" or post.visibility != "public"):
+            raise PermissionError("Bạn không có quyền đọc bài viết nháp hoặc riêng tư.")
         return post.to_dict(include_content=True)
 
     if name == "create_post":
+        if not can_manage_posts:
+            raise PermissionError("Token của bạn không có quyền tạo bài viết (yêu cầu quyền 'posts' hoặc Admin).")
         title = (args.get("title") or "").strip()
         content = args.get("content") or ""
         if not title or not content:
             raise ValueError("Both 'title' and 'content' are required.")
-        admin = User.query.filter_by(role="admin").first()
         slug = generate_slug(title)
         if Post.query.filter_by(slug=slug).first():
             slug = f"{slug}-{Post.query.count() + 1}"
@@ -171,13 +193,15 @@ def _execute_tool(name: str, args: dict):
             tags=args.get("tags") or "",
             status=args.get("status", "draft"),
             visibility=args.get("visibility", "public"),
-            author_id=admin.id if admin else 1
+            author_id=user.id if user and user.id else 1
         )
         db.session.add(post)
         db.session.commit()
         return {"id": post.id, "slug": post.slug, "status": post.status, "message": "Post created successfully."}
 
     if name == "update_post":
+        if not can_manage_posts:
+            raise PermissionError("Token của bạn không có quyền chỉnh sửa bài viết (yêu cầu quyền 'posts' hoặc Admin).")
         post_id = args.get("post_id")
         post = Post.query.get(int(post_id))
         if not post:
@@ -198,6 +222,8 @@ def _execute_tool(name: str, args: dict):
         return [c.to_dict() for c in Certificate.query.order_by(Certificate.sort_order.asc()).all()]
 
     if name == "get_blog_stats":
+        if not can_view_stats:
+            raise PermissionError("Token của bạn không có quyền xem thống kê Admin (yêu cầu quyền 'stats' hoặc Admin).")
         total_posts = Post.query.count()
         published_posts = Post.query.filter_by(status="published").count()
         total_views = db.session.query(db.func.sum(Post.views)).scalar() or 0
@@ -228,7 +254,8 @@ def mcp_info():
 @mcp_bp.route("/mcp", methods=["POST"])
 def mcp_handler():
     """Endpoint JSON-RPC 2.0 chuẩn Model Context Protocol (MCP)."""
-    if not _check_mcp_auth():
+    mcp_user = _authenticate_mcp_user()
+    if not mcp_user:
         return jsonify({"jsonrpc": "2.0", "error": {"code": -32001, "message": "Unauthorized: Invalid MCP_API_KEY"}, "id": None}), 401
 
     payload = request.get_json(silent=True) or {}
@@ -254,10 +281,18 @@ def mcp_handler():
         return jsonify({"jsonrpc": "2.0", "id": req_id, "result": {}})
 
     if method == "tools/list":
+        allowed_tools = []
+        for tool in MCP_TOOLS:
+            tname = tool["name"]
+            if tname in ("create_post", "update_post") and not _user_has_perm(mcp_user, "posts"):
+                continue
+            if tname == "get_blog_stats" and not _user_has_perm(mcp_user, "stats"):
+                continue
+            allowed_tools.append(tool)
         return jsonify({
             "jsonrpc": "2.0",
             "id": req_id,
-            "result": {"tools": MCP_TOOLS}
+            "result": {"tools": allowed_tools}
         })
 
     if method == "tools/call":
@@ -265,7 +300,7 @@ def mcp_handler():
         tool_args = params.get("arguments") or {}
         try:
             import json
-            result_data = _execute_tool(tool_name, tool_args)
+            result_data = _execute_tool(tool_name, tool_args, mcp_user)
             return jsonify({
                 "jsonrpc": "2.0",
                 "id": req_id,
@@ -318,6 +353,7 @@ def create_mcp_token():
     token_hash = hashlib.sha256(raw_token.encode("utf-8")).hexdigest()
 
     new_token = McpToken(
+        user_id=current_admin_id,
         name=name,
         token_prefix=token_prefix,
         token_hash=token_hash,
@@ -374,4 +410,67 @@ def revoke_mcp_token(token_id: int):
         req=request
     )
 
+    return api_response(success=True, message=f"Đã thu hồi token '{token_obj.name}'.")
+
+
+# --- USER-LEVEL MCP TOKEN MANAGEMENT (Kế thừa quyền của chính tài khoản tạo) ---
+
+@mcp_bp.route("/api/user/mcp-tokens", methods=["GET"])
+@jwt_required()
+def list_my_mcp_tokens():
+    """Liệt kê các MCP Token do chính user hiện tại tạo."""
+    current_user_id = int(get_jwt_identity())
+    tokens = McpToken.query.filter_by(user_id=current_user_id, is_active=True).order_by(McpToken.created_at.desc()).all()
+    return api_response(success=True, data=[t.to_dict() for t in tokens])
+
+
+@mcp_bp.route("/api/user/mcp-tokens", methods=["POST"])
+@jwt_required()
+def create_my_mcp_token():
+    """Tạo MCP Token mới kế thừa đúng role & permissions của user hiện tại."""
+    current_user_id = int(get_jwt_identity())
+    user = User.query.get(current_user_id)
+    if not user or not user.is_active or getattr(user, "is_deleted", False):
+        return api_response(success=False, message="Tài khoản không hợp lệ.", status_code=403)
+
+    data = request.get_json() or {}
+    name = (data.get("name") or "").strip()
+    if not name:
+        return api_response(success=False, message="Vui lòng nhập tên gợi nhớ cho Token.", status_code=400)
+
+    raw_token = f"mcp_{secrets.token_urlsafe(32)}"
+    token_prefix = raw_token[:12] + "..."
+    token_hash = hashlib.sha256(raw_token.encode("utf-8")).hexdigest()
+
+    new_token = McpToken(
+        user_id=current_user_id,
+        name=name,
+        token_prefix=token_prefix,
+        token_hash=token_hash,
+        created_by=user.username
+    )
+    db.session.add(new_token)
+    db.session.commit()
+
+    result = new_token.to_dict()
+    result["token"] = raw_token
+    return api_response(
+        success=True,
+        data=result,
+        message="Đã tạo MCP Token thành công!",
+        status_code=201
+    )
+
+
+@mcp_bp.route("/api/user/mcp-tokens/<int:token_id>", methods=["DELETE"])
+@jwt_required()
+def revoke_my_mcp_token(token_id: int):
+    """Thu hồi MCP Token của chính user hiện tại."""
+    current_user_id = int(get_jwt_identity())
+    token_obj = McpToken.query.filter_by(id=token_id, user_id=current_user_id, is_active=True).first()
+    if not token_obj:
+        return api_response(success=False, message="Token không tồn tại.", status_code=404)
+
+    token_obj.is_active = False
+    db.session.commit()
     return api_response(success=True, message=f"Đã thu hồi token '{token_obj.name}'.")

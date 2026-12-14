@@ -32,6 +32,9 @@ export const userService = {
   getMcpTokens: () => api.get('/admin/mcp-tokens'),
   createMcpToken: (data) => api.post('/admin/mcp-tokens', data),
   deleteMcpToken: (tokenId) => api.delete(`/admin/mcp-tokens/${tokenId}`),
+  getUserMcpTokens: () => api.get('/user/mcp-tokens'),
+  createUserMcpToken: (data) => api.post('/user/mcp-tokens', data),
+  deleteUserMcpToken: (tokenId) => api.delete(`/user/mcp-tokens/${tokenId}`),
 };
 
 export default userService;

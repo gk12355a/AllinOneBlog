@@ -13,7 +13,7 @@ import {
 import userService from '../../../services/userService';
 import { useApp } from '../../../contexts/AppContext';
 
-export default function McpTokensTab() {
+export default function McpTokensTab({ userMode = false }) {
   const { lang, showToast } = useApp();
   const [tokens, setTokens] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -26,7 +26,7 @@ export default function McpTokensTab() {
   const fetchTokens = async () => {
     setLoading(true);
     try {
-      const res = await userService.getMcpTokens();
+      const res = userMode ? await userService.getUserMcpTokens() : await userService.getMcpTokens();
       const data = res?.data || res;
       if (Array.isArray(data)) setTokens(data);
     } catch (err) {
@@ -45,7 +45,9 @@ export default function McpTokensTab() {
     if (!newName.trim()) return;
     setCreating(true);
     try {
-      const res = await userService.createMcpToken({ name: newName.trim() });
+      const res = userMode
+        ? await userService.createUserMcpToken({ name: newName.trim() })
+        : await userService.createMcpToken({ name: newName.trim() });
       const data = res?.data || res;
       setCreatedToken(data);
       setNewName('');
@@ -64,7 +66,11 @@ export default function McpTokensTab() {
       : `Revoke MCP Token "${tokenObj.name}"?`;
     if (!window.confirm(msg)) return;
     try {
-      await userService.deleteMcpToken(tokenObj.id);
+      if (userMode) {
+        await userService.deleteUserMcpToken(tokenObj.id);
+      } else {
+        await userService.deleteMcpToken(tokenObj.id);
+      }
       showToast?.(lang === 'vi' ? 'Đã thu hồi token!' : 'Token revoked!');
       fetchTokens();
     } catch (err) {
