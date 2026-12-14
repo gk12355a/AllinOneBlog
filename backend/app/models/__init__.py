@@ -997,3 +997,28 @@ class CycleSetting(db.Model):
             "notes": self.notes or "",
             "updated_at": format_datetime_utc7(self.updated_at)
         }
+
+
+class McpToken(db.Model):
+    """Lưu trữ API Token cho MCP Server (chỉ lưu SHA-256 hash, không lưu plaintext)."""
+    __tablename__ = "mcp_tokens"
+
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(100), nullable=False)
+    token_prefix = db.Column(db.String(20), nullable=False)
+    token_hash = db.Column(db.String(64), unique=True, nullable=False, index=True)
+    created_by = db.Column(db.String(80), default="admin")
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    last_used_at = db.Column(db.DateTime, nullable=True)
+    is_active = db.Column(db.Boolean, default=True, nullable=False)
+
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "name": self.name,
+            "token_prefix": self.token_prefix,
+            "created_by": self.created_by,
+            "created_at": self.created_at.isoformat() if self.created_at else None,
+            "last_used_at": self.last_used_at.isoformat() if self.last_used_at else None,
+            "is_active": self.is_active
+        }

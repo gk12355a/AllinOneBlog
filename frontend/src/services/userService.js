@@ -28,6 +28,10 @@ export const userService = {
   // Audit Logs
   getAuditLogs: (params) => api.get('/admin/audit-logs', { params }),
   getAuditStats: () => api.get('/admin/audit-logs/stats'),
+  // MCP API Tokens
+  getMcpTokens: () => api.get('/admin/mcp-tokens'),
+  createMcpToken: (data) => api.post('/admin/mcp-tokens', data),
+  deleteMcpToken: (tokenId) => api.delete(`/admin/mcp-tokens/${tokenId}`),
 };
 
 export default userService;
