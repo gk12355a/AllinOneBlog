@@ -132,6 +132,29 @@ def upload_chat_attachment():
 
     file_url = f"/api/uploads/{unique_name}"
 
+    if WatermarkService._is_cloudinary_configured():
+        try:
+            import cloudinary
+            import cloudinary.uploader
+            cloudinary.config(
+                cloud_name=current_app.config.get('CLOUDINARY_CLOUD_NAME'),
+                api_key=current_app.config.get('CLOUDINARY_API_KEY'),
+                api_secret=current_app.config.get('CLOUDINARY_API_SECRET'),
+                secure=True
+            )
+            res = cloudinary.uploader.upload(
+                file_path,
+                folder="allinoneblog/chat",
+                resource_type="auto"
+            )
+            cloud_url = res.get("secure_url")
+            if cloud_url:
+                file_url = cloud_url
+                if os.path.exists(file_path):
+                    os.remove(file_path)
+        except Exception as e:
+            print(f"[Cloudinary Warning] Chat attachment upload failed, falling back to local: {e}")
+
     media = Media(
         filename=filename,
         file_url=file_url,

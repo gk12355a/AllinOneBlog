@@ -7,6 +7,7 @@ import {
   Check, Info, ShieldCheck, AlertTriangle
 } from 'lucide-react';
 import { contentApi } from '../../../services/api';
+import { contentService } from '../../../services/contentService';
 import { useApp } from '../../../contexts/AppContext';
 import { getSocket } from '../../../services/socketService';
 import PaginationControl from './PaginationControl';
@@ -53,12 +54,15 @@ export default function MessagesTab({ messages = [], onMessagesUpdated }) {
 
   // Soạn tin trả lời & ghi chú nội bộ
   const [replyText, setReplyText] = useState('');
+  const [replyAttachments, setReplyAttachments] = useState([]);
+  const [isUploadingAttachment, setIsUploadingAttachment] = useState(false);
   const [isInternalNote, setIsInternalNote] = useState(false);
   const [closeAfterReply, setCloseAfterReply] = useState(false);
   const [isSubmittingReply, setIsSubmittingReply] = useState(false);
   const [showCannedDropdown, setShowCannedDropdown] = useState(false);
 
   const chatBottomRef = useRef(null);
+  const fileInputRef = useRef(null);
 
   // Tự động chọn tin nhắn đầu tiên khi có danh sách hoặc giữ tin hiện tại
   useEffect(() => {
@@ -198,15 +202,36 @@ export default function MessagesTab({ messages = [], onMessagesUpdated }) {
     }
   };
 
+  // Upload file đính kèm cho phản hồi Admin
+  const handleUploadAttachment = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setIsUploadingAttachment(true);
+    try {
+      const formData = new FormData();
+      formData.append('file', file);
+      const res = await contentService.uploadChatAttachment(formData);
+      const fileData = res?.data || res;
+      setReplyAttachments(prev => [...prev, fileData]);
+      showToast('Đã tải lên tệp đính kèm!');
+    } catch (err) {
+      alert(err.response?.data?.message || err.message || 'Lỗi khi tải lên tệp đính kèm');
+    } finally {
+      setIsUploadingAttachment(false);
+      if (fileInputRef.current) fileInputRef.current.value = '';
+    }
+  };
+
   // Gửi trả lời hoặc ghi chú nội bộ
   const handleSendReply = async (e) => {
     e.preventDefault();
-    if (!replyText.trim() || !selectedMessage) return;
+    if ((!replyText.trim() && replyAttachments.length === 0) || !selectedMessage) return;
 
     setIsSubmittingReply(true);
     try {
       const res = await contentApi.replyMessage(selectedMessage.id, {
         reply_content: replyText.trim(),
+        attachments: replyAttachments,
         is_internal: isInternalNote,
         close_after_reply: closeAfterReply
       });
@@ -214,6 +239,7 @@ export default function MessagesTab({ messages = [], onMessagesUpdated }) {
       showToast(isInternalNote ? 'Đã lưu ghi chú nội bộ!' : 'Đã gửi phản hồi đến người dùng!');
       setSelectedMessage(updated);
       setReplyText('');
+      setReplyAttachments([]);
       setIsInternalNote(false);
       setCloseAfterReply(false);
       if (onMessagesUpdated) onMessagesUpdated();
@@ -662,7 +688,50 @@ export default function MessagesTab({ messages = [], onMessagesUpdated }) {
                       </span>
                     </div>
                     <div className="p-3.5 rounded-2xl rounded-tl-sm bg-white dark:bg-zinc-800/90 border border-zinc-200 dark:border-zinc-700/80 text-xs text-zinc-800 dark:text-zinc-200 leading-relaxed shadow-sm whitespace-pre-wrap">
-                      {selectedMessage.message}
+                      {selectedMessage.message && <div>{selectedMessage.message}</div>}
+                      {selectedMessage.attachments && selectedMessage.attachments.length > 0 && (
+                        <div className="mt-2.5 pt-2 border-t border-zinc-200/60 dark:border-zinc-700/60 flex flex-wrap gap-2">
+                          {selectedMessage.attachments.map((att, idx) => {
+                            const isImg = att.file_type === 'image' || /\.(jpg|jpeg|png|webp|gif|svg)$/i.test(att.filename || '');
+                            if (isImg) {
+                              return (
+                                <a
+                                  key={idx}
+                                  href={att.url}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="group block relative rounded-lg overflow-hidden border border-zinc-200 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800 shadow-sm hover:opacity-95 transition"
+                                >
+                                  <img
+                                    src={att.url}
+                                    alt={att.filename || 'Ảnh đính kèm'}
+                                    className="max-h-44 max-w-[240px] w-auto h-auto object-contain rounded-lg"
+                                    loading="lazy"
+                                  />
+                                </a>
+                              );
+                            }
+                            return (
+                              <a
+                                key={idx}
+                                href={att.url}
+                                target="_blank"
+                                rel="noreferrer"
+                                download={att.filename}
+                                className="flex items-center gap-2 p-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 hover:border-blue-500 transition max-w-xs"
+                              >
+                                <FileText className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
+                                <div className="min-w-0 flex-1">
+                                  <p className="text-xs font-semibold truncate">{att.filename}</p>
+                                  {att.file_size && (
+                                    <p className="text-[10px] text-zinc-400 font-mono">{(att.file_size / 1024).toFixed(0)} KB</p>
+                                  )}
+                                </div>
+                              </a>
+                            );
+                          })}
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -705,7 +774,50 @@ export default function MessagesTab({ messages = [], onMessagesUpdated }) {
                               ? 'rounded-tl-sm bg-white dark:bg-zinc-800/90 border border-zinc-200 dark:border-zinc-700/80 text-zinc-800 dark:text-zinc-200'
                               : 'rounded-tr-sm bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 text-emerald-900 dark:text-emerald-200 font-sans'
                         }`}>
-                          {reply.reply_content}
+                          {reply.reply_content && <div>{reply.reply_content}</div>}
+                          {reply.attachments && reply.attachments.length > 0 && (
+                            <div className="mt-2.5 pt-2 border-t border-zinc-200/60 dark:border-zinc-700/60 flex flex-wrap gap-2">
+                              {reply.attachments.map((att, idx) => {
+                                const isImg = att.file_type === 'image' || /\.(jpg|jpeg|png|webp|gif|svg)$/i.test(att.filename || '');
+                                if (isImg) {
+                                  return (
+                                    <a
+                                      key={idx}
+                                      href={att.url}
+                                      target="_blank"
+                                      rel="noreferrer"
+                                      className="group block relative rounded-lg overflow-hidden border border-zinc-200 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800 shadow-sm hover:opacity-95 transition"
+                                    >
+                                      <img
+                                        src={att.url}
+                                        alt={att.filename || 'Ảnh đính kèm'}
+                                        className="max-h-44 max-w-[240px] w-auto h-auto object-contain rounded-lg"
+                                        loading="lazy"
+                                      />
+                                    </a>
+                                  );
+                                }
+                                return (
+                                  <a
+                                    key={idx}
+                                    href={att.url}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    download={att.filename}
+                                    className="flex items-center gap-2 p-2 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 hover:border-blue-500 transition max-w-xs"
+                                  >
+                                    <FileText className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
+                                    <div className="min-w-0 flex-1">
+                                      <p className="text-xs font-semibold truncate">{att.filename}</p>
+                                      {att.file_size && (
+                                        <p className="text-[10px] text-zinc-400 font-mono">{(att.file_size / 1024).toFixed(0)} KB</p>
+                                      )}
+                                    </div>
+                                  </a>
+                                );
+                              })}
+                            </div>
+                          )}
                         </div>
                       </div>
                     </div>
@@ -792,8 +904,51 @@ export default function MessagesTab({ messages = [], onMessagesUpdated }) {
                   )}
                 </div>
 
+                {/* Pending Attachment Preview Chips */}
+                {replyAttachments.length > 0 && (
+                  <div className="flex flex-wrap gap-2">
+                    {replyAttachments.map((att, idx) => (
+                      <div
+                        key={idx}
+                        className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-xs text-zinc-700 dark:text-zinc-300"
+                      >
+                        <Paperclip className="w-3 h-3 text-blue-500 shrink-0" />
+                        <span className="truncate max-w-[160px]">{att.filename}</span>
+                        <button
+                          type="button"
+                          onClick={() => setReplyAttachments(prev => prev.filter((_, i) => i !== idx))}
+                          className="text-zinc-400 hover:text-rose-500 transition"
+                          title="Xóa tệp"
+                        >
+                          <X className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
                 {/* Input Textarea & Send button */}
                 <form onSubmit={handleSendReply} className="flex gap-2">
+                  <input
+                    type="file"
+                    ref={fileInputRef}
+                    onChange={handleUploadAttachment}
+                    className="hidden"
+                    accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.txt,.zip,.rar,.tar,.gz"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => fileInputRef.current?.click()}
+                    disabled={isUploadingAttachment || isSubmittingReply}
+                    className="px-3 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-700 text-zinc-600 dark:text-zinc-300 flex items-center justify-center transition shrink-0 disabled:opacity-50"
+                    title="Đính kèm ảnh hoặc tệp"
+                  >
+                    {isUploadingAttachment ? (
+                      <RefreshCw className="w-4 h-4 animate-spin text-blue-500" />
+                    ) : (
+                      <Paperclip className="w-4 h-4" />
+                    )}
+                  </button>
                   <textarea
                     rows={2}
                     value={replyText}
@@ -812,7 +967,7 @@ export default function MessagesTab({ messages = [], onMessagesUpdated }) {
                   />
                   <button
                     type="submit"
-                    disabled={isSubmittingReply || !replyText.trim()}
+                    disabled={isSubmittingReply || (!replyText.trim() && replyAttachments.length === 0)}
                     className={`px-5 rounded-xl font-semibold text-xs flex flex-col items-center justify-center gap-1 shadow-sm transition shrink-0 ${
                       isInternalNote
                         ? 'bg-amber-600 hover:bg-amber-700 text-white disabled:opacity-50'

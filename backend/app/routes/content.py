@@ -627,8 +627,8 @@ def reply_message(message_id: int):
     attachments = data.get("attachments", [])
     close_after_reply = bool(data.get("close_after_reply", False))
 
-    if not reply_content:
-        return api_response(success=False, message="Vui lòng nhập nội dung.", status_code=400)
+    if not reply_content and not attachments:
+        return api_response(success=False, message="Vui lòng nhập nội dung hoặc đính kèm tệp.", status_code=400)
 
     from app.models import MessageReply, Notification
     reply = MessageReply(
@@ -775,8 +775,8 @@ def user_reply_message(message_id: int):
     data = request.get_json() or {}
     reply_content = data.get("reply_content", "").strip()
     attachments = data.get("attachments", [])
-    if not reply_content:
-        return api_response(success=False, message="Vui lòng nhập nội dung phản hồi.", status_code=400)
+    if not reply_content and not attachments:
+        return api_response(success=False, message="Vui lòng nhập nội dung phản hồi hoặc đính kèm tệp.", status_code=400)
 
     import json
     # Thêm reply với định danh chuẩn xác dựa theo vai trò (role) của tài khoản đang đăng nhập
