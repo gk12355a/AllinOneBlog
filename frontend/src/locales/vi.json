@@ -271,5 +271,18 @@
     "btn_create_project": "Thêm Dự Án",
     "project_save_success": "Lưu dự án thành công!",
     "delete_project_confirm": "Bạn có chắc chắn muốn xóa dự án này không?"
+  },
+  "certificates_page": {
+    "badge": "Chứng nhận Chuyên môn",
+    "title": "Chứng chỉ & Bằng cấp Chuyên môn",
+    "subtitle": "Tổng hợp các chứng chỉ quốc tế và chuyên ngành DevOps, Cloud Computing, Kubernetes và hệ thống phần mềm đã được xác thực chính thức.",
+    "empty": "Chưa có chứng chỉ nào được hiển thị.",
+    "top_credential": "Chứng chỉ nổi bật",
+    "view_details": "Xem chi tiết chứng chỉ",
+    "verify_online": "Xác thực Online",
+    "open_pdf_title": "Mở file chứng chỉ PDF gốc",
+    "issued_date": "Ngày cấp:",
+    "verify_at": "Xác thực tại",
+    "download_pdf": "Tải PDF gốc"
   }
 }

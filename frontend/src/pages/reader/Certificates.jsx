@@ -33,13 +33,13 @@ export default function Certificates() {
       <div className="text-center max-w-2xl mx-auto mb-12">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-900 mb-4 shadow-sm">
           <Award className="w-3.5 h-3.5" />
-          <span>Professional Qualifications</span>
+          <span>{t('certificates_page.badge')}</span>
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-100">
-          Chứng chỉ & Bằng cấp Chuyên môn
+          {t('certificates_page.title')}
         </h1>
         <p className="mt-3 text-zinc-600 dark:text-zinc-400 text-sm sm:text-base leading-relaxed">
-          Tổng hợp các chứng chỉ quốc tế và chuyên ngành DevOps, Cloud Computing, Kubernetes và hệ thống phần mềm đã được xác thực chính thức.
+          {t('certificates_page.subtitle')}
         </p>
       </div>
 
@@ -53,7 +53,7 @@ export default function Certificates() {
       ) : certificates.length === 0 ? (
         <div className="text-center py-16 bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800">
           <Award className="w-12 h-12 text-zinc-400 mx-auto mb-3" />
-          <p className="text-zinc-500">Chưa có chứng chỉ nào được hiển thị.</p>
+          <p className="text-zinc-500">{t('certificates_page.empty')}</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -72,7 +72,7 @@ export default function Certificates() {
                 {isFeatured && (
                   <div className="absolute top-3 right-3 z-10 flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md">
                     <Sparkles className="w-3 h-3" />
-                    <span>Top Credential</span>
+                    <span>{t('certificates_page.top_credential')}</span>
                   </div>
                 )}
 
@@ -90,7 +90,7 @@ export default function Certificates() {
                       />
                       <div className="absolute inset-0 bg-black/30 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center gap-2 text-white text-xs font-semibold">
                         <ZoomIn className="w-4 h-4" />
-                        <span>Xem chi tiết chứng chỉ</span>
+                        <span>{t('certificates_page.view_details')}</span>
                       </div>
                     </div>
                   ) : (
@@ -159,7 +159,7 @@ export default function Certificates() {
                       className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-900/50 transition-colors"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
-                      <span>Xác thực Online</span>
+                      <span>{t('certificates_page.verify_online')}</span>
                     </a>
                   )}
 
@@ -169,7 +169,7 @@ export default function Certificates() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors"
-                      title="Mở file chứng chỉ PDF gốc"
+                      title={t('certificates_page.open_pdf_title')}
                     >
                       <FileText className="w-3.5 h-3.5 text-red-500" />
                       <span>PDF</span>
@@ -222,7 +222,7 @@ export default function Certificates() {
             {/* Modal Footer */}
             <div className="p-4 bg-zinc-50 dark:bg-zinc-900/80 flex items-center justify-between border-t border-zinc-200 dark:border-zinc-800 text-xs">
               <span className="text-zinc-500">
-                Ngày cấp: {selectedCert.issue_date || 'N/A'}
+                {t('certificates_page.issued_date')} {selectedCert.issue_date || 'N/A'}
               </span>
               <div className="flex items-center gap-2">
                 {selectedCert.credential_url && (
@@ -233,7 +233,7 @@ export default function Certificates() {
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium"
                   >
                     <ExternalLink className="w-3.5 h-3.5" />
-                    <span>Xác thực tại {selectedCert.issuer}</span>
+                    <span>{t('certificates_page.verify_at')} {selectedCert.issuer}</span>
                   </a>
                 )}
                 {selectedCert.pdf_url && (
@@ -244,7 +244,7 @@ export default function Certificates() {
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-zinc-200 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 rounded-lg hover:bg-zinc-300 dark:hover:bg-zinc-700 transition-colors font-medium"
                   >
                     <FileText className="w-3.5 h-3.5 text-red-500" />
-                    <span>Tải PDF gốc</span>
+                    <span>{t('certificates_page.download_pdf')}</span>
                   </a>
                 )}
               </div>

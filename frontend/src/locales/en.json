@@ -271,5 +271,18 @@
     "btn_create_project": "Add Project",
     "project_save_success": "Project saved successfully!",
     "delete_project_confirm": "Are you sure you want to delete this project?"
+  },
+  "certificates_page": {
+    "badge": "Professional Qualifications",
+    "title": "Certificates & Professional Credentials",
+    "subtitle": "A curated collection of officially verified international and specialized certificates in DevOps, Cloud Computing, Kubernetes, and software systems.",
+    "empty": "No certificates available yet.",
+    "top_credential": "Top Credential",
+    "view_details": "View certificate details",
+    "verify_online": "Verify Online",
+    "open_pdf_title": "Open original PDF certificate",
+    "issued_date": "Issued:",
+    "verify_at": "Verify at",
+    "download_pdf": "Download Original PDF"
   }
 }
