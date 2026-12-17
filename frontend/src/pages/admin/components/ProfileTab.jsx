@@ -179,11 +179,21 @@ export default function ProfileTab({ initialProfile, onProfileUpdated }) {
     }
   };
 
+  const parseSkillItems = (val) =>
+    typeof val === 'string' ? val.split(',').map((s) => s.trim()).filter(Boolean) : val;
+
   const handleSaveProfile = async (e) => {
     e.preventDefault();
     setIsSaving(true);
     try {
-      const res = await profileApi.updateProfile(profileForm);
+      const payload = {
+        ...profileForm,
+        skills: profileForm.skills.map((s) => ({
+          ...s,
+          items: parseSkillItems(s.items)
+        }))
+      };
+      const res = await profileApi.updateProfile(payload);
       const data = res?.data || res;
       if (onProfileUpdated) onProfileUpdated(data);
       alert(t('admin.profile_update_success'));
@@ -211,11 +221,7 @@ export default function ProfileTab({ initialProfile, onProfileUpdated }) {
 
   const updateSkillCategory = (idx, field, val) => {
     const updated = [...profileForm.skills];
-    if (field === 'items') {
-      updated[idx].items = typeof val === 'string' ? val.split(',').map((s) => s.trim()).filter(Boolean) : val;
-    } else {
-      updated[idx][field] = val;
-    }
+    updated[idx] = { ...updated[idx], [field]: val };
     setProfileForm({ ...profileForm, skills: updated });
   };
 
@@ -566,6 +572,7 @@ export default function ProfileTab({ initialProfile, onProfileUpdated }) {
                     type="text"
                     value={Array.isArray(skillGroup.items) ? skillGroup.items.join(', ') : skillGroup.items}
                     onChange={(e) => updateSkillCategory(sIdx, 'items', e.target.value)}
+                    onBlur={(e) => updateSkillCategory(sIdx, 'items', parseSkillItems(e.target.value))}
                     placeholder="Kubernetes (CKA), Docker, Proxmox..."
                     className="w-full text-xs p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900"
                   />
