@@ -587,6 +587,13 @@ def delete_post(post_id: int):
     if not post:
         return api_response(success=False, message="Post not found.", status_code=404)
 
+    # Clean up related records to avoid FK constraint errors on PostgreSQL
+    SeriesItem.query.filter_by(item_type="post", item_id=post_id).delete()
+    Comment.query.filter_by(post_id=post_id).delete()
+    PostAccessUser.query.filter_by(post_id=post_id).delete()
+    PostAccessRole.query.filter_by(post_id=post_id).delete()
+    PostExcludedUser.query.filter_by(post_id=post_id).delete()
+
     db.session.delete(post)
     db.session.commit()
     return api_response(success=True, message="Post deleted successfully.")
