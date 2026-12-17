@@ -334,6 +334,17 @@ class Post(db.Model):
         word_count = len(self.content.split()) if self.content else 0
         reading_time = max(1, round(word_count / 200))
 
+        effective_series_id = self.series_id
+        effective_series = self.series
+        effective_order_index = self.order_index
+        if effective_series_id is None:
+            si = SeriesItem.query.filter_by(item_type="post", item_id=self.id).first()
+            if si:
+                effective_series_id = si.series_id
+                effective_series = Series.query.get(si.series_id)
+                if not effective_order_index:
+                    effective_order_index = si.position
+
         data = {
             "id": self.id,
             "author_id": self.author_id,
@@ -345,16 +356,16 @@ class Post(db.Model):
             }
             if self.author
             else None,
-            "series_id": self.series_id,
+            "series_id": effective_series_id,
             "series": {
-                "id": self.series.id,
-                "title": self.series.title,
-                "slug": self.series.slug,
-                "total_posts": self.series.posts.filter_by(status="published").count(),
+                "id": effective_series.id,
+                "title": effective_series.title,
+                "slug": effective_series.slug,
+                "total_posts": effective_series.posts.filter_by(status="published").count(),
             }
-            if self.series
+            if effective_series
             else None,
-            "order_index": self.order_index,
+            "order_index": effective_order_index,
             "lang": self.lang,
             "language": self.lang,
             "title": self.title,

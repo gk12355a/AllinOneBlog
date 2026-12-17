@@ -6,7 +6,7 @@ from datetime import datetime
 from flask import Blueprint, request, current_app
 from flask_jwt_extended import jwt_required, get_jwt_identity, get_jwt
 from app.extensions import db, limiter
-from app.models import Post, Series, Comment, PostAccessUser, PostAccessRole, PostExcludedUser, User
+from app.models import Post, Series, SeriesItem, Comment, PostAccessUser, PostAccessRole, PostExcludedUser, User
 from app.services.ai_search_service import RecommendationService
 from app.services.post_access_service import get_current_user_optional, visible_posts, get_post_or_404
 from app.services.audit_service import AuditService
@@ -36,6 +36,53 @@ def verify_preview_token(post_id: int, token: str) -> bool:
     secret = current_app.config['SECRET_KEY']
     expected_sig = hmac.new(secret.encode(), f"{t_post_id}:{expire_at}".encode(), hashlib.sha256).hexdigest()
     return hmac.compare_digest(expected_sig, signature)
+
+def _sync_post_series_item(post: Post, old_series_id, new_series_id):
+    """Đồng bộ 2 chiều giữa Post.series_id/order_index và bảng SeriesItem."""
+    if old_series_id and old_series_id != new_series_id:
+        old_items = SeriesItem.query.filter_by(
+            series_id=old_series_id, item_type="post", item_id=post.id
+        ).all()
+        for oi in old_items:
+            db.session.delete(oi)
+        db.session.flush()
+        remaining = (
+            SeriesItem.query.filter_by(series_id=old_series_id)
+            .order_by(SeriesItem.position.asc())
+            .all()
+        )
+        for idx, rem in enumerate(remaining, start=1):
+            rem.position = idx
+
+    if not new_series_id:
+        # Xóa mọi SeriesItem còn sót nếu gỡ khỏi series
+        stale_items = SeriesItem.query.filter_by(item_type="post", item_id=post.id).all()
+        for si in stale_items:
+            db.session.delete(si)
+        return
+
+    existing = SeriesItem.query.filter_by(
+        series_id=new_series_id, item_type="post", item_id=post.id
+    ).first()
+    if not existing:
+        max_pos = (
+            db.session.query(db.func.max(SeriesItem.position))
+            .filter_by(series_id=new_series_id)
+            .scalar()
+            or 0
+        )
+        new_pos = post.order_index if (post.order_index and post.order_index > 0) else (max_pos + 1)
+        db.session.add(
+            SeriesItem(
+                series_id=new_series_id,
+                item_type="post",
+                item_id=post.id,
+                position=new_pos,
+            )
+        )
+        if not post.order_index:
+            post.order_index = new_pos
+
 
 @posts_bp.route("/posts", methods=["GET"])
 def get_posts():
@@ -359,6 +406,9 @@ def create_post():
     db.session.add(post)
     db.session.flush()
 
+    if post.series_id:
+        _sync_post_series_item(post, None, post.series_id)
+
     # Thêm Whitelist Users
     allowed_user_ids = data.get("allowed_user_ids") or []
     if visibility == "custom" and isinstance(allowed_user_ids, list):
@@ -410,6 +460,7 @@ def update_post(post_id: int):
 
     data = request.get_json() or {}
     old_visibility = post.visibility or "public"
+    old_series_id = post.series_id
 
     if "title" in data:
         post.title = data["title"].strip()
@@ -437,6 +488,8 @@ def update_post(post_id: int):
         post.series_id = data["series_id"]
     if "order_index" in data:
         post.order_index = data["order_index"]
+    if "series_id" in data:
+        _sync_post_series_item(post, old_series_id, post.series_id)
     if "author_id" in data and data["author_id"] is not None:
         try:
             candidate_id = int(data["author_id"])
