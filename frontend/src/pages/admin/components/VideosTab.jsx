@@ -66,8 +66,11 @@ export default function VideosTab({ videos = [], seriesList = [], posts = [], on
     if (!file) return;
 
     setIsUploadingThumb(true);
+    const formData = new FormData();
+    formData.append('file', file);
+    formData.append('folder', 'videos');
     try {
-      const res = await mediaService.uploadMedia(file, 'videos');
+      const res = await mediaService.upload(formData);
       const url = res.data?.url || res.url;
       if (url) {
         setForm((prev) => ({ ...prev, thumbnail_url: url }));

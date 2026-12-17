@@ -168,8 +168,11 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
     if (!file) return;
 
     setIsUploading(true);
+    const formData = new FormData();
+    formData.append('file', file);
+    formData.append('folder', 'series');
     try {
-      const res = await mediaService.uploadMedia(file, 'series');
+      const res = await mediaService.upload(formData);
       const url = res.data?.url || res.url;
       if (url) {
         setSeriesForm((prev) => ({ ...prev, cover_image: url }));
