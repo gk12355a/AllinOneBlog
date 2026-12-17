@@ -11,7 +11,7 @@ import PaginationControl from './PaginationControl';
 import NotionEditor from './NotionEditor';
 
 export default function PostsTab({ posts = [], onPostsUpdated }) {
-  const { t } = useApp();
+  const { t, user } = useApp();
 
   const [seriesList, setSeriesList] = useState([]);
   const [allUsersList, setAllUsersList] = useState([]);
@@ -44,7 +44,8 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
     excluded_user_ids: [],
     tags: 'python, web',
     series_id: '',
-    order_index: 0
+    order_index: 0,
+    author_id: ''
   };
   const [newPost, setNewPost] = useState(initialPostState);
   const [userSearchQuery, setUserSearchQuery] = useState('');
@@ -95,7 +96,10 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
 
   const handleOpenCreateModal = () => {
     setEditingPostId(null);
-    setNewPost(initialPostState);
+    setNewPost({
+      ...initialPostState,
+      author_id: user?.id ? String(user.id) : ''
+    });
     setUserSearchQuery('');
     setExcludeSearchQuery('');
     setIsModalOpen(true);
@@ -120,7 +124,8 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
       excluded_user_ids: excludedUids,
       tags: Array.isArray(post.tags) ? post.tags.join(', ') : (post.tags || ''),
       series_id: post.series_id || '',
-      order_index: post.order_index || 0
+      order_index: post.order_index || 0,
+      author_id: post.author_id ? String(post.author_id) : (post.author?.id ? String(post.author.id) : '')
     });
     setIsModalOpen(true);
 
@@ -143,6 +148,7 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
             excluded_user_ids: exUids.length > 0 ? exUids : prev.excluded_user_ids,
             series_id: data.series_id || prev.series_id,
             order_index: data.order_index ?? prev.order_index,
+            author_id: data.author_id ? String(data.author_id) : prev.author_id,
             tags: Array.isArray(data.tags) ? data.tags.join(', ') : (data.tags || prev.tags)
           }));
         }
@@ -192,6 +198,7 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
       lang: newPost.language,
       series_id: newPost.series_id ? parseInt(newPost.series_id, 10) : null,
       order_index: parseInt(newPost.order_index, 10) || 0,
+      author_id: newPost.author_id ? parseInt(newPost.author_id, 10) : undefined,
       tags: typeof newPost.tags === 'string' ? newPost.tags.split(',').map((s) => s.trim()).filter(Boolean) : newPost.tags
     };
 
@@ -513,7 +520,7 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div>
                   <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1">
                     {t('admin.language')}
@@ -538,6 +545,23 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                   >
                     <option value="draft">{t('admin.draft')}</option>
                     <option value="published">{t('admin.published')}</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1">
+                    Tác giả
+                  </label>
+                  <select
+                    value={newPost.author_id || ''}
+                    onChange={(e) => setNewPost({ ...newPost, author_id: e.target.value })}
+                    className="w-full text-xs p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 font-medium"
+                  >
+                    <option value="">Mặc định (Người tạo)</option>
+                    {allUsersList.map((u) => (
+                      <option key={u.id} value={String(u.id)}>
+                        {u.display_name ? `${u.display_name} (@${u.username})` : `@${u.username}`}
+                      </option>
+                    ))}
                   </select>
                 </div>
                 <div className="col-span-2 sm:col-span-1">

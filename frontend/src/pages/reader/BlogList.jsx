@@ -473,12 +473,15 @@ export default function BlogList() {
                       ))}
                     </div>
 
-                    <div className="flex items-center gap-1.5 shrink-0" title="Tác giả: Đỗ Trí Kiên">
+                    <div
+                      className="flex items-center gap-1.5 shrink-0"
+                      title={`Tác giả: ${post.author?.display_name || post.author?.username || 'tumivn'}`}
+                    >
                       <div className="w-5 h-5 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-500 text-white flex items-center justify-center font-bold text-[10px] shadow-sm">
-                        K
+                        {(post.author?.display_name || post.author?.username || 'K').charAt(0).toUpperCase()}
                       </div>
                       <span className="text-xs text-zinc-500 dark:text-zinc-400 font-medium hidden sm:inline">
-                        @tumivn
+                        @{post.author?.username || 'tumivn'}
                       </span>
                     </div>
                   </div>

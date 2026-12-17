@@ -329,8 +329,19 @@ def create_post():
     if visibility not in ("public", "logged_in", "role", "custom", "unlisted"):
         visibility = "public"
 
+    author_id = admin_id
+    if data.get("author_id") is not None:
+        try:
+            candidate_id = int(data["author_id"])
+            if User.query.get(candidate_id):
+                author_id = candidate_id
+            else:
+                return api_response(success=False, message="Author user not found.", status_code=400)
+        except (ValueError, TypeError):
+            return api_response(success=False, message="Invalid author_id.", status_code=400)
+
     post = Post(
-        author_id=admin_id,
+        author_id=author_id,
         title=title,
         slug=slug,
         excerpt=data.get("excerpt", "").strip(),
@@ -426,6 +437,15 @@ def update_post(post_id: int):
         post.series_id = data["series_id"]
     if "order_index" in data:
         post.order_index = data["order_index"]
+    if "author_id" in data and data["author_id"] is not None:
+        try:
+            candidate_id = int(data["author_id"])
+            if User.query.get(candidate_id):
+                post.author_id = candidate_id
+            else:
+                return api_response(success=False, message="Author user not found.", status_code=400)
+        except (ValueError, TypeError):
+            return api_response(success=False, message="Invalid author_id.", status_code=400)
 
     # Cập nhật Visibility & Whitelist
     new_visibility = data.get("visibility", post.visibility)

@@ -414,7 +414,7 @@ export default function BlogDetail() {
                 <Eye className="w-3.5 h-3.5" />
                 {post.views} lượt xem
               </span>
-              <span>Tác giả: @tumivn</span>
+              <span>Tác giả: {post.author?.display_name || (post.author?.username ? `@${post.author.username}` : '@tumivn')}</span>
             </div>
 
             <h1 className="text-3xl sm:text-5xl font-extrabold text-zinc-900 dark:text-zinc-100 tracking-tight leading-tight">

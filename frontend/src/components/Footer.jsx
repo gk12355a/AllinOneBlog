@@ -40,7 +40,7 @@ export default function Footer() {
         <div className="mt-8 pt-8 border-t border-zinc-200/80 dark:border-zinc-800 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-600 dark:text-zinc-400">
           <p>© {new Date().getFullYear()} AllinOneBlog. {t('footer.built_with')}</p>
           <p className="flex items-center gap-1 mt-2 sm:mt-0">
-            {t('footer.engineered_with')} <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500" /> & Clean Architecture
+            {t('footer.engineered_with')}
           </p>
         </div>
       </div>
