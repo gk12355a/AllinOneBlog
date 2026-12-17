@@ -162,7 +162,7 @@ export default function Home() {
         {/* Avatar Card */}
         <div className="shrink-0 relative">
           <div className="w-48 h-48 sm:w-64 sm:h-64 rounded-3xl overflow-hidden p-1.5 bg-gradient-to-tr from-blue-600 via-indigo-500 to-emerald-400 shadow-2xl">
-            {loading ? (
+            {!profile ? (
               <div className="w-full h-full rounded-2xl bg-zinc-200 dark:bg-zinc-800 animate-pulse" />
             ) : (
               <img
