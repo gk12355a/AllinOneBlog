@@ -50,6 +50,7 @@
     "sending": "Đang gửi tin nhắn..."
   },
   "blog": {
+    "translationUnavailable": "This post is not yet available in Vietnamese",
     "title": "Bài Viết & Chia Sẻ Kỹ Thuật",
     "subtitle": "Tổng hợp các bài viết hướng dẫn chuyên sâu về kiến trúc sạch, full-stack development và AI.",
     "search_placeholder": "Tìm kiếm bài viết theo tiêu đề...",
@@ -195,6 +196,13 @@
     "title": "Tiêu đề bài viết",
     "slug": "Đường dẫn Slug (bỏ trống để tự tạo)",
     "language": "Ngôn ngữ",
+    "translationSection": "Bản dịch (Translation)",
+    "createTranslationEn": "Tạo bản dịch EN",
+    "createTranslationVi": "Tạo bản dịch VI",
+    "creatingTranslation": "Đang tạo...",
+    "linkedTranslations": "Bản dịch liên kết:",
+    "translationGroupId": "Translation Group ID",
+    "translationGroupPlaceholder": "Nhập ID nhóm bản dịch để liên kết...",
     "status": "Trạng thái",
     "draft": "Bản nháp",
     "published": "Công khai",

@@ -50,6 +50,7 @@
     "sending": "Sending message..."
   },
   "blog": {
+    "translationUnavailable": "Bài viết này chưa có bản dịch tiếng Anh",
     "title": "Articles & Technical Insights",
     "subtitle": "Curated deep dives into clean architecture, full-stack development, and artificial intelligence.",
     "search_placeholder": "Search articles by title...",
@@ -195,6 +196,13 @@
     "title": "Title",
     "slug": "Slug (leave empty to auto-generate)",
     "language": "Language",
+    "translationSection": "Translation",
+    "createTranslationEn": "Create EN Translation",
+    "createTranslationVi": "Create VI Translation",
+    "creatingTranslation": "Creating...",
+    "linkedTranslations": "Linked translations:",
+    "translationGroupId": "Translation Group ID",
+    "translationGroupPlaceholder": "Enter translation group ID to link...",
     "status": "Status",
     "draft": "Draft",
     "published": "Published",

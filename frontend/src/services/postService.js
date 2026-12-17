@@ -13,6 +13,8 @@ export const postService = {
   createPost: (data) => api.post('/admin/posts', data),
   updatePost: (id, data) => api.put(`/admin/posts/${id}`, data),
   deletePost: (id) => api.delete(`/admin/posts/${id}`),
+  createPostTranslation: (postId, targetLanguage) =>
+    api.post(`/admin/posts/${postId}/create-translation`, targetLanguage ? { target_language: targetLanguage } : {}),
   // Comment APIs
   getComments: (slug) => api.get(`/posts/${slug}/comments`),
   addComment: (slug, content, parentId = null) => api.post(`/posts/${slug}/comments`, { content, parent_id: parentId }),

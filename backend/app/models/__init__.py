@@ -286,6 +286,7 @@ class Post(db.Model):
     series_id = db.Column(db.Integer, db.ForeignKey("series.id"), nullable=True)
     order_index = db.Column(db.Integer, default=0)
     lang = db.Column(db.String(10), default="vi", index=True)  # "vi" | "en"
+    translation_group_id = db.Column(db.String(64), nullable=True, index=True)
     title = db.Column(db.String(255), nullable=False)
     slug = db.Column(db.String(255), unique=True, nullable=False, index=True)
     excerpt = db.Column(db.Text, default="")
@@ -368,6 +369,24 @@ class Post(db.Model):
             "order_index": effective_order_index,
             "lang": self.lang,
             "language": self.lang,
+            "translation_group_id": self.translation_group_id,
+            "translations": [
+                {
+                    "id": p.id,
+                    "language": p.lang,
+                    "slug": p.slug,
+                    "title": p.title,
+                    "status": p.status,
+                }
+                for p in (
+                    Post.query.filter(
+                        Post.translation_group_id == self.translation_group_id,
+                        Post.id != self.id,
+                    ).all()
+                    if self.translation_group_id
+                    else []
+                )
+            ],
             "title": self.title,
             "slug": self.slug,
             "excerpt": self.excerpt,

@@ -45,9 +45,11 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
     tags: 'python, web',
     series_id: '',
     order_index: 0,
-    author_id: ''
+    author_id: '',
+    translation_group_id: ''
   };
   const [newPost, setNewPost] = useState(initialPostState);
+  const [creatingTranslation, setCreatingTranslation] = useState(false);
   const [userSearchQuery, setUserSearchQuery] = useState('');
   const [excludeSearchQuery, setExcludeSearchQuery] = useState('');
   const [previewToken, setPreviewToken] = useState(null);
@@ -125,7 +127,8 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
       tags: Array.isArray(post.tags) ? post.tags.join(', ') : (post.tags || ''),
       series_id: post.series_id || '',
       order_index: post.order_index || 0,
-      author_id: post.author_id ? String(post.author_id) : (post.author?.id ? String(post.author.id) : '')
+      author_id: post.author_id ? String(post.author_id) : (post.author?.id ? String(post.author.id) : ''),
+      translation_group_id: post.translation_group_id || ''
     });
     setIsModalOpen(true);
 
@@ -149,7 +152,8 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
             series_id: data.series_id || prev.series_id,
             order_index: data.order_index ?? prev.order_index,
             author_id: data.author_id ? String(data.author_id) : prev.author_id,
-            tags: Array.isArray(data.tags) ? data.tags.join(', ') : (data.tags || prev.tags)
+            tags: Array.isArray(data.tags) ? data.tags.join(', ') : (data.tags || prev.tags),
+            translation_group_id: data.translation_group_id ?? prev.translation_group_id
           }));
         }
       } catch (err) {
@@ -199,7 +203,8 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
       series_id: newPost.series_id ? parseInt(newPost.series_id, 10) : null,
       order_index: parseInt(newPost.order_index, 10) || 0,
       author_id: newPost.author_id ? parseInt(newPost.author_id, 10) : undefined,
-      tags: typeof newPost.tags === 'string' ? newPost.tags.split(',').map((s) => s.trim()).filter(Boolean) : newPost.tags
+      tags: typeof newPost.tags === 'string' ? newPost.tags.split(',').map((s) => s.trim()).filter(Boolean) : newPost.tags,
+      translation_group_id: newPost.translation_group_id ? newPost.translation_group_id.trim() : null
     };
 
     if (editingPostId && newPost.visibility !== 'public' && newPost.series_id) {
@@ -226,6 +231,24 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
       alert(err.response?.data?.message || err?.message || 'Error saving post');
     } finally {
       setIsSaving(false);
+    }
+  };
+
+  const handleCreateTranslation = async () => {
+    if (!editingPostId || creatingTranslation) return;
+    const targetLang = newPost.language === 'vi' ? 'en' : 'vi';
+    setCreatingTranslation(true);
+    try {
+      const res = await postApi.createPostTranslation(editingPostId, targetLang);
+      const createdPost = res?.data?.post || res?.data || res;
+      if (onPostsUpdated) onPostsUpdated();
+      if (createdPost && createdPost.id) {
+        await handleOpenEditModal(createdPost);
+      }
+    } catch (err) {
+      alert(err.response?.data?.message || err?.message || 'Error creating translation');
+    } finally {
+      setCreatingTranslation(false);
     }
   };
 
@@ -577,6 +600,71 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                   />
                 </div>
               </div>
+
+              {editingPostId && (
+                <div className="p-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-950/60 space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                      {t('admin.translationSection', 'Bản dịch (Translation)')}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={handleCreateTranslation}
+                      disabled={creatingTranslation}
+                      className="px-2.5 py-1 text-xs font-semibold rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white disabled:opacity-50 transition-colors"
+                    >
+                      {creatingTranslation
+                        ? t('admin.creatingTranslation', 'Đang tạo...')
+                        : (newPost.language === 'vi'
+                            ? t('admin.createTranslationEn', 'Tạo bản dịch EN')
+                            : t('admin.createTranslationVi', 'Tạo bản dịch VI'))}
+                    </button>
+                  </div>
+
+                  {(() => {
+                    const siblings = (posts || []).filter(
+                      (p) => p.id !== editingPostId && newPost.translation_group_id && p.translation_group_id === newPost.translation_group_id
+                    );
+                    if (siblings.length > 0) {
+                      return (
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                            {t('admin.linkedTranslations', 'Bản dịch liên kết:')}
+                          </span>
+                          {siblings.map((sib) => (
+                            <button
+                              key={sib.id}
+                              type="button"
+                              onClick={() => handleOpenEditModal(sib)}
+                              className="inline-flex items-center gap-1.5 px-2 py-1 text-[11px] font-medium rounded-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-200 hover:border-indigo-500 transition-colors"
+                            >
+                              <span className="uppercase font-bold text-indigo-600 dark:text-indigo-400">
+                                {sib.language || sib.lang || 'vi'}
+                              </span>
+                              <span className="truncate max-w-[180px]">{sib.title}</span>
+                              <span className="text-[10px] text-zinc-400">({sib.status})</span>
+                            </button>
+                          ))}
+                        </div>
+                      );
+                    }
+                    return null;
+                  })()}
+
+                  <div className="flex items-center gap-2">
+                    <label className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400 whitespace-nowrap">
+                      {t('admin.translationGroupId', 'Translation Group ID')}:
+                    </label>
+                    <input
+                      type="text"
+                      value={newPost.translation_group_id || ''}
+                      onChange={(e) => setNewPost({ ...newPost, translation_group_id: e.target.value })}
+                      placeholder={t('admin.translationGroupPlaceholder', 'Nhập ID nhóm bản dịch để liên kết...')}
+                      className="flex-1 text-xs px-2.5 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 font-mono"
+                    />
+                  </div>
+                </div>
+              )}
 
               {/* Phân quyền truy cập (Visibility & Exclude) */}
               <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-950/60 border border-zinc-200 dark:border-zinc-800 space-y-3">

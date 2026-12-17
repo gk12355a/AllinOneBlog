@@ -82,6 +82,11 @@ def create_app(config_class=Config):
                     if "user_id" not in mcp_cols:
                         db.session.execute(text("ALTER TABLE mcp_tokens ADD COLUMN user_id INTEGER"))
                         db.session.commit()
+                if "posts" in inspector.get_table_names():
+                    post_cols = [c["name"] for c in inspector.get_columns("posts")]
+                    if "translation_group_id" not in post_cols:
+                        db.session.execute(text("ALTER TABLE posts ADD COLUMN translation_group_id VARCHAR(64)"))
+                        db.session.commit()
             except Exception:
                 db.session.rollback()
             from app.models import User

@@ -1,5 +1,5 @@
 ﻿import React, { useState, useEffect } from 'react';
-import { useParams, Link, useSearchParams } from 'react-router-dom';
+import { useParams, Link, useSearchParams, useNavigate } from 'react-router-dom';
 import {
   Clock,
   Eye,
@@ -30,9 +30,10 @@ import DOMPurify from 'dompurify';
 
 export default function BlogDetail() {
   const { slug } = useParams();
+  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const previewToken = searchParams.get('preview');
-  const { user, readingFontSize, t } = useApp();
+  const { user, readingFontSize, t, lang } = useApp();
   const [post, setPost] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -89,11 +90,35 @@ export default function BlogDetail() {
   const fetchedRef = React.useRef(false);
 
   useEffect(() => {
+    const postLang = post?.language || post?.lang;
+    if (post && postLang && lang && postLang !== lang && Array.isArray(post.translations)) {
+      const sibling = post.translations.find(
+        (tr) => (tr.language || tr.lang) === lang && tr.status === 'published' && tr.slug
+      );
+      if (sibling) {
+        navigate(`/blog/${sibling.slug}`, { replace: true });
+      }
+    }
+  }, [post, lang, navigate]);
+
+  useEffect(() => {
     if (readingFontSize) {
       const mapped = readingFontSize === 'small' ? 'sm' : readingFontSize === 'large' ? 'lg' : 'base';
       setFontSize(mapped);
     }
   }, [readingFontSize]);
+
+  useEffect(() => {
+    const postLang = post?.language || post?.lang;
+    if (post && postLang && lang && postLang !== lang && Array.isArray(post.translations)) {
+      const sibling = post.translations.find(
+        (tr) => (tr.language || tr.lang) === lang && tr.status === 'published' && tr.slug
+      );
+      if (sibling) {
+        navigate(`/blog/${sibling.slug}`, { replace: true });
+      }
+    }
+  }, [post, lang, navigate]);
 
   useEffect(() => {
     // Ngăn React StrictMode kích hoạt 2 lần trong 1 lần vào trang
@@ -400,6 +425,11 @@ export default function BlogDetail() {
       <div className={`grid gap-12 ${isReaderMode || !hasHeadings ? 'max-w-3xl mx-auto w-full' : 'grid-cols-1 lg:grid-cols-4'}`}>
         {/* Article Content Body */}
         <article className={`space-y-6 ${isReaderMode || !hasHeadings ? 'w-full' : 'lg:col-span-3'}`}>
+          {(post.language || post.lang) && lang && (post.language || post.lang) !== lang && (
+            <div className="px-4 py-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/50 text-xs text-amber-800 dark:text-amber-300">
+              {t('blog.translationUnavailable')}
+            </div>
+          )}
           {/* Header Metadata */}
           <div className="space-y-4">
             <div className="flex items-center gap-3 text-xs text-zinc-500 dark:text-zinc-400 font-mono">

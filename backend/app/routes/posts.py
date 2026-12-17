@@ -2,6 +2,7 @@ import hmac
 import hashlib
 import time
 import json
+import uuid
 from datetime import datetime
 from flask import Blueprint, request, current_app
 from flask_jwt_extended import jwt_required, get_jwt_identity, get_jwt
@@ -399,6 +400,7 @@ def create_post():
         visibility=visibility,
         tags=",".join([t.strip() for t in data.get("tags", [])]) if isinstance(data.get("tags"), list) else data.get("tags", "").strip(),
         lang=data.get("lang", "vi"),
+        translation_group_id=(data.get("translation_group_id") or "").strip() or str(uuid.uuid4()),
         series_id=data.get("series_id"),
         order_index=data.get("order_index", 0),
         published_at=published_at
@@ -484,6 +486,8 @@ def update_post(post_id: int):
         post.tags = ",".join([t.strip() for t in data["tags"]]) if isinstance(data["tags"], list) else data["tags"].strip()
     if "lang" in data or "language" in data:
         post.lang = data.get("lang") or data.get("language")
+    if "translation_group_id" in data:
+        post.translation_group_id = (data.get("translation_group_id") or "").strip() or None
     if "series_id" in data:
         post.series_id = data["series_id"]
     if "order_index" in data:
@@ -586,3 +590,52 @@ def delete_post(post_id: int):
     db.session.delete(post)
     db.session.commit()
     return api_response(success=True, message="Post deleted successfully.")
+
+
+@posts_bp.route("/admin/posts/<int:post_id>/create-translation", methods=["POST"])
+@admin_required()
+def create_post_translation(post_id: int):
+    source = Post.query.get(post_id)
+    if not source:
+        return api_response(success=False, message="Post not found.", status_code=404)
+
+    data = request.get_json(silent=True) or {}
+    target_language = (data.get("target_language") or "").strip()
+    if not target_language:
+        target_language = "en" if source.lang == "vi" else "vi"
+
+    if not source.translation_group_id:
+        source.translation_group_id = str(uuid.uuid4())
+
+    base_slug = f"{source.slug}-{target_language}"
+    slug = base_slug
+    counter = 1
+    while Post.query.filter_by(slug=slug).first():
+        slug = f"{base_slug}-{counter}"
+        counter += 1
+
+    translated = Post(
+        author_id=source.author_id,
+        series_id=source.series_id,
+        order_index=source.order_index,
+        lang=target_language,
+        translation_group_id=source.translation_group_id,
+        title=source.title,
+        slug=slug,
+        excerpt=source.excerpt,
+        content=source.content,
+        content_type=source.content_type,
+        cover_image=source.cover_image,
+        status="draft",
+        visibility=source.visibility,
+        tags=source.tags,
+    )
+    db.session.add(translated)
+    db.session.commit()
+
+    return api_response(
+        success=True,
+        data=translated.to_dict(include_content=True, include_access=True),
+        message="Translation draft created successfully.",
+        status_code=201,
+    )
