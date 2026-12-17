@@ -1123,6 +1123,9 @@ class SeriesItem(db.Model):
         thumbnail_url = ""
         status = "published"
 
+        lang = ""
+        translations = []
+
         if self.item_type == "post" and self.post:
             title = self.title_override or self.post.title
             slug = self.post.slug
@@ -1131,6 +1134,24 @@ class SeriesItem(db.Model):
             word_count = len(self.post.content.split()) if self.post.content else 0
             read_mins = max(1, round(word_count / 200))
             duration = f"{read_mins} phút đọc"
+            lang = self.post.lang
+            if self.post.translation_group_id:
+                siblings = Post.query.filter(
+                    Post.translation_group_id == self.post.translation_group_id,
+                    Post.id != self.post.id,
+                ).all()
+                for p in siblings:
+                    p_wc = len(p.content.split()) if p.content else 0
+                    translations.append(
+                        {
+                            "id": p.id,
+                            "language": p.lang,
+                            "slug": p.slug,
+                            "title": p.title,
+                            "status": p.status,
+                            "reading_time": max(1, round(p_wc / 200)),
+                        }
+                    )
         elif self.item_type == "video" and self.video:
             title = self.title_override or self.video.title
             slug = self.video.slug
@@ -1155,6 +1176,8 @@ class SeriesItem(db.Model):
             "status": status,
             "note": self.note or "",
             "is_required": bool(self.is_required),
+            "lang": lang,
+            "translations": translations,
         }
 
 

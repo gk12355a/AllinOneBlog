@@ -328,7 +328,17 @@ export default function SeriesDetail() {
               const isPost = item.item_type === 'post';
               const isVideo = item.item_type === 'video';
               const isPlaceholder = item.item_type === 'placeholder';
-              const linkUrl = getStepLink(item);
+              const sibling =
+                isPost && item.lang && item.lang !== lang
+                  ? (item.translations || []).find(
+                      (tr) => tr.language === lang && tr.status === 'published'
+                    )
+                  : null;
+              const displayTitle = sibling ? sibling.title : item.title;
+              const displayDuration = sibling?.reading_time
+                ? `${sibling.reading_time} phút đọc`
+                : item.duration;
+              const linkUrl = sibling ? `/blog/${sibling.slug}` : getStepLink(item);
 
               return (
                 <div key={item.id} className="relative group">
@@ -379,7 +389,7 @@ export default function SeriesDetail() {
 
                           <span className="flex items-center gap-1 text-zinc-500 dark:text-zinc-400 font-normal">
                             <Clock className="w-3.5 h-3.5" />
-                            {item.duration || 'N/A'}
+                            {displayDuration || 'N/A'}
                           </span>
                         </div>
 
@@ -392,7 +402,7 @@ export default function SeriesDetail() {
                       </div>
 
                       <h3 className="font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors text-base sm:text-lg mt-3 leading-snug">
-                        {item.title}
+                        {displayTitle}
                       </h3>
 
                       {item.note && (

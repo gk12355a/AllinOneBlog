@@ -623,8 +623,8 @@ def create_post_translation(post_id: int):
 
     translated = Post(
         author_id=source.author_id,
-        series_id=source.series_id,
-        order_index=source.order_index,
+        series_id=None,
+        order_index=0,
         lang=target_language,
         translation_group_id=source.translation_group_id,
         title=source.title,
