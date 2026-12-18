@@ -1,3 +1,4 @@
+import os
 import time
 from xml.sax.saxutils import escape
 from flask import Blueprint, Response, current_app
@@ -33,7 +34,7 @@ def health_check():
 @system_bp.route("/sitemap.xml", methods=["GET"])
 def sitemap():
     """Tự động sinh dynamic XML Sitemap cho SEO. CHỈ chứa bài viết công khai (Public) để chống rò rỉ Stealth."""
-    base_url = "http://localhost:5173"
+    base_url = os.environ.get("FRONTEND_URL", "https://allin-one-blog.vercel.app").rstrip("/")
     
     posts = Post.query.filter_by(status="published", visibility="public").all()
     projects = Project.query.all()
@@ -71,7 +72,7 @@ def sitemap():
 @system_bp.route("/rss.xml", methods=["GET"])
 def rss_feed():
     """Tự động sinh RSS 2.0 Feed bài viết. CHỈ chứa bài viết công khai (Public) để chống rò rỉ Stealth."""
-    base_url = "http://localhost:5173"
+    base_url = os.environ.get("FRONTEND_URL", "https://allin-one-blog.vercel.app").rstrip("/")
     posts = Post.query.filter_by(status="published", visibility="public").order_by(Post.created_at.desc()).limit(20).all()
     
     rss = [
