@@ -164,7 +164,8 @@ def create_app(config_class=Config):
                     try:
                         db.session.execute(text(sql))
                         db.session.commit()
-                    except Exception:
+                    except Exception as e:
+                        print(f"[MIGRATION ERROR] {sql}: {e}", flush=True)
                         db.session.rollback()
 
                 migrations = {
@@ -304,6 +305,7 @@ def create_app(config_class=Config):
     def internal_error(error):
         g.error_detail = str(error)
         g.error_traceback = traceback.format_exc()
+        print(g.error_traceback, flush=True)
         return jsonify({"success": False, "message": "Internal server error."}), 500
 
     return app
