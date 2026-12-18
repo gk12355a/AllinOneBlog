@@ -131,15 +131,31 @@ export default function SeriesDetail() {
     );
   }
 
-  // Unified items list
-  const items = series.items || [];
-  const publishedItems = items.filter(it => it.item_type !== 'placeholder');
-  const totalCount = items.length;
-  const completedCount = items.filter(it => completedItemIds.includes(it.id)).length;
+  // Unified items list, deduplicated by translation_group_id for posts
+  const rawItems = series.items || [];
+  const visibleItems = [];
+  const seenGroupIndex = new Map();
+  for (const it of rawItems) {
+    if (it.item_type === 'post' && it.translation_group_id) {
+      const gid = it.translation_group_id;
+      if (seenGroupIndex.has(gid)) {
+        const existingIdx = seenGroupIndex.get(gid);
+        if (it.lang === lang && visibleItems[existingIdx].lang !== lang) {
+          visibleItems[existingIdx] = it;
+        }
+        continue;
+      }
+      seenGroupIndex.set(gid, visibleItems.length);
+    }
+    visibleItems.push(it);
+  }
+  const publishedItems = visibleItems.filter(it => it.item_type !== 'placeholder');
+  const totalCount = visibleItems.length;
+  const completedCount = visibleItems.filter(it => completedItemIds.includes(it.id)).length;
   const progressPercent = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
 
   // Next learning step (first incomplete item or first published item)
-  const nextIncompleteItem = items.find(it => it.item_type !== 'placeholder' && !completedItemIds.includes(it.id)) || publishedItems[0];
+  const nextIncompleteItem = visibleItems.find(it => it.item_type !== 'placeholder' && !completedItemIds.includes(it.id)) || publishedItems[0];
 
   const getStepLink = (item) => {
     if (item.item_type === 'post') return `/blog/${item.slug}`;
@@ -323,7 +339,7 @@ export default function SeriesDetail() {
 
           {/* Timeline Container */}
           <div className="relative pl-6 sm:pl-8 space-y-6 before:absolute before:left-3 sm:before:left-4 before:top-4 before:bottom-4 before:w-0.5 before:bg-zinc-200 dark:before:bg-zinc-800">
-            {items.map((item, idx) => {
+            {visibleItems.map((item, idx) => {
               const isCompleted = completedItemIds.includes(item.id);
               const isPost = item.item_type === 'post';
               const isVideo = item.item_type === 'video';

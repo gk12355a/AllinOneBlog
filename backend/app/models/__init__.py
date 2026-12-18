@@ -1177,6 +1177,11 @@ class SeriesItem(db.Model):
             "note": self.note or "",
             "is_required": bool(self.is_required),
             "lang": lang,
+            "translation_group_id": (
+                self.post.translation_group_id
+                if self.item_type == "post" and self.post
+                else None
+            ),
             "translations": translations,
         }
 
