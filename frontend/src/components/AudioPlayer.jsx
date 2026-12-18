@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { Volume2, Play, Pause, RotateCcw } from 'lucide-react';
+import { useApp } from '../contexts/AppContext';
 
 export default function AudioPlayer({ textContent, title }) {
+  const { t } = useApp();
   const [isPlaying, setIsPlaying] = useState(false);
   const [isSupported, setIsSupported] = useState(false);
   const [utterance, setUtterance] = useState(null);
@@ -66,7 +68,7 @@ export default function AudioPlayer({ textContent, title }) {
           <span>[🔊 audio-tts]</span>
         </span>
         <span className="font-medium text-xs text-zinc-700 dark:text-[#828bb8] truncate">
-          Nghe đọc bài viết bằng Audio
+          {t('audio.listen_label')}
         </span>
       </div>
       <div className="flex items-center gap-1.5 shrink-0">
@@ -77,16 +79,16 @@ export default function AudioPlayer({ textContent, title }) {
               ? 'bg-amber-600 border-amber-600 text-white dark:bg-[#e0af68] dark:border-[#e0af68] dark:text-[#1a1b26]'
               : 'bg-blue-600 border-blue-600 text-white dark:bg-[#7aa2f7] dark:border-[#7aa2f7] dark:text-[#1a1b26] hover:opacity-90'
           }`}
-          title={isPlaying ? 'Tạm dừng' : 'Nghe ngay'}
+          title={isPlaying ? t('audio.pause') : t('audio.play')}
         >
           {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-          <span>{isPlaying ? '[⏸ pause] Tạm dừng' : '[▶ play] Nghe ngay'}</span>
+          <span>{isPlaying ? `[⏸ pause] ${t('audio.pause')}` : `[▶ play] ${t('audio.play')}`}</span>
         </button>
         {isPlaying && (
           <button
             onClick={restartAudio}
             className="p-1.5 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-700 dark:text-[#c0caf5] hover:border-blue-600 dark:hover:border-[#7aa2f7] hover:text-blue-600 dark:hover:text-[#7aa2f7] transition-colors"
-            title="Nghe lại từ đầu"
+            title={t('audio.restart')}
           >
             <RotateCcw className="w-3.5 h-3.5" />
           </button>

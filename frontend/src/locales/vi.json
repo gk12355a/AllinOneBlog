@@ -412,5 +412,11 @@
     "cancel": "Hủy",
     "save": "Lưu",
     "close": "Đóng"
+  },
+  "audio": {
+    "listen_label": "Nghe đọc bài viết bằng Audio",
+    "play": "Nghe ngay",
+    "pause": "Tạm dừng",
+    "restart": "Nghe lại từ đầu"
   }
 }

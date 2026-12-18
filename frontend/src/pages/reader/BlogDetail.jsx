@@ -384,7 +384,7 @@ export default function BlogDetail() {
       <div className={`grid gap-10 ${isReaderMode || !hasHeadings ? 'max-w-[72ch] mx-auto w-full' : 'grid-cols-1 lg:grid-cols-4'}`}>
         {/* Article Content Body */}
         <article className={`space-y-6 min-w-0 ${isReaderMode || !hasHeadings ? 'w-full' : 'lg:col-span-3 max-w-[72ch] w-full'}`}>
-          {(post.language || post.lang) && lang && (post.language || post.lang) !== lang && (
+          {lang === 'en' && !post.title_en && !post.content_en && (
             <div className="px-4 py-2.5 rounded bg-amber-50 dark:bg-[#24283b] border border-amber-400 dark:border-[#e0af68]/60 text-xs font-medium text-amber-800 dark:text-[#e0af68]">
               {t('blog.translationUnavailable')}
             </div>
