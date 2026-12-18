@@ -196,6 +196,10 @@ def create_app(config_class=Config):
                         ("title_en", "ALTER TABLE albums ADD COLUMN title_en VARCHAR(255) DEFAULT ''"),
                         ("description_en", "ALTER TABLE albums ADD COLUMN description_en TEXT DEFAULT ''"),
                     ],
+                    "series": [
+                        ("title_en", "ALTER TABLE series ADD COLUMN title_en VARCHAR(255) DEFAULT ''"),
+                        ("description_en", "ALTER TABLE series ADD COLUMN description_en TEXT DEFAULT ''"),
+                    ],
                 }
 
                 for table_name, columns in migrations.items():
