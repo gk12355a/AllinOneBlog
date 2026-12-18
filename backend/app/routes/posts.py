@@ -608,6 +608,8 @@ def delete_post(post_id: int):
     PostAccessUser.query.filter_by(post_id=post_id).delete()
     PostAccessRole.query.filter_by(post_id=post_id).delete()
     PostExcludedUser.query.filter_by(post_id=post_id).delete()
+    for tbl in ("reading_history", "liked_posts", "saved_posts"):
+        db.session.execute(db.text(f"DELETE FROM {tbl} WHERE post_id = :pid"), {"pid": post_id})
 
     db.session.delete(post)
     db.session.commit()
