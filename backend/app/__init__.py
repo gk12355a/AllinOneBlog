@@ -1,9 +1,66 @@
 import os
+import re
 from flask import Flask, jsonify
 from flasgger import Swagger
 from werkzeug.middleware.proxy_fix import ProxyFix
 from app.config import Config
 from app.extensions import db, jwt, limiter, cors, socketio
+
+def _build_swagger_paths(app):
+    """Build OpenAPI paths dictionary from registered Flask routes."""
+    excluded_prefixes = ("/apidocs", "/flasgger_static", "/apispec_1.json", "/static")
+    tag_rules = [
+        ("/api/auth", "Auth"),
+        ("/api/admin/posts", "Posts"),
+        ("/api/posts", "Posts"),
+        ("/api/admin/series", "Series"),
+        ("/api/series", "Series"),
+        ("/api/projects", "Projects"),
+        ("/api/certificates", "Certificates"),
+        ("/api/admin/media", "Media"),
+        ("/api/media", "Media"),
+        ("/api/messages", "Messages"),
+        ("/api/admin/users", "Users"),
+        ("/api/profile", "Profile"),
+        ("/mcp", "MCP"),
+    ]
+    paths = {}
+    for rule in sorted(app.url_map.iter_rules(), key=lambda r: r.rule):
+        if rule.endpoint == "static" or any(rule.rule.startswith(p) for p in excluded_prefixes):
+            continue
+        swagger_path = re.sub(r"<(?:([^:>]+):)?([^>]+)>", r"{\2}", rule.rule)
+        path_params = [
+            {
+                "name": name,
+                "in": "path",
+                "required": True,
+                "type": "integer" if ptype == "int" else "string",
+            }
+            for ptype, name in re.findall(r"<(?:([^:>]+):)?([^>]+)>", rule.rule)
+        ]
+        tag = next((t for prefix, t in tag_rules if rule.rule.startswith(prefix)), "System")
+        needs_auth = (
+            rule.rule.startswith("/api/admin/")
+            or rule.rule == "/api/auth/me"
+            or rule.rule.startswith("/api/user/")
+            or rule.rule.startswith("/mcp")
+        )
+        for method in sorted(rule.methods - {"HEAD", "OPTIONS"}):
+            op = {
+                "tags": [tag],
+                "summary": rule.endpoint.replace(".", " ").replace("_", " ").title(),
+                "responses": {"200": {"description": "Success"}},
+            }
+            params = list(path_params)
+            if method in ("POST", "PUT", "PATCH"):
+                params.append({"name": "body", "in": "body", "schema": {"type": "object"}})
+            if params:
+                op["parameters"] = params
+            if needs_auth:
+                op["security"] = [{"Bearer": []}]
+            paths.setdefault(swagger_path, {})[method.lower()] = op
+    return paths
+
 
 def create_app(config_class=Config):
     """Application Factory Pattern khởi tạo Flask App."""
@@ -21,38 +78,6 @@ def create_app(config_class=Config):
     jwt.init_app(app)
     limiter.init_app(app)
     socketio.init_app(app)
-
-    # Khởi tạo Swagger API Docs
-    swagger_config = {
-        "headers": [],
-        "specs": [
-            {
-                "endpoint": "apispec_1",
-                "route": "/apispec_1.json",
-                "rule_filter": lambda rule: True,
-                "model_filter": lambda tag: True,
-            }
-        ],
-        "static_url_path": "/flasgger_static",
-        "swagger_ui": True,
-        "specs_route": "/apidocs/",
-    }
-    swagger_template = {
-        "info": {
-            "title": "AllinOneBlog API",
-            "version": "1.0.0",
-        },
-        "uiversion": 3,
-        "securityDefinitions": {
-            "Bearer": {
-                "type": "apiKey",
-                "name": "Authorization",
-                "in": "header",
-                "description": "JWT Authorization header using the Bearer scheme. Example: 'Bearer {token}'",
-            }
-        },
-    }
-    Swagger(app, config=swagger_config, template=swagger_template)
 
     # Thiết lập Structured Logging chuyên nghiệp
     from app.utils.logger import setup_logger
@@ -91,6 +116,39 @@ def create_app(config_class=Config):
     app.register_blueprint(notifications_bp, url_prefix="/api")
     app.register_blueprint(system_bp, url_prefix="")
     app.register_blueprint(mcp_bp, url_prefix="")
+
+    # Khởi tạo Swagger API Docs sau khi đã đăng ký toàn bộ blueprints
+    swagger_config = {
+        "headers": [],
+        "specs": [
+            {
+                "endpoint": "apispec_1",
+                "route": "/apispec_1.json",
+                "rule_filter": lambda rule: True,
+                "model_filter": lambda tag: True,
+            }
+        ],
+        "static_url_path": "/flasgger_static",
+        "swagger_ui": True,
+        "specs_route": "/apidocs/",
+    }
+    swagger_template = {
+        "info": {
+            "title": "AllinOneBlog API",
+            "version": "1.0.0",
+        },
+        "uiversion": 3,
+        "securityDefinitions": {
+            "Bearer": {
+                "type": "apiKey",
+                "name": "Authorization",
+                "in": "header",
+                "description": "JWT Authorization header using the Bearer scheme. Example: 'Bearer {token}'",
+            }
+        },
+        "paths": _build_swagger_paths(app),
+    }
+    Swagger(app, config=swagger_config, template=swagger_template)
 
     # Tự động tạo bảng & tài khoản admin/demo mặc định nếu database trống (cho deploy Render)
     with app.app_context():
