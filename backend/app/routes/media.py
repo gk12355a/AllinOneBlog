@@ -145,7 +145,7 @@ def upload_chat_attachment():
             res = cloudinary.uploader.upload(
                 file_path,
                 folder="allinoneblog/chat",
-                resource_type="auto"
+                resource_type="raw" if ext == "pdf" else "auto"
             )
             cloud_url = res.get("secure_url")
             if cloud_url:
