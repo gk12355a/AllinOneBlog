@@ -149,8 +149,10 @@ class Series(db.Model):
 
     id = db.Column(db.Integer, primary_key=True)
     title = db.Column(db.String(200), nullable=False)
+    title_en = db.Column(db.String(255), default="")
     slug = db.Column(db.String(200), unique=True, nullable=False, index=True)
     description = db.Column(db.Text, default="")
+    description_en = db.Column(db.Text, default="")
     cover_image = db.Column(db.String(255), default="")
     level = db.Column(
         db.String(50), default="beginner"
@@ -249,8 +251,10 @@ class Series(db.Model):
         res = {
             "id": self.id,
             "title": self.title,
+            "title_en": self.title_en or "",
             "slug": self.slug,
             "description": self.description,
+            "description_en": self.description_en or "",
             "cover_image": self.cover_image,
             "level": self.level or "beginner",
             "status": self.status or "updating",
@@ -652,8 +656,10 @@ class Album(db.Model):
 
     id = db.Column(db.Integer, primary_key=True)
     title = db.Column(db.String(200), nullable=False)
+    title_en = db.Column(db.String(255), default="")
     slug = db.Column(db.String(200), unique=True, nullable=False, index=True)
     description = db.Column(db.Text, default="")
+    description_en = db.Column(db.Text, default="")
     cover_image = db.Column(db.String(500), default="")
     event_date = db.Column(db.DateTime, default=datetime.utcnow)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
@@ -666,8 +672,10 @@ class Album(db.Model):
         res = {
             "id": self.id,
             "title": self.title,
+            "title_en": self.title_en or "",
             "slug": self.slug,
             "description": self.description,
+            "description_en": self.description_en or "",
             "cover_image": self.cover_image,
             "photo_count": self.photos.count(),
             "event_date": format_datetime_utc7(self.event_date),

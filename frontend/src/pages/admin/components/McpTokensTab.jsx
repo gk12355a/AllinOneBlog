@@ -30,7 +30,7 @@ export default function McpTokensTab({ userMode = false }) {
       const data = res?.data || res;
       if (Array.isArray(data)) setTokens(data);
     } catch (err) {
-      showToast?.(err.response?.data?.message || 'Lỗi tải danh sách MCP Token', 'error');
+      showToast?.(err.response?.data?.message || (lang === 'en' ? 'Failed to load MCP Tokens' : 'Lỗi tải danh sách MCP Token'), 'error');
     } finally {
       setLoading(false);
     }
@@ -54,7 +54,7 @@ export default function McpTokensTab({ userMode = false }) {
       showToast?.(lang === 'vi' ? 'Đã tạo MCP Token mới!' : 'MCP Token created!');
       fetchTokens();
     } catch (err) {
-      showToast?.(err.response?.data?.message || err.message || 'Lỗi tạo token', 'error');
+      showToast?.(err.response?.data?.message || err.message || (lang === 'en' ? 'Failed to create token' : 'Lỗi tạo token'), 'error');
     } finally {
       setCreating(false);
     }
@@ -74,7 +74,7 @@ export default function McpTokensTab({ userMode = false }) {
       showToast?.(lang === 'vi' ? 'Đã thu hồi token!' : 'Token revoked!');
       fetchTokens();
     } catch (err) {
-      showToast?.(err.response?.data?.message || 'Lỗi thu hồi token', 'error');
+      showToast?.(err.response?.data?.message || (lang === 'en' ? 'Failed to revoke token' : 'Lỗi thu hồi token'), 'error');
     }
   };
 
@@ -151,7 +151,7 @@ export default function McpTokensTab({ userMode = false }) {
               onClick={() => setCreatedToken(null)}
               className="text-xs font-semibold text-zinc-600 dark:text-[#828bb8] hover:text-zinc-900 dark:hover:text-[#c0caf5] px-2 py-0.5 rounded-sm border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26]"
             >
-              Đóng
+              {lang === 'en' ? 'Close' : 'Đóng'}
             </button>
           </div>
 
@@ -169,13 +169,13 @@ export default function McpTokensTab({ userMode = false }) {
               className="inline-flex items-center gap-1.5 px-3 py-2 rounded bg-emerald-600 hover:bg-emerald-700 dark:bg-[#9ece6a] dark:text-[#1a1b26] text-white text-xs font-bold shrink-0 transition-colors"
             >
               {copiedKey ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-              <span>{copiedKey ? 'Đã copy' : 'Copy Token'}</span>
+              <span>{copiedKey ? (lang === 'en' ? 'Copied' : 'Đã copy') : 'Copy Token'}</span>
             </button>
           </div>
 
           <div className="space-y-1.5 pt-2">
             <div className="flex items-center justify-between text-xs font-semibold text-zinc-700 dark:text-[#c0caf5]">
-              <span>Cấu hình mẫu cho mcp_config.json (Antigravity / Cursor / Claude):</span>
+              <span>{lang === 'en' ? 'Sample config for mcp_config.json (Antigravity / Cursor / Claude):' : 'Cấu hình mẫu cho mcp_config.json (Antigravity / Cursor / Claude):'}</span>
               <button
                 type="button"
                 onClick={() => {
@@ -186,7 +186,7 @@ export default function McpTokensTab({ userMode = false }) {
                 className="inline-flex items-center gap-1 text-blue-600 dark:text-[#7aa2f7] hover:underline font-bold"
               >
                 {copiedJson ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                <span>{copiedJson ? 'Đã copy JSON' : 'Copy JSON'}</span>
+                <span>{copiedJson ? (lang === 'en' ? 'Copied JSON' : 'Đã copy JSON') : 'Copy JSON'}</span>
               </button>
             </div>
             <pre className="p-3 rounded bg-zinc-900 dark:bg-[#1a1b26] border border-zinc-700 dark:border-[#292e42] text-zinc-100 dark:text-[#c0caf5] font-mono text-[11px] overflow-x-auto">
@@ -214,11 +214,11 @@ export default function McpTokensTab({ userMode = false }) {
             <table className="w-full text-left border-collapse text-xs">
               <thead>
                 <tr className="border-b border-zinc-300 dark:border-[#292e42] bg-zinc-100 dark:bg-[#1e202f] text-zinc-600 dark:text-[#828bb8] text-[11px] uppercase font-bold tracking-wider">
-                  <th className="py-3 px-4">Tên Token</th>
+                  <th className="py-3 px-4">{lang === 'en' ? 'Token Name' : 'Tên Token'}</th>
                   <th className="py-3 px-4">Prefix</th>
-                  <th className="py-3 px-4">Người tạo</th>
-                  <th className="py-3 px-4">Lần dùng gần nhất</th>
-                  <th className="py-3 px-4 text-right">Hành động</th>
+                  <th className="py-3 px-4">{lang === 'en' ? 'Created By' : 'Người tạo'}</th>
+                  <th className="py-3 px-4">{lang === 'en' ? 'Last Used' : 'Lần dùng gần nhất'}</th>
+                  <th className="py-3 px-4 text-right">{lang === 'en' ? 'Actions' : 'Hành động'}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-zinc-200 dark:divide-[#292e42]">
@@ -234,7 +234,7 @@ export default function McpTokensTab({ userMode = false }) {
                     <td className="py-3 px-4 text-zinc-500 dark:text-[#828bb8]">
                       <span className="inline-flex items-center gap-1.5">
                         <Clock className="w-3.5 h-3.5" />
-                        {tk.last_used_at ? new Date(tk.last_used_at).toLocaleString('vi-VN') : 'Chưa sử dụng'}
+                        {tk.last_used_at ? new Date(tk.last_used_at).toLocaleString(lang === 'en' ? 'en-US' : 'vi-VN') : (lang === 'en' ? 'Never used' : 'Chưa sử dụng')}
                       </span>
                     </td>
                     <td className="py-3 px-4 text-right">
@@ -244,7 +244,7 @@ export default function McpTokensTab({ userMode = false }) {
                         className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-rose-700 dark:text-[#f7768e] bg-rose-50 dark:bg-[#f7768e]/10 hover:bg-rose-100 dark:hover:bg-[#f7768e]/20 border border-rose-300 dark:border-[#f7768e]/40 font-bold transition-colors"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
-                        <span>Thu hồi</span>
+                        <span>{lang === 'en' ? 'Revoke' : 'Thu hồi'}</span>
                       </button>
                     </td>
                   </tr>

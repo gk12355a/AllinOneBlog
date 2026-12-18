@@ -21,7 +21,7 @@ import { useApp } from '../../../contexts/AppContext';
 import PaginationControl from './PaginationControl';
 
 export default function AlbumsTab({ albums = [], onAlbumsUpdated }) {
-  const { t, showToast } = useApp();
+  const { t, currentLang, showToast } = useApp();
 
   const [selectedAlbumId, setSelectedAlbumId] = useState(null);
   const [selectedAlbumDetail, setSelectedAlbumDetail] = useState(null);
@@ -35,8 +35,10 @@ export default function AlbumsTab({ albums = [], onAlbumsUpdated }) {
   // Form state for creating/editing album
   const initialForm = {
     title: '',
+    title_en: '',
     slug: '',
     description: '',
+    description_en: '',
     cover_image: ''
   };
   const [albumForm, setAlbumForm] = useState(initialForm);
@@ -88,8 +90,10 @@ export default function AlbumsTab({ albums = [], onAlbumsUpdated }) {
       setSelectedAlbumDetail(data);
       setAlbumForm({
         title: data.title || '',
+        title_en: data.title_en || '',
         slug: data.slug || '',
         description: data.description || '',
+        description_en: data.description_en || '',
         cover_image: data.cover_image || ''
       });
     } catch (err) {
@@ -97,8 +101,10 @@ export default function AlbumsTab({ albums = [], onAlbumsUpdated }) {
       setSelectedAlbumDetail(album);
       setAlbumForm({
         title: album.title || '',
+        title_en: album.title_en || '',
         slug: album.slug || '',
         description: album.description || '',
+        description_en: album.description_en || '',
         cover_image: album.cover_image || ''
       });
     } finally {
@@ -466,48 +472,75 @@ export default function AlbumsTab({ albums = [], onAlbumsUpdated }) {
               {/* Form Thông tin Album */}
               <form onSubmit={handleSaveAlbum} className="space-y-4 p-4 rounded bg-zinc-50 dark:bg-[#1e202f] border border-zinc-300 dark:border-[#292e42]">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-[#7aa2f7]">
-                  1. Thông tin cơ bản
+                  {currentLang === 'en' ? '1. Basic Information' : '1. Thông tin cơ bản'}
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block text-xs font-semibold text-zinc-700 dark:text-[#828bb8] mb-1">
-                      Tiêu đề Album *
+                      {currentLang === 'en' ? 'Album Title (VI) *' : 'Tiêu đề Album *'}
                     </label>
                     <input
                       type="text"
                       required
                       value={albumForm.title}
                       onChange={(e) => handleTitleChange(e.target.value)}
-                      placeholder="VD: Hội thảo Công nghệ & Đời sống 2026"
+                      placeholder={currentLang === 'en' ? 'e.g. Tech & Life Conference 2026' : 'VD: Hội thảo Công nghệ & Đời sống 2026'}
                       className="w-full text-xs p-2.5 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                     />
                   </div>
                   <div>
                     <label className="block text-xs font-semibold text-zinc-700 dark:text-[#828bb8] mb-1">
-                      Đường dẫn Slug (URL)
+                      Title (EN)
                     </label>
                     <input
                       type="text"
-                      required
-                      value={albumForm.slug}
-                      onChange={(e) => setAlbumForm({ ...albumForm, slug: e.target.value })}
-                      placeholder="khoanh-khac-hoi-thao-2026"
-                      className="w-full text-xs p-2.5 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] font-mono text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
+                      value={albumForm.title_en}
+                      onChange={(e) => setAlbumForm({ ...albumForm, title_en: e.target.value })}
+                      placeholder="e.g. Tech & Life Conference 2026"
+                      className="w-full text-xs p-2.5 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                     />
                   </div>
                 </div>
 
                 <div>
                   <label className="block text-xs font-semibold text-zinc-700 dark:text-[#828bb8] mb-1">
-                    Mô tả Album
+                    {currentLang === 'en' ? 'Slug (URL)' : 'Đường dẫn Slug (URL)'}
                   </label>
-                  <textarea
-                    rows={2}
-                    value={albumForm.description}
-                    onChange={(e) => setAlbumForm({ ...albumForm, description: e.target.value })}
-                    placeholder="Mô tả sự kiện, địa điểm hoặc chủ đề của album..."
-                    className="w-full text-xs p-2.5 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
+                  <input
+                    type="text"
+                    required
+                    value={albumForm.slug}
+                    onChange={(e) => setAlbumForm({ ...albumForm, slug: e.target.value })}
+                    placeholder="khoanh-khac-hoi-thao-2026"
+                    className="w-full text-xs p-2.5 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] font-mono text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                   />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-semibold text-zinc-700 dark:text-[#828bb8] mb-1">
+                      {currentLang === 'en' ? 'Description (VI)' : 'Mô tả Album'}
+                    </label>
+                    <textarea
+                      rows={2}
+                      value={albumForm.description}
+                      onChange={(e) => setAlbumForm({ ...albumForm, description: e.target.value })}
+                      placeholder={currentLang === 'en' ? 'Describe the event, location, or theme...' : 'Mô tả sự kiện, địa điểm hoặc chủ đề của album...'}
+                      className="w-full text-xs p-2.5 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-zinc-700 dark:text-[#828bb8] mb-1">
+                      Description (EN)
+                    </label>
+                    <textarea
+                      rows={2}
+                      value={albumForm.description_en}
+                      onChange={(e) => setAlbumForm({ ...albumForm, description_en: e.target.value })}
+                      placeholder="English description..."
+                      className="w-full text-xs p-2.5 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
+                    />
+                  </div>
                 </div>
 
                 {/* Ảnh bìa */}

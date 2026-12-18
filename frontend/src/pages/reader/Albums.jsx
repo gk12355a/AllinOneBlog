@@ -33,12 +33,17 @@ export default function Albums() {
     return `${day} ${months[d.getMonth()]}, ${year}`;
   };
 
+  const getTitle = (a) => (currentLang === 'en' ? (a?.title_en || a?.title) : a?.title);
+  const getDesc = (a) => (currentLang === 'en' ? (a?.description_en || a?.description) : a?.description);
+
   const filteredAlbums = useMemo(() => {
     if (!searchQuery.trim()) return albums;
     const q = searchQuery.toLowerCase().trim();
     return albums.filter(a =>
       a.title?.toLowerCase().includes(q) ||
-      a.description?.toLowerCase().includes(q)
+      a.title_en?.toLowerCase().includes(q) ||
+      a.description?.toLowerCase().includes(q) ||
+      a.description_en?.toLowerCase().includes(q)
     );
   }, [albums, searchQuery]);
 
@@ -126,7 +131,7 @@ export default function Albums() {
                 <div className="lg:col-span-7 relative h-72 sm:h-96 lg:h-[420px] overflow-hidden bg-zinc-900 border-b lg:border-b-0 lg:border-r border-zinc-300 dark:border-[#292e42]">
                   <img
                     src={album.cover_image || 'https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1200&q=80'}
-                    alt={album.title}
+                    alt={getTitle(album)}
                     className="w-full h-full object-cover group-hover:opacity-90 transition-opacity duration-300"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#1a1b26]/90 via-[#1a1b26]/30 to-transparent pointer-events-none" />
@@ -166,14 +171,14 @@ export default function Albums() {
                     </div>
 
                     <h2
-                      title={album.title}
+                      title={getTitle(album)}
                       className="text-2xl sm:text-3xl font-extrabold text-zinc-900 dark:text-[#c0caf5] group-hover:text-blue-600 dark:group-hover:text-[#7aa2f7] transition-colors line-clamp-2 [text-wrap:balance]"
                     >
-                      {album.title}
+                      {getTitle(album)}
                     </h2>
 
                     <p className="text-xs sm:text-sm text-zinc-600 dark:text-[#828bb8] leading-relaxed line-clamp-4">
-                      {album.description || 'Khám phá trọn vẹn bộ ảnh chi tiết với chất lượng cao và giao diện trình chiếu toàn màn hình.'}
+                      {getDesc(album) || (currentLang === 'en' ? 'Explore the full high-quality photo collection with a fullscreen slideshow.' : 'Khám phá trọn vẹn bộ ảnh chi tiết với chất lượng cao và giao diện trình chiếu toàn màn hình.')}
                     </p>
                   </div>
 
@@ -206,7 +211,7 @@ export default function Albums() {
                 <div className="h-56 sm:h-60 overflow-hidden bg-zinc-900 relative border-b border-zinc-300 dark:border-[#292e42]">
                   <img
                     src={album.cover_image || 'https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=800&q=80'}
-                    alt={album.title}
+                    alt={getTitle(album)}
                     className="w-full h-full object-cover group-hover:opacity-90 transition-opacity duration-300"
                     loading="lazy"
                   />
@@ -242,14 +247,14 @@ export default function Albums() {
                     </div>
 
                     <h3
-                      title={album.title}
+                      title={getTitle(album)}
                       className="font-bold text-base text-zinc-900 dark:text-[#c0caf5] group-hover:text-blue-600 dark:group-hover:text-[#7aa2f7] transition-colors line-clamp-2 leading-snug [text-wrap:balance]"
                     >
-                      {album.title}
+                      {getTitle(album)}
                     </h3>
 
                     <p className="text-xs text-zinc-600 dark:text-[#828bb8] line-clamp-2 leading-relaxed">
-                      {album.description || 'Bộ sưu tập hình ảnh ghi lại các khoảnh khắc chân thực.'}
+                      {getDesc(album) || (currentLang === 'en' ? 'A collection of photos capturing authentic moments.' : 'Bộ sưu tập hình ảnh ghi lại các khoảnh khắc chân thực.')}
                     </p>
                   </div>
 

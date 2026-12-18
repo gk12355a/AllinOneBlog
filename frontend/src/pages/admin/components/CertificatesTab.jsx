@@ -84,7 +84,7 @@ export default function CertificatesTab({ certificates = [], onCertificatesUpdat
         showToast(lang === 'vi' ? 'Tải ảnh chứng chỉ thành công!' : 'Certificate image uploaded!');
       }
     } catch (err) {
-      showToast(err.response?.data?.message || err.message || 'Lỗi tải ảnh lên', 'error');
+      showToast(err.response?.data?.message || err.message || (lang === 'en' ? 'Upload failed' : 'Lỗi tải ảnh lên'), 'error');
     } finally {
       setIsUploading(false);
       e.target.value = '';
@@ -116,7 +116,7 @@ export default function CertificatesTab({ certificates = [], onCertificatesUpdat
       setIsModalOpen(false);
       onCertificatesUpdated?.();
     } catch (err) {
-      showToast(err.response?.data?.message || err.message || 'Lưu chứng chỉ thất bại', 'error');
+      showToast(err.response?.data?.message || err.message || (lang === 'en' ? 'Failed to save certificate' : 'Lưu chứng chỉ thất bại'), 'error');
     } finally {
       setIsSaving(false);
     }
@@ -133,7 +133,7 @@ export default function CertificatesTab({ certificates = [], onCertificatesUpdat
       showToast(lang === 'vi' ? 'Đã xóa chứng chỉ!' : 'Certificate deleted!');
       onCertificatesUpdated?.();
     } catch (err) {
-      showToast(err.response?.data?.message || err.message || 'Xóa thất bại', 'error');
+      showToast(err.response?.data?.message || err.message || (lang === 'en' ? 'Delete failed' : 'Xóa thất bại'), 'error');
     }
   };
 

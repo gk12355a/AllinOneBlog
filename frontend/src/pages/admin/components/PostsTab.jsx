@@ -11,7 +11,7 @@ import PaginationControl from './PaginationControl';
 import NotionEditor from './NotionEditor';
 
 export default function PostsTab({ posts = [], onPostsUpdated }) {
-  const { t, user } = useApp();
+  const { t, lang, user } = useApp();
 
   const [seriesList, setSeriesList] = useState([]);
   const [allUsersList, setAllUsersList] = useState([]);
@@ -188,10 +188,10 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
       if (uploadedUrl) {
         setNewPost((prev) => ({ ...prev, thumbnail: uploadedUrl }));
       } else {
-        alert('Tải ảnh thành công nhưng không lấy được đường dẫn ảnh.');
+        alert(lang === 'en' ? 'Image uploaded but URL could not be retrieved.' : 'Tải ảnh thành công nhưng không lấy được đường dẫn ảnh.');
       }
     } catch (err) {
-      alert(err.response?.data?.message || err.message || 'Lỗi khi tải ảnh lên');
+      alert(err.response?.data?.message || err.message || (lang === 'en' ? 'Error uploading image' : 'Lỗi khi tải ảnh lên'));
     } finally {
       setUploadingThumbnail(false);
       e.target.value = '';
@@ -218,7 +218,7 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
 
     if (editingPostId && newPost.visibility !== 'public' && newPost.series_id) {
       const confirmChange = window.confirm(
-        'CẢNH BÁO: Bài viết này đang thuộc một Series công khai. Chuyển sang chế độ Riêng tư sẽ làm ẩn bài viết này đối với người dùng không được phân quyền.\n\nBạn có chắc chắn muốn tiếp tục?'
+        lang === 'en' ? 'WARNING: This post belongs to a public Series. Switching to Private will hide it from unauthorized users.\n\nAre you sure you want to continue?' : 'CẢNH BÁO: Bài viết này đang thuộc một Series công khai. Chuyển sang chế độ Riêng tư sẽ làm ẩn bài viết này đối với người dùng không được phân quyền.\n\nBạn có chắc chắn muốn tiếp tục?'
       );
       if (!confirmChange) {
         setIsSaving(false);
@@ -263,7 +263,7 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
 
   const handleDeletePost = async (id, e) => {
     if (e) e.stopPropagation();
-    if (!window.confirm('Bạn có chắc chắn muốn xóa bài viết này không?')) return;
+    if (!window.confirm(t('admin.delete_confirm_post') || (lang === 'en' ? 'Are you sure you want to delete this post?' : 'Bạn có chắc chắn muốn xóa bài viết này không?'))) return;
     try {
       await postApi.deletePost(id);
       if (onPostsUpdated) onPostsUpdated();
@@ -314,7 +314,7 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder="Tìm kiếm bài viết, slug..."
+              placeholder={lang === 'en' ? 'Search posts, slug...' : 'Tìm kiếm bài viết, slug...'}
               className="text-xs pl-8 pr-7 py-1.5 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7] w-48 sm:w-60"
             />
             {searchTerm && (
@@ -333,9 +333,9 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
             onChange={(e) => setVisibilityFilter(e.target.value)}
             className="text-xs px-2.5 py-1.5 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-800 dark:text-[#c0caf5] font-medium focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
           >
-            <option value="all">Tất cả quyền</option>
+            <option value="all">{lang === 'en' ? 'All visibility' : 'Tất cả quyền'}</option>
             <option value="public">🌐 Public</option>
-            <option value="logged_in">🔒 Thành viên</option>
+            <option value="logged_in">{lang === 'en' ? '🔒 Members' : '🔒 Thành viên'}</option>
             <option value="custom">👤 Whitelist</option>
             <option value="role">⭐ Roles</option>
             <option value="unlisted">🔗 Unlisted</option>
@@ -347,9 +347,9 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
             onChange={(e) => setStatusFilter(e.target.value)}
             className="text-xs px-2.5 py-1.5 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-800 dark:text-[#c0caf5] font-medium focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
           >
-            <option value="all">Tất cả trạng thái</option>
-            <option value="published">Đã công khai</option>
-            <option value="draft">Bản nháp</option>
+            <option value="all">{lang === 'en' ? 'All status' : 'Tất cả trạng thái'}</option>
+            <option value="published">{lang === 'en' ? 'Published' : 'Đã công khai'}</option>
+            <option value="draft">{lang === 'en' ? 'Draft' : 'Bản nháp'}</option>
           </select>
 
           {/* Create Button */}
@@ -358,7 +358,7 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-blue-600 hover:bg-blue-700 dark:bg-[#7aa2f7] dark:hover:bg-[#7aa2f7]/90 text-white dark:text-[#1a1b26] text-xs font-bold transition-colors"
           >
             <Plus className="w-4 h-4" />
-            <span>Tạo bài mới</span>
+            <span>{lang === 'en' ? 'New Post' : 'Tạo bài mới'}</span>
           </button>
         </div>
       </div>
@@ -372,7 +372,7 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
 
         {filteredPosts.length === 0 ? (
           <div className="p-12 text-center text-zinc-500 dark:text-[#828bb8]">
-            <p className="text-xs font-medium">[empty] Không tìm thấy bài viết nào phù hợp.</p>
+            <p className="text-xs font-medium">{lang === 'en' ? '[empty] No matching posts found.' : '[empty] Không tìm thấy bài viết nào phù hợp.'}</p>
           </div>
         ) : (
           paginatedPosts.map((post) => {
@@ -413,12 +413,12 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                       )}
                       {post.visibility === 'logged_in' && (
                         <span className="px-2 py-0.5 rounded-sm text-[10px] font-semibold bg-purple-50 text-purple-700 border border-purple-300 dark:bg-[#bb9af7]/15 dark:text-[#bb9af7] dark:border-[#bb9af7]/40 flex items-center gap-1">
-                          <Lock className="w-3 h-3" /> Thành viên
+                          <Lock className="w-3 h-3" /> {lang === 'en' ? 'Members' : 'Thành viên'}
                         </span>
                       )}
                       {post.visibility === 'role' && (
                         <span className="px-2 py-0.5 rounded-sm text-[10px] font-semibold bg-amber-50 text-amber-800 border border-amber-300 dark:bg-[#e0af68]/15 dark:text-[#e0af68] dark:border-[#e0af68]/40 flex items-center gap-1">
-                          <Users className="w-3 h-3" /> Vai trò {post.allowed_roles?.length ? `(${post.allowed_roles.join(', ')})` : ''}
+                          <Users className="w-3 h-3" /> {lang === 'en' ? 'Role' : 'Vai trò'} {post.allowed_roles?.length ? `(${post.allowed_roles.join(', ')})` : ''}
                         </span>
                       )}
                       {post.visibility === 'custom' && (
@@ -473,12 +473,12 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                     className="px-2.5 py-1.5 rounded text-xs font-semibold text-blue-600 dark:text-[#7aa2f7] hover:bg-blue-50 dark:hover:bg-[#7aa2f7]/15 border border-blue-300 dark:border-[#7aa2f7]/40 transition-colors flex items-center gap-1"
                   >
                     <Edit3 className="w-3.5 h-3.5" />
-                    <span>Sửa</span>
+                    <span>{lang === 'en' ? 'Edit' : 'Sửa'}</span>
                   </button>
                   <button
                     onClick={(e) => handleDeletePost(post.id, e)}
                     className="p-1.5 rounded border border-red-300 dark:border-[#f7768e]/40 hover:bg-red-50 dark:hover:bg-[#f7768e]/15 text-red-600 dark:text-[#f7768e] transition-colors"
-                    title="Xóa bài viết"
+                    title={lang === 'en' ? 'Delete post' : 'Xóa bài viết'}
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -495,7 +495,7 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
           totalItems={filteredPosts.length}
           onPageChange={setCurrentPage}
           onPageSizeChange={setPageSize}
-          itemLabel="bài viết"
+          itemLabel={lang === 'en' ? 'posts' : 'bài viết'}
           itemLabelEn="posts"
         />
       </div>
@@ -512,7 +512,7 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                 </div>
                 <div>
                   <h3 className="text-sm sm:text-base font-bold text-zinc-900 dark:text-[#c0caf5]">
-                    {editingPostId ? 'Chỉnh Sửa Bài Viết' : 'Tạo Bài Viết Mới'}
+                    {editingPostId ? (lang === 'en' ? 'Edit Post' : 'Chỉnh Sửa Bài Viết') : (lang === 'en' ? 'Create New Post' : 'Tạo Bài Viết Mới')}
                   </h3>
                   <p className="text-[11px] text-zinc-500 dark:text-[#828bb8]">
                     {editingPostId ? `$ edit post --id=${editingPostId}` : '$ new post --init'}
@@ -541,7 +541,7 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                     value={newPost.title}
                     onChange={(e) => setNewPost({ ...newPost, title: e.target.value })}
                     className="w-full text-xs p-2.5 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
-                    placeholder="Tiêu đề bài viết..."
+                    placeholder={lang === 'en' ? 'Post title...' : 'Tiêu đề bài viết...'}
                   />
                 </div>
                 <div>
@@ -594,7 +594,7 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                     onChange={(e) => setNewPost({ ...newPost, author_id: e.target.value })}
                     className="w-full text-xs p-2.5 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] font-medium focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                   >
-                    <option value="">Mặc định (Người tạo)</option>
+                    <option value="">{lang === 'en' ? 'Default (Creator)' : 'Mặc định (Người tạo)'}</option>
                     {allUsersList.map((u) => (
                       <option key={u.id} value={String(u.id)}>
                         {u.display_name ? `${u.display_name} (@${u.username})` : `@${u.username}`}
@@ -688,7 +688,7 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                     <label className="block text-[11px] font-semibold text-zinc-700 dark:text-[#828bb8] mb-1 flex items-center justify-between">
                       <span className="flex items-center gap-1.5">
                         <Lock className="w-3.5 h-3.5 text-blue-600 dark:text-[#7aa2f7]" />
-                        <span>Quyền truy cập (Post Visibility)</span>
+                        <span>{lang === 'en' ? 'Post Visibility' : 'Quyền truy cập (Post Visibility)'}</span>
                       </span>
                       <span className="text-[10px] text-zinc-400 dark:text-[#828bb8] font-normal">Stealth Mode</span>
                     </label>
@@ -697,18 +697,18 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                       onChange={(e) => setNewPost({ ...newPost, visibility: e.target.value })}
                       className="w-full text-xs p-2 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] font-medium focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                     >
-                      <option value="public">🌐 Công khai (Public - Mọi người)</option>
-                      <option value="logged_in">🔒 Thành viên đăng nhập (Logged-in)</option>
-                      <option value="role">⭐ Theo vai trò (Roles)</option>
-                      <option value="custom">👤 Chỉ định người dùng (Whitelist cụ thể)</option>
-                      <option value="unlisted">🔗 Không công khai (Unlisted - Chỉ ai có link)</option>
+                      <option value="public">{lang === 'en' ? '🌐 Public (Everyone)' : '🌐 Công khai (Public - Mọi người)'}</option>
+                      <option value="logged_in">{lang === 'en' ? '🔒 Logged-in Members' : '🔒 Thành viên đăng nhập (Logged-in)'}</option>
+                      <option value="role">{lang === 'en' ? '⭐ By Roles' : '⭐ Theo vai trò (Roles)'}</option>
+                      <option value="custom">{lang === 'en' ? '👤 Specific Users (Whitelist)' : '👤 Chỉ định người dùng (Whitelist cụ thể)'}</option>
+                      <option value="unlisted">{lang === 'en' ? '🔗 Unlisted (Link only)' : '🔗 Không công khai (Unlisted - Chỉ ai có link)'}</option>
                     </select>
                   </div>
 
                   <div>
                     <label className="block text-[11px] font-semibold text-zinc-700 dark:text-[#828bb8] mb-1 flex items-center gap-1">
                       <Layers className="w-3.5 h-3.5 text-blue-600 dark:text-[#7aa2f7]" />
-                      <span>Gán vào Series (Lộ trình)</span>
+                      <span>{lang === 'en' ? 'Assign to Series' : 'Gán vào Series (Lộ trình)'}</span>
                     </label>
                     <div className="grid grid-cols-3 gap-2">
                       <select
@@ -716,7 +716,7 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                         onChange={(e) => setNewPost({ ...newPost, series_id: e.target.value })}
                         className="col-span-2 text-xs p-2 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] font-medium focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                       >
-                        <option value="">-- Không gán Series --</option>
+                        <option value="">{lang === 'en' ? '-- No Series --' : '-- Không gán Series --'}</option>
                         {seriesList.map((s) => (
                           <option key={s.id} value={s.id}>
                             {s.title}
@@ -728,7 +728,7 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                         min="0"
                         value={newPost.order_index}
                         onChange={(e) => setNewPost({ ...newPost, order_index: e.target.value })}
-                        placeholder="Thứ tự #"
+                        placeholder={lang === 'en' ? 'Order #' : 'Thứ tự #'}
                         className="text-xs p-2 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] font-mono font-bold text-center focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                       />
                     </div>
@@ -738,7 +738,7 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                 {/* Role Checklist when visibility === 'role' */}
                 {newPost.visibility === 'role' && (
                   <div className="pt-2 border-t border-zinc-300 dark:border-[#292e42] space-y-1.5">
-                    <span className="text-[11px] font-medium text-zinc-500 dark:text-[#828bb8]">Chọn vai trò được phép đọc:</span>
+                    <span className="text-[11px] font-medium text-zinc-500 dark:text-[#828bb8]">{lang === 'en' ? 'Select allowed roles:' : 'Chọn vai trò được phép đọc:'}</span>
                     <div className="flex gap-4">
                       {['admin', 'user'].map((r) => (
                         <label key={r} className="inline-flex items-center gap-1.5 text-xs text-zinc-800 dark:text-[#c0caf5] cursor-pointer">
@@ -766,7 +766,7 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                 {/* Whitelist Users Picker when visibility === 'custom' */}
                 {newPost.visibility === 'custom' && (
                   <div className="pt-2 border-t border-zinc-300 dark:border-[#292e42] space-y-2">
-                    <span className="text-[11px] font-medium text-zinc-500 dark:text-[#828bb8]">Chọn người dùng (Whitelist cụ thể):</span>
+                    <span className="text-[11px] font-medium text-zinc-500 dark:text-[#828bb8]">{lang === 'en' ? 'Select users (Whitelist):' : 'Chọn người dùng (Whitelist cụ thể):'}</span>
                     <div className="flex flex-wrap gap-1.5">
                       {newPost.allowed_user_ids.map((uid) => {
                         const u = allUsersList.find((usr) => usr.id === uid) || { id: uid, username: `ID #${uid}` };
@@ -792,13 +792,13 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                         );
                       })}
                       {newPost.allowed_user_ids.length === 0 && (
-                        <span className="text-[11px] text-amber-700 dark:text-[#e0af68] italic">Chưa chọn user nào.</span>
+                        <span className="text-[11px] text-amber-700 dark:text-[#e0af68] italic">{lang === 'en' ? 'No users selected.' : 'Chưa chọn user nào.'}</span>
                       )}
                     </div>
                     <div className="space-y-1">
                       <input
                         type="text"
-                        placeholder="Tìm username hoặc email..."
+                        placeholder={lang === 'en' ? 'Search username or email...' : 'Tìm username hoặc email...'}
                         value={userSearchQuery}
                         onChange={(e) => setUserSearchQuery(e.target.value)}
                         className="w-full text-xs p-1.5 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
@@ -840,9 +840,9 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                   <label className="block text-[11px] font-semibold text-rose-700 dark:text-[#f7768e] flex items-center justify-between">
                     <span className="flex items-center gap-1.5">
                       <UserX className="w-3.5 h-3.5" />
-                      <span>Loại trừ người dùng (Exclude Users)</span>
+                      <span>{lang === 'en' ? 'Exclude Users' : 'Loại trừ người dùng (Exclude Users)'}</span>
                     </span>
-                    <span className="text-[10px] text-zinc-500 dark:text-[#828bb8] font-normal">Chặn khách & User chỉ định</span>
+                    <span className="text-[10px] text-zinc-500 dark:text-[#828bb8] font-normal">{lang === 'en' ? 'Block guests & specific users' : 'Chặn khách & User chỉ định'}</span>
                   </label>
                   <div className="flex flex-wrap gap-1.5">
                     {newPost.excluded_user_ids.map((uid) => {
@@ -870,7 +870,7 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                       );
                     })}
                     {newPost.excluded_user_ids.length === 0 ? (
-                      <span className="text-[10px] text-zinc-500 dark:text-[#828bb8] italic">Không có người dùng nào bị loại trừ.</span>
+                      <span className="text-[10px] text-zinc-500 dark:text-[#828bb8] italic">{lang === 'en' ? 'No users excluded.' : 'Không có người dùng nào bị loại trừ.'}</span>
                     ) : (
                       <p className="w-full text-[10px] text-amber-700 dark:text-[#e0af68] italic mt-0.5">
                         * Khách chưa có tài khoản và {newPost.excluded_user_ids.length} tài khoản trên sẽ không xem được bài viết này.
@@ -880,7 +880,7 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                   <div className="space-y-1">
                     <input
                       type="text"
-                      placeholder="Thêm tài khoản cần loại trừ (username/email)..."
+                      placeholder={lang === 'en' ? 'Add user to exclude (username/email)...' : 'Thêm tài khoản cần loại trừ (username/email)...'}
                       value={excludeSearchQuery}
                       onChange={(e) => setExcludeSearchQuery(e.target.value)}
                       className="w-full text-xs p-1.5 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
@@ -928,7 +928,7 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                     <div className="absolute inset-0 bg-black/65 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
                       <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-white hover:bg-zinc-100 text-zinc-900 text-xs font-semibold cursor-pointer border border-zinc-300 transition-colors">
                         <Upload className="w-3.5 h-3.5" />
-                        <span>Đổi ảnh</span>
+                        <span>{lang === 'en' ? 'Change image' : 'Đổi ảnh'}</span>
                         <input
                           type="file"
                           accept="image/*"
@@ -943,7 +943,7 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                         className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-red-600 hover:bg-red-700 text-white text-xs font-semibold transition-colors"
                       >
                         <X className="w-3.5 h-3.5" />
-                        <span>Xóa</span>
+                        <span>{lang === 'en' ? 'Remove' : 'Xóa'}</span>
                       </button>
                     </div>
                   </div>
@@ -958,12 +958,12 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                     {uploadingThumbnail ? (
                       <div className="flex flex-col items-center gap-2">
                         <Loader2 className="w-5 h-5 text-blue-600 dark:text-[#7aa2f7] animate-spin" />
-                        <span className="text-xs text-zinc-500 dark:text-[#828bb8]">Đang tải ảnh...</span>
+                        <span className="text-xs text-zinc-500 dark:text-[#828bb8]">{lang === 'en' ? 'Uploading...' : 'Đang tải ảnh...'}</span>
                       </div>
                     ) : (
                       <div className="flex flex-col items-center justify-center p-3 text-center">
                         <Upload className="w-4 h-4 text-zinc-400 dark:text-[#828bb8] mb-1" />
-                        <span className="text-xs font-semibold text-zinc-700 dark:text-[#c0caf5]">Tải ảnh bìa lên</span>
+                        <span className="text-xs font-semibold text-zinc-700 dark:text-[#c0caf5]">{lang === 'en' ? 'Upload cover image' : 'Tải ảnh bìa lên'}</span>
                       </div>
                     )}
                     <input
@@ -986,7 +986,7 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                   rows={2}
                   value={newPost.excerpt}
                   onChange={(e) => setNewPost({ ...newPost, excerpt: e.target.value })}
-                  placeholder="Mô tả tóm tắt nội dung bài viết..."
+                  placeholder={lang === 'en' ? 'Brief post summary...' : 'Mô tả tóm tắt nội dung bài viết...'}
                   className="w-full text-xs p-2.5 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                 />
               </div>
@@ -1051,7 +1051,7 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                   onClick={() => setIsModalOpen(false)}
                   className="px-4 py-2 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-700 dark:text-[#c0caf5] text-xs font-semibold hover:bg-zinc-100 dark:hover:bg-[#1e202f] transition-colors"
                 >
-                  Hủy bỏ
+                  {lang === 'en' ? 'Cancel' : 'Hủy bỏ'}
                 </button>
                 <button
                   type="submit"

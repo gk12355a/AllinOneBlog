@@ -113,7 +113,7 @@ export default function AuditLogsTab() {
     return (
       <span
         className="inline-flex items-center gap-1.5 px-1.5 py-0.5 rounded-sm bg-zinc-100 dark:bg-[#1a1b26] border border-zinc-200 dark:border-[#292e42] text-[10px] text-zinc-600 dark:text-[#828bb8] font-medium"
-        title={`Thiết bị: ${deviceType} | HĐH: ${osName} | Trình duyệt: ${browserName}`}
+        title={lang === 'en' ? `Device: ${deviceType} | OS: ${osName} | Browser: ${browserName}` : `Thiết bị: ${deviceType} | HĐH: ${osName} | Trình duyệt: ${browserName}`}
       >
         <Icon className={`w-3 h-3 ${colorClass}`} />
         <span>{label}</span>
@@ -129,7 +129,7 @@ export default function AuditLogsTab() {
           <h2 className="text-sm sm:text-base font-bold tracking-wider uppercase text-zinc-900 dark:text-[#c0caf5] flex items-center gap-2">
             <span className="text-blue-600 dark:text-[#7aa2f7]">$</span>
             <History className="w-4 h-4 text-blue-600 dark:text-[#7aa2f7]" />
-            <span>Nhật ký hoạt động</span>
+            <span>{lang === 'en' ? 'Activity Logs' : 'Nhật ký hoạt động'}</span>
           </h2>
           <span className="text-xs font-bold px-2 py-0.5 rounded-sm border border-zinc-300 dark:border-[#292e42] bg-zinc-100 dark:bg-[#1a1b26] text-blue-700 dark:text-[#7aa2f7] font-mono">
             [{formatTotal(total)}]
@@ -137,13 +137,13 @@ export default function AuditLogsTab() {
         </div>
 
         <div className="flex items-center gap-3 text-xs text-zinc-500 dark:text-[#828bb8]">
-          {lastUpdated && <span>cập nhật {lastUpdated}</span>}
+          {lastUpdated && <span>{lang === 'en' ? `updated ${lastUpdated}` : `cập nhật ${lastUpdated}`}</span>}
           <button
             type="button"
             onClick={() => fetchLogs(page)}
             disabled={loading}
             className="p-1.5 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] hover:border-blue-600 dark:hover:border-[#7aa2f7] text-zinc-700 dark:text-[#c0caf5] transition-colors"
-            title="Làm mới dữ liệu"
+            title={lang === 'en' ? 'Refresh data' : 'Làm mới dữ liệu'}
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
           </button>
@@ -161,7 +161,7 @@ export default function AuditLogsTab() {
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Tìm theo hành động, người dùng, IP, lý do..."
+            placeholder={lang === 'en' ? 'Search by action, user, IP, reason...' : 'Tìm theo hành động, người dùng, IP, lý do...'}
             className="w-full pl-9 pr-3 py-1.5 rounded text-xs bg-zinc-50 dark:bg-[#1a1b26] border border-zinc-300 dark:border-[#292e42] text-zinc-900 dark:text-[#c0caf5] placeholder:text-zinc-400 dark:placeholder:text-[#828bb8]/60 focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
           />
         </div>
@@ -172,10 +172,10 @@ export default function AuditLogsTab() {
             onChange={(e) => { setFeatureFilter(e.target.value); setPage(1); }}
             className="px-3 py-1.5 rounded text-xs bg-zinc-50 dark:bg-[#1a1b26] border border-zinc-300 dark:border-[#292e42] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
           >
-            <option value="all">Tất cả tính năng</option>
-            <option value="Xác thực">Xác thực</option>
-            <option value="Quản trị người dùng">Quản trị người dùng</option>
-            <option value="Quản lý bài viết">Quản lý bài viết</option>
+            <option value="all">{lang === 'en' ? 'All features' : 'Tất cả tính năng'}</option>
+            <option value="Xác thực">{lang === 'en' ? 'Authentication' : 'Xác thực'}</option>
+            <option value="Quản trị người dùng">{lang === 'en' ? 'User Management' : 'Quản trị người dùng'}</option>
+            <option value="Quản lý bài viết">{lang === 'en' ? 'Post Management' : 'Quản lý bài viết'}</option>
           </select>
 
           <select
@@ -183,9 +183,9 @@ export default function AuditLogsTab() {
             onChange={(e) => { setStatusFilter(e.target.value); setPage(1); }}
             className="px-3 py-1.5 rounded text-xs bg-zinc-50 dark:bg-[#1a1b26] border border-zinc-300 dark:border-[#292e42] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
           >
-            <option value="all">Tất cả kết quả</option>
-            <option value="success">Thành công</option>
-            <option value="failed">Thất bại</option>
+            <option value="all">{lang === 'en' ? 'All results' : 'Tất cả kết quả'}</option>
+            <option value="success">{lang === 'en' ? 'Success' : 'Thành công'}</option>
+            <option value="failed">{lang === 'en' ? 'Failed' : 'Thất bại'}</option>
           </select>
         </div>
       </form>
@@ -197,13 +197,13 @@ export default function AuditLogsTab() {
             <thead>
               <tr className="border-b border-zinc-300 dark:border-[#292e42] bg-zinc-100 dark:bg-[#1e202f] text-zinc-600 dark:text-[#828bb8] text-[11px] font-bold uppercase tracking-wider">
                 <th className="py-3 px-3 w-14 text-center">STT</th>
-                <th className="py-3 px-4 min-w-[220px]">Hành động</th>
-                <th className="py-3 px-3 w-28">Kết quả</th>
-                <th className="py-3 px-3 w-32">Tính năng</th>
-                <th className="py-3 px-3 w-32">Người dùng</th>
-                <th className="py-3 px-4 min-w-[200px]">Lý do thất bại</th>
-                <th className="py-3 px-3 w-36">Địa chỉ IP</th>
-                <th className="py-3 px-4 w-40 text-right">Thời gian</th>
+                <th className="py-3 px-4 min-w-[220px]">{lang === 'en' ? 'Action' : 'Hành động'}</th>
+                <th className="py-3 px-3 w-28">{lang === 'en' ? 'Result' : 'Kết quả'}</th>
+                <th className="py-3 px-3 w-32">{lang === 'en' ? 'Feature' : 'Tính năng'}</th>
+                <th className="py-3 px-3 w-32">{lang === 'en' ? 'User' : 'Người dùng'}</th>
+                <th className="py-3 px-4 min-w-[200px]">{lang === 'en' ? 'Failure Reason' : 'Lý do thất bại'}</th>
+                <th className="py-3 px-3 w-36">{lang === 'en' ? 'IP Address' : 'Địa chỉ IP'}</th>
+                <th className="py-3 px-4 w-40 text-right">{lang === 'en' ? 'Time' : 'Thời gian'}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-zinc-200 dark:divide-[#292e42]">
@@ -218,7 +218,7 @@ export default function AuditLogsTab() {
                 <tr>
                   <td colSpan={8} className="text-center py-16 text-zinc-500 dark:text-[#828bb8]">
                     <History className="w-8 h-8 mx-auto stroke-1 mb-2 text-zinc-400 dark:text-[#828bb8]" />
-                    <p>Không có nhật ký hoạt động nào phù hợp.</p>
+                    <p>{lang === 'en' ? 'No matching activity logs.' : 'Không có nhật ký hoạt động nào phù hợp.'}</p>
                   </td>
                 </tr>
               ) : (
@@ -254,7 +254,7 @@ export default function AuditLogsTab() {
                               isSuccess ? 'bg-emerald-600 dark:bg-[#9ece6a]' : 'bg-rose-600 dark:bg-[#f7768e]'
                             }`}
                           />
-                          <span>{isSuccess ? 'Thành công' : 'Thất bại'}</span>
+                          <span>{isSuccess ? (lang === 'en' ? 'Success' : 'Thành công') : (lang === 'en' ? 'Failed' : 'Thất bại')}</span>
                         </span>
                       </td>
 
@@ -288,7 +288,7 @@ export default function AuditLogsTab() {
                               type="button"
                               onClick={() => copyToClipboard(log.ip_address)}
                               className="text-zinc-500 dark:text-[#828bb8] hover:text-blue-600 dark:hover:text-[#7aa2f7] p-0.5 rounded-sm transition-colors"
-                              title="Sao chép IP"
+                              title={lang === 'en' ? 'Copy IP' : 'Sao chép IP'}
                             >
                               {copiedIp === log.ip_address ? (
                                 <Check className="w-3 h-3 text-emerald-600 dark:text-[#9ece6a]" />
@@ -336,7 +336,7 @@ export default function AuditLogsTab() {
             setPage(1);
           }}
           pageSizeOptions={[10, 20, 50, 100]}
-          itemLabel="nhật ký"
+          itemLabel={lang === 'en' ? 'logs' : 'nhật ký'}
           itemLabelEn="logs"
         />
       </div>

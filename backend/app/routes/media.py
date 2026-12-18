@@ -256,8 +256,10 @@ def create_album():
 
     album = Album(
         title=title,
+        title_en=(data.get("title_en") or "").strip(),
         slug=slug,
         description=data.get("description", "").strip(),
+        description_en=(data.get("description_en") or "").strip(),
         cover_image=data.get("cover_image", "").strip()
     )
     db.session.add(album)
@@ -275,8 +277,12 @@ def update_album(album_id: int):
     data = request.get_json() or {}
     if "title" in data:
         album.title = data["title"].strip()
+    if "title_en" in data:
+        album.title_en = (data["title_en"] or "").strip()
     if "description" in data:
         album.description = data["description"].strip()
+    if "description_en" in data:
+        album.description_en = (data["description_en"] or "").strip()
     if "cover_image" in data:
         album.cover_image = data["cover_image"].strip()
     if "slug" in data and data["slug"].strip():

@@ -69,6 +69,8 @@ export default function AlbumDetail() {
   };
 
   const photos = album?.photos || [];
+  const displayTitle = currentLang === 'en' ? (album?.title_en || album?.title) : album?.title;
+  const displayDesc = currentLang === 'en' ? (album?.description_en || album?.description) : album?.description;
 
   // Reset zoom & pan back to original 1x centered
   const resetZoom = useCallback(() => {
@@ -250,7 +252,7 @@ export default function AlbumDetail() {
             </Link>
             <span>/</span>
             <span className="text-zinc-900 dark:text-[#c0caf5] truncate max-w-xs sm:max-w-md">
-              {album.title}
+              {displayTitle}
             </span>
           </nav>
 
@@ -282,12 +284,12 @@ export default function AlbumDetail() {
           </div>
 
           <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-zinc-900 dark:text-[#c0caf5] leading-tight [text-wrap:balance]">
-            {album.title}
+            {displayTitle}
           </h1>
 
-          {album.description && (
+          {displayDesc && (
             <p className="text-xs sm:text-base text-zinc-600 dark:text-[#828bb8] leading-relaxed [text-wrap:pretty]">
-              {album.description}
+              {displayDesc}
             </p>
           )}
 
@@ -335,7 +337,7 @@ export default function AlbumDetail() {
               >
                 <img
                   src={photoUrl}
-                  alt={photo.caption || `${album.title} - ${idx + 1}`}
+                  alt={photo.caption || `${displayTitle} - ${idx + 1}`}
                   loading="lazy"
                   className="w-full h-full object-cover block group-hover:opacity-90 transition-opacity duration-300"
                 />
@@ -386,7 +388,7 @@ export default function AlbumDetail() {
                     {t('albums.prev_album')}
                   </p>
                   <p className="text-xs sm:text-sm font-bold text-zinc-900 dark:text-[#c0caf5] truncate group-hover:text-blue-600 dark:group-hover:text-[#7aa2f7] transition-colors">
-                    {album.prev_album.title}
+                    {currentLang === 'en' ? (album.prev_album.title_en || album.prev_album.title) : album.prev_album.title}
                   </p>
                 </div>
               </Link>
@@ -425,7 +427,7 @@ export default function AlbumDetail() {
                     {t('albums.next_album')}
                   </p>
                   <p className="text-xs sm:text-sm font-bold text-zinc-900 dark:text-[#c0caf5] truncate group-hover:text-blue-600 dark:group-hover:text-[#7aa2f7] transition-colors">
-                    {album.next_album.title}
+                    {currentLang === 'en' ? (album.next_album.title_en || album.next_album.title) : album.next_album.title}
                   </p>
                 </div>
                 <div className="w-9 h-9 rounded bg-zinc-100 dark:bg-[#1a1b26] border border-zinc-300 dark:border-[#292e42] flex items-center justify-center text-zinc-500 dark:text-[#828bb8] group-hover:text-blue-600 dark:group-hover:text-[#7aa2f7] shrink-0">
@@ -455,7 +457,7 @@ export default function AlbumDetail() {
                 [{activePhotoIndex + 1} / {photos.length}]
               </span>
               <span className="text-xs text-[#828bb8] truncate hidden sm:inline max-w-sm">
-                {activePhoto.caption || album.title}
+                {activePhoto.caption || displayTitle}
               </span>
             </div>
 
@@ -621,7 +623,7 @@ export default function AlbumDetail() {
                 </p>
               ) : (
                 <p className="text-xs text-[#828bb8] italic">
-                  {album.title}
+                  {displayTitle}
                 </p>
               )}
             </div>

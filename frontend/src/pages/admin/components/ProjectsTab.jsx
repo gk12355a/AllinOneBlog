@@ -17,7 +17,7 @@ import { useApp } from '../../../contexts/AppContext';
 import PaginationControl from './PaginationControl';
 
 export default function ProjectsTab({ projects = [], onProjectsUpdated }) {
-  const { t, showToast } = useApp();
+  const { t, lang, showToast } = useApp();
 
   const [projectForm, setProjectForm] = useState({
     title: '',
@@ -94,10 +94,10 @@ export default function ProjectsTab({ projects = [], onProjectsUpdated }) {
       const uploadedUrl = data?.file?.watermarked_url || data?.file?.url || data?.url;
       if (uploadedUrl) {
         setProjectForm((prev) => ({ ...prev, image_url: uploadedUrl }));
-        showToast('Tải ảnh minh họa thành công!');
+        showToast(lang === 'en' ? 'Preview image uploaded!' : 'Tải ảnh minh họa thành công!');
       }
     } catch (err) {
-      alert(err.message || 'Lỗi tải ảnh lên');
+      alert(err.message || (lang === 'en' ? 'Image upload error' : 'Lỗi tải ảnh lên'));
     } finally {
       setIsUploading(false);
       e.target.value = '';
@@ -114,16 +114,16 @@ export default function ProjectsTab({ projects = [], onProjectsUpdated }) {
       };
       if (editingProjectId) {
         await contentApi.updateProject(editingProjectId, payload);
-        showToast('Cập nhật dự án thành công!');
+        showToast(lang === 'en' ? 'Project updated!' : 'Cập nhật dự án thành công!');
       } else {
         await contentApi.createProject(payload);
-        showToast('Thêm dự án mới thành công!');
+        showToast(lang === 'en' ? 'Project created!' : 'Thêm dự án mới thành công!');
       }
       setIsModalOpen(false);
       setEditingProjectId(null);
       if (onProjectsUpdated) onProjectsUpdated();
     } catch (err) {
-      alert(err.response?.data?.message || err.message || 'Lỗi khi lưu dự án');
+      alert(err.response?.data?.message || err.message || (lang === 'en' ? 'Error saving project' : 'Lỗi khi lưu dự án'));
     } finally {
       setIsSaving(false);
     }
@@ -131,16 +131,16 @@ export default function ProjectsTab({ projects = [], onProjectsUpdated }) {
 
   const handleDeleteProject = async (id, title, e) => {
     if (e) e.stopPropagation();
-    if (!window.confirm(`Bạn có chắc chắn muốn xóa dự án "${title}"?`)) return;
+    if (!window.confirm(lang === 'en' ? `Are you sure you want to delete project "${title}"?` : `Bạn có chắc chắn muốn xóa dự án "${title}"?`)) return;
     try {
       await contentApi.deleteProject(id);
-      showToast('Đã xóa dự án thành công!');
+      showToast(lang === 'en' ? 'Project deleted!' : 'Đã xóa dự án thành công!');
       if (editingProjectId === id) {
         setIsModalOpen(false);
       }
       if (onProjectsUpdated) onProjectsUpdated();
     } catch (err) {
-      alert('Lỗi xóa dự án');
+      alert(lang === 'en' ? 'Error deleting project' : 'Lỗi xóa dự án');
     }
   };
 
@@ -237,7 +237,7 @@ export default function ProjectsTab({ projects = [], onProjectsUpdated }) {
               type="text"
               value={searchFilter}
               onChange={(e) => setSearchFilter(e.target.value)}
-              placeholder="Tìm kiếm dự án, tech..."
+              placeholder={lang === 'en' ? 'Search projects, tech...' : 'Tìm kiếm dự án, tech...'}
               className="text-xs pl-8 pr-7 py-1.5 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] placeholder:text-zinc-400 dark:placeholder:text-[#828bb8]/60 focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7] w-48 sm:w-60"
             />
             {searchFilter && (
@@ -255,7 +255,7 @@ export default function ProjectsTab({ projects = [], onProjectsUpdated }) {
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-blue-600 hover:bg-blue-700 dark:bg-[#7aa2f7] dark:text-[#1a1b26] dark:hover:opacity-90 text-white text-xs font-bold transition-colors"
           >
             <Plus className="w-3.5 h-3.5" />
-            <span>Thêm Dự Án</span>
+            <span>{lang === 'en' ? 'Add Project' : 'Thêm Dự Án'}</span>
           </button>
         </div>
       </div>
@@ -306,7 +306,7 @@ export default function ProjectsTab({ projects = [], onProjectsUpdated }) {
                       {proj.is_featured ? (
                         <span
                           className="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm text-[10px] font-bold bg-amber-50 dark:bg-[#e0af68]/10 text-amber-700 dark:text-[#e0af68] border border-amber-300 dark:border-[#e0af68]/40"
-                          title="Dự án nổi bật trên trang chủ"
+                          title={lang === 'en' ? 'Featured project on homepage' : 'Dự án nổi bật trên trang chủ'}
                         >
                           <Star className="w-3 h-3 fill-amber-500 text-amber-500 dark:fill-[#e0af68] dark:text-[#e0af68]" />
                           <span>{t('admin.featured_badge')}</span>
@@ -315,7 +315,7 @@ export default function ProjectsTab({ projects = [], onProjectsUpdated }) {
                     </div>
 
                     <p className="text-xs text-zinc-600 dark:text-[#828bb8] line-clamp-1 leading-relaxed">
-                      {proj.description || 'Không có mô tả chi tiết.'}
+                      {proj.description || (lang === 'en' ? 'No description.' : 'Không có mô tả chi tiết.')}
                     </p>
 
                     {/* Tech Stack Chips */}
@@ -346,7 +346,7 @@ export default function ProjectsTab({ projects = [], onProjectsUpdated }) {
                           ? 'border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] hover:border-blue-600 dark:hover:border-[#7aa2f7] text-blue-600 dark:text-[#7aa2f7]'
                           : 'border-dashed border-zinc-300 dark:border-[#292e42] text-zinc-400 dark:text-[#828bb8] opacity-60'
                       }`}
-                      title={proj.show_demo ? 'Demo (Đang hiển thị công khai)' : 'Demo (Đang ẩn với người xem)'}
+                      title={proj.show_demo ? (lang === 'en' ? 'Demo (Public)' : 'Demo (Đang hiển thị công khai)') : (lang === 'en' ? 'Demo (Hidden)' : 'Demo (Đang ẩn với người xem)')}
                     >
                       <ExternalLink className="w-4 h-4" />
                     </a>
@@ -361,7 +361,7 @@ export default function ProjectsTab({ projects = [], onProjectsUpdated }) {
                           ? 'border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] hover:border-blue-600 dark:hover:border-[#7aa2f7] text-zinc-900 dark:text-[#c0caf5]'
                           : 'border-dashed border-zinc-300 dark:border-[#292e42] text-zinc-400 dark:text-[#828bb8] opacity-60'
                       }`}
-                      title={proj.show_github ? 'Source Code (Đang hiển thị công khai)' : 'Source Code (Đang ẩn với người xem)'}
+                      title={proj.show_github ? (lang === 'en' ? 'Source Code (Public)' : 'Source Code (Đang hiển thị công khai)') : (lang === 'en' ? 'Source Code (Hidden)' : 'Source Code (Đang ẩn với người xem)')}
                     >
                       <GithubIcon className="w-4 h-4" />
                     </a>
@@ -369,15 +369,15 @@ export default function ProjectsTab({ projects = [], onProjectsUpdated }) {
                   <button
                     onClick={() => handleOpenEditModal(proj)}
                     className="px-2.5 py-1.5 rounded text-xs font-bold text-blue-700 dark:text-[#7aa2f7] bg-blue-50 dark:bg-[#7aa2f7]/10 hover:bg-blue-100 dark:hover:bg-[#7aa2f7]/20 border border-blue-300 dark:border-[#7aa2f7]/40 transition-colors flex items-center gap-1"
-                    title="Chỉnh sửa thông tin dự án"
+                    title={lang === 'en' ? 'Edit project' : 'Chỉnh sửa thông tin dự án'}
                   >
                     <Edit3 className="w-3.5 h-3.5" />
-                    <span>Sửa</span>
+                    <span>{lang === 'en' ? 'Edit' : 'Sửa'}</span>
                   </button>
                   <button
                     onClick={(e) => handleDeleteProject(proj.id, proj.title, e)}
                     className="p-1.5 text-zinc-500 dark:text-[#828bb8] hover:text-rose-600 dark:hover:text-[#f7768e] rounded hover:bg-rose-50 dark:hover:bg-[#f7768e]/10 transition-colors border border-transparent hover:border-rose-300 dark:hover:border-[#f7768e]/40"
-                    title="Xóa dự án"
+                    title={lang === 'en' ? 'Delete project' : 'Xóa dự án'}
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -394,7 +394,7 @@ export default function ProjectsTab({ projects = [], onProjectsUpdated }) {
           totalItems={filteredProjects.length}
           onPageChange={setCurrentPage}
           onPageSizeChange={setPageSize}
-          itemLabel="dự án"
+          itemLabel={lang === 'en' ? 'projects' : 'dự án'}
           itemLabelEn="projects"
         />
       </div>
@@ -414,7 +414,7 @@ export default function ProjectsTab({ projects = [], onProjectsUpdated }) {
                     $ {editingProjectId ? t('admin.edit_project') : t('admin.create_project')}
                   </h3>
                   <p className="text-[11px] text-zinc-500 dark:text-[#828bb8]">
-                    {editingProjectId ? `Đang chỉnh sửa: ${projectForm.title || editingProjectId}` : 'Nhập thông tin dự án và công nghệ sử dụng'}
+                    {editingProjectId ? (lang === 'en' ? `Editing: ${projectForm.title || editingProjectId}` : `Đang chỉnh sửa: ${projectForm.title || editingProjectId}`) : (lang === 'en' ? 'Enter project details and technologies' : 'Nhập thông tin dự án và công nghệ sử dụng')}
                   </p>
                 </div>
               </div>
@@ -439,7 +439,7 @@ export default function ProjectsTab({ projects = [], onProjectsUpdated }) {
                   required
                   value={projectForm.title}
                   onChange={(e) => setProjectForm({ ...projectForm, title: e.target.value })}
-                  placeholder="VD: Nền tảng Microservices Blog Cloud"
+                  placeholder={lang === 'en' ? 'e.g. Microservices Blog Cloud Platform' : 'VD: Nền tảng Microservices Blog Cloud'}
                   className="w-full text-xs p-2.5 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] font-semibold focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                 />
               </div>
@@ -466,7 +466,7 @@ export default function ProjectsTab({ projects = [], onProjectsUpdated }) {
                   required
                   value={projectForm.description}
                   onChange={(e) => setProjectForm({ ...projectForm, description: e.target.value })}
-                  placeholder="Mô tả mục tiêu, kiến trúc và kết quả đạt được của dự án..."
+                  placeholder={lang === 'en' ? 'Describe project goals, architecture, and results...' : 'Mô tả mục tiêu, kiến trúc và kết quả đạt được của dự án...'}
                   className="w-full text-xs p-2.5 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7] leading-relaxed"
                 />
               </div>
@@ -492,7 +492,7 @@ export default function ProjectsTab({ projects = [], onProjectsUpdated }) {
                   rows={3}
                   value={projectForm.content}
                   onChange={(e) => setProjectForm({ ...projectForm, content: e.target.value })}
-                  placeholder="Nội dung chi tiết dự án (tùy chọn)..."
+                  placeholder={lang === 'en' ? 'Detailed project content (optional)...' : 'Nội dung chi tiết dự án (tùy chọn)...'}
                   className="w-full text-xs p-2.5 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7] leading-relaxed"
                 />
               </div>
@@ -513,7 +513,7 @@ export default function ProjectsTab({ projects = [], onProjectsUpdated }) {
               {/* Tag Input for Tech Stack */}
               <div>
                 <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-600 dark:text-[#828bb8] mb-1">
-                  {t('admin.project_tech')} (Gõ tên rồi nhấn Enter)
+                  {t('admin.project_tech')} ({lang === 'en' ? 'Type and press Enter' : 'Gõ tên rồi nhấn Enter'})
                 </label>
 
                 {/* Chips Box */}
@@ -539,14 +539,14 @@ export default function ProjectsTab({ projects = [], onProjectsUpdated }) {
                       value={techInput}
                       onChange={(e) => setTechInput(e.target.value)}
                       onKeyDown={handleTechKeyDown}
-                      placeholder="Gõ tech rồi Enter (React, Docker...)"
+                      placeholder={lang === 'en' ? 'Type tech and press Enter (React, Docker...)' : 'Gõ tech rồi Enter (React, Docker...)'}
                       className="text-xs bg-transparent outline-none flex-1 min-w-[140px] p-0.5 text-zinc-900 dark:text-[#c0caf5] placeholder:text-zinc-400 dark:placeholder:text-[#828bb8]/60"
                     />
                   </div>
 
                   {/* Quick suggestions */}
                   <div className="flex flex-wrap gap-1 pt-2 border-t border-zinc-200 dark:border-[#292e42]">
-                    <span className="text-[10px] text-zinc-500 dark:text-[#828bb8] mr-1 self-center">Gợi ý nhanh:</span>
+                    <span className="text-[10px] text-zinc-500 dark:text-[#828bb8] mr-1 self-center">{lang === 'en' ? 'Quick suggestions:' : 'Gợi ý nhanh:'}</span>
                     {suggestedTechs.map((tech) => (
                       <button
                         key={tech}
@@ -564,7 +564,7 @@ export default function ProjectsTab({ projects = [], onProjectsUpdated }) {
               {/* Project Image Direct Upload or URL */}
               <div>
                 <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-600 dark:text-[#828bb8] mb-1.5">
-                  Ảnh minh họa dự án
+                  {lang === 'en' ? 'Project Preview Image' : 'Ảnh minh họa dự án'}
                 </label>
 
                 {projectForm.image_url ? (
@@ -577,7 +577,7 @@ export default function ProjectsTab({ projects = [], onProjectsUpdated }) {
                     <div className="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
                       <label className="inline-flex items-center gap-1 px-3 py-1.5 rounded border border-zinc-300 bg-white text-zinc-900 text-xs font-bold cursor-pointer">
                         <Upload className="w-3.5 h-3.5" />
-                        <span>Đổi ảnh</span>
+                        <span>{lang === 'en' ? 'Change image' : 'Đổi ảnh'}</span>
                         <input
                           type="file"
                           accept="image/*"
@@ -591,7 +591,7 @@ export default function ProjectsTab({ projects = [], onProjectsUpdated }) {
                         onClick={() => setProjectForm({ ...projectForm, image_url: '' })}
                         className="px-3 py-1.5 rounded bg-rose-600 dark:bg-[#f7768e] text-white dark:text-[#1a1b26] text-xs font-bold hover:opacity-90 transition-colors"
                       >
-                        Xóa ảnh
+                        {lang === 'en' ? 'Remove image' : 'Xóa ảnh'}
                       </button>
                     </div>
                   </div>
@@ -603,9 +603,9 @@ export default function ProjectsTab({ projects = [], onProjectsUpdated }) {
                       <Upload className="w-6 h-6 text-zinc-400 dark:text-[#828bb8] group-hover:text-blue-600 dark:group-hover:text-[#7aa2f7] mb-1" />
                     )}
                     <span className="text-xs font-semibold text-zinc-700 dark:text-[#c0caf5]">
-                      {isUploading ? 'Đang tải ảnh...' : 'Tải ảnh minh họa lên từ máy tính'}
+                      {isUploading ? (lang === 'en' ? 'Uploading...' : 'Đang tải ảnh...') : (lang === 'en' ? 'Upload preview image from device' : 'Tải ảnh minh họa lên từ máy tính')}
                     </span>
-                    <span className="text-[11px] text-zinc-500 dark:text-[#828bb8]">PNG, JPG, WEBP (Tự động tối ưu)</span>
+                    <span className="text-[11px] text-zinc-500 dark:text-[#828bb8]">{lang === 'en' ? 'PNG, JPG, WEBP (Auto-optimized)' : 'PNG, JPG, WEBP (Tự động tối ưu)'}</span>
                     <input
                       type="file"
                       accept="image/*"
@@ -632,7 +632,7 @@ export default function ProjectsTab({ projects = [], onProjectsUpdated }) {
                           onChange={(e) => setProjectForm({ ...projectForm, show_demo: e.target.checked })}
                           className="rounded-sm border-zinc-300 dark:border-[#292e42] accent-blue-600 dark:accent-[#7aa2f7] focus:ring-0 w-3.5 h-3.5"
                         />
-                        <span>{projectForm.show_demo ? 'Hiện công khai' : 'Ẩn'}</span>
+                        <span>{projectForm.show_demo ? (lang === 'en' ? 'Public' : 'Hiện công khai') : (lang === 'en' ? 'Hidden' : 'Ẩn')}</span>
                       </label>
                       {projectForm.demo_link && (
                         <a
@@ -641,7 +641,7 @@ export default function ProjectsTab({ projects = [], onProjectsUpdated }) {
                           rel="noreferrer"
                           className="text-[10px] text-blue-600 dark:text-[#7aa2f7] hover:underline inline-flex items-center gap-0.5"
                         >
-                          <span>Mở thử</span>
+                          <span>{lang === 'en' ? 'Open' : 'Mở thử'}</span>
                           <ExternalLink className="w-3 h-3" />
                         </a>
                       )}
@@ -669,7 +669,7 @@ export default function ProjectsTab({ projects = [], onProjectsUpdated }) {
                           onChange={(e) => setProjectForm({ ...projectForm, show_github: e.target.checked })}
                           className="rounded-sm border-zinc-300 dark:border-[#292e42] accent-blue-600 dark:accent-[#7aa2f7] focus:ring-0 w-3.5 h-3.5"
                         />
-                        <span>{projectForm.show_github ? 'Hiện công khai' : 'Ẩn'}</span>
+                        <span>{projectForm.show_github ? (lang === 'en' ? 'Public' : 'Hiện công khai') : (lang === 'en' ? 'Hidden' : 'Ẩn')}</span>
                       </label>
                       {projectForm.github_link && (
                         <a
@@ -678,7 +678,7 @@ export default function ProjectsTab({ projects = [], onProjectsUpdated }) {
                           rel="noreferrer"
                           className="text-[10px] text-blue-600 dark:text-[#7aa2f7] hover:underline inline-flex items-center gap-0.5"
                         >
-                          <span>Mở Github</span>
+                          <span>{lang === 'en' ? 'Open Github' : 'Mở Github'}</span>
                           <ExternalLink className="w-3 h-3" />
                         </a>
                       )}
@@ -698,10 +698,10 @@ export default function ProjectsTab({ projects = [], onProjectsUpdated }) {
               <div className="flex items-center justify-between p-3.5 rounded bg-zinc-50 dark:bg-[#1e202f] border border-zinc-300 dark:border-[#292e42]">
                 <div>
                   <span className="text-xs font-bold text-zinc-900 dark:text-[#c0caf5] block">
-                    Hiển thị ở Trang Chủ
+                    {lang === 'en' ? 'Show on Homepage' : 'Hiển thị ở Trang Chủ'}
                   </span>
                   <span className="text-[11px] text-zinc-500 dark:text-[#828bb8] block mt-0.5">
-                    Xuất hiện trong mục &quot;Dự Án Nổi Bật&quot; cho độc giả xem
+                    {lang === 'en' ? 'Appears in "Featured Projects" for readers' : 'Xuất hiện trong mục &quot;Dự Án Nổi Bật&quot; cho độc giả xem'}
                   </span>
                 </div>
                 <button
@@ -730,14 +730,14 @@ export default function ProjectsTab({ projects = [], onProjectsUpdated }) {
                   onClick={() => setIsModalOpen(false)}
                   className="px-4 py-2 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] text-xs font-semibold text-zinc-700 dark:text-[#c0caf5] hover:bg-zinc-100 dark:hover:bg-[#1e202f] transition-colors"
                 >
-                  Hủy bỏ
+                  {lang === 'en' ? 'Cancel' : 'Hủy bỏ'}
                 </button>
                 <button
                   type="submit"
                   disabled={isSaving || isUploading}
                   className="px-5 py-2 rounded bg-blue-600 hover:bg-blue-700 dark:bg-[#7aa2f7] dark:text-[#1a1b26] dark:hover:opacity-90 text-white text-xs font-bold transition-colors disabled:opacity-50"
                 >
-                  {isSaving ? 'Đang lưu...' : editingProjectId ? t('admin.btn_update_project') : t('admin.btn_create_project')}
+                  {isSaving ? (lang === 'en' ? 'Saving...' : 'Đang lưu...') : editingProjectId ? t('admin.btn_update_project') : t('admin.btn_create_project')}
                 </button>
               </div>
             </form>

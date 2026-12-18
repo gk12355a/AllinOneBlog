@@ -206,6 +206,14 @@ def create_app(config_class=Config):
                     if "content_en" not in project_cols:
                         db.session.execute(text("ALTER TABLE projects ADD COLUMN content_en TEXT DEFAULT ''"))
                         db.session.commit()
+                if "albums" in inspector.get_table_names():
+                    album_cols = [c["name"] for c in inspector.get_columns("albums")]
+                    if "title_en" not in album_cols:
+                        db.session.execute(text("ALTER TABLE albums ADD COLUMN title_en VARCHAR(255) DEFAULT ''"))
+                        db.session.commit()
+                    if "description_en" not in album_cols:
+                        db.session.execute(text("ALTER TABLE albums ADD COLUMN description_en TEXT DEFAULT ''"))
+                        db.session.commit()
             except Exception:
                 db.session.rollback()
             from app.models import User

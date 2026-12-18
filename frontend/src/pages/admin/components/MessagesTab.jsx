@@ -47,7 +47,7 @@ const CANNED_REPLIES = [
 ];
 
 export default function MessagesTab({ messages = [], onMessagesUpdated }) {
-  const { t, showToast } = useApp();
+  const { t, lang, showToast } = useApp();
   const [searchTerm, setSearchTerm] = useState('');
 
   // Bộ lọc
@@ -167,7 +167,7 @@ export default function MessagesTab({ messages = [], onMessagesUpdated }) {
     try {
       const nextStar = !msg.is_starred;
       await contentApi.updateMessageStatus(msg.id, { is_starred: nextStar });
-      showToast(nextStar ? 'Đã ghim tin nhắn quan trọng!' : 'Đã bỏ ghim tin nhắn!');
+      showToast(nextStar ? (lang === 'en' ? 'Message starred!' : 'Đã ghim tin nhắn quan trọng!') : (lang === 'en' ? 'Message unstarred!' : 'Đã bỏ ghim tin nhắn!'));
       if (selectedMessage && selectedMessage.id === msg.id) {
         setSelectedMessage((prev) => ({ ...prev, is_starred: nextStar }));
       }
@@ -186,7 +186,7 @@ export default function MessagesTab({ messages = [], onMessagesUpdated }) {
         is_closed: willClose,
         status: willClose ? 'closed' : 'read'
       });
-      showToast(willClose ? 'Đã đóng hội thoại thành công!' : 'Đã mở lại hội thoại!');
+      showToast(willClose ? (lang === 'en' ? 'Conversation closed!' : 'Đã đóng hội thoại thành công!') : (lang === 'en' ? 'Conversation reopened!' : 'Đã mở lại hội thoại!'));
       if (selectedMessage && selectedMessage.id === msg.id) {
         setSelectedMessage((prev) => ({
           ...prev,
@@ -203,10 +203,10 @@ export default function MessagesTab({ messages = [], onMessagesUpdated }) {
   // Xóa tin nhắn
   const handleDeleteMessage = async (id, e) => {
     if (e) e.stopPropagation();
-    if (!window.confirm('Bạn có chắc chắn muốn xóa hội thoại liên hệ này không?')) return;
+    if (!window.confirm(lang === 'en' ? 'Are you sure you want to delete this conversation?' : 'Bạn có chắc chắn muốn xóa hội thoại liên hệ này không?')) return;
     try {
       await contentApi.deleteMessage(id);
-      showToast('Đã xóa hội thoại thành công!');
+      showToast(lang === 'en' ? 'Conversation deleted!' : 'Đã xóa hội thoại thành công!');
       if (selectedMessage && selectedMessage.id === id) {
         setSelectedMessage(null);
       }
@@ -310,7 +310,7 @@ export default function MessagesTab({ messages = [], onMessagesUpdated }) {
       return (
         <span className="inline-flex items-center gap-1 text-[10px] font-bold px-1.5 py-0.5 rounded-sm bg-rose-50 text-rose-700 border border-rose-300 dark:bg-[#f7768e]/10 dark:text-[#f7768e] dark:border-[#f7768e]/40">
           <AlertTriangle className="w-3 h-3" />
-          <span>SLA Quá hạn (2d+)</span>
+          <span>{lang === 'en' ? 'SLA Overdue (2d+)' : 'SLA Quá hạn (2d+)'}</span>
         </span>
       );
     }
@@ -318,7 +318,7 @@ export default function MessagesTab({ messages = [], onMessagesUpdated }) {
       return (
         <span className="inline-flex items-center gap-1 text-[10px] font-bold px-1.5 py-0.5 rounded-sm bg-amber-50 text-amber-700 border border-amber-300 dark:bg-[#e0af68]/10 dark:text-[#e0af68] dark:border-[#e0af68]/40">
           <Clock className="w-3 h-3" />
-          <span>Chờ 1 ngày</span>
+          <span>{lang === 'en' ? 'Waiting 1d' : 'Chờ 1 ngày'}</span>
         </span>
       );
     }
@@ -375,7 +375,7 @@ export default function MessagesTab({ messages = [], onMessagesUpdated }) {
         {/* Quick Filter Tabs (6 filters) */}
         <div className="flex flex-wrap items-center gap-1.5 text-xs">
           {[
-            { id: 'all', label: 'Tất cả', count: messages.length },
+            { id: 'all', label: lang === 'en' ? 'All' : 'Tất cả', count: messages.length },
             { id: 'waiting_me', label: 'Chờ tôi trả lời', count: messages.filter((m) => !m.is_closed && (m.status === 'new' || m.status === 'read')).length },
             { id: 'waiting_user', label: 'Chờ User', count: messages.filter((m) => !m.is_closed && m.status === 'replied').length },
             { id: 'resolved', label: 'Đã giải quyết', count: messages.filter((m) => m.is_closed).length },

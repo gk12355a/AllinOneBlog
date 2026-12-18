@@ -403,12 +403,12 @@ export default function UsersTab({ users = [], currentUser, onRefresh }) {
           <table className="w-full text-left border-collapse text-xs">
             <thead>
               <tr className="border-b border-zinc-300 dark:border-[#292e42] bg-zinc-100 dark:bg-[#1e202f] text-zinc-600 dark:text-[#828bb8] text-[11px] font-bold uppercase tracking-wider">
-                <th className="py-3 px-4">Thành viên</th>
+                <th className="py-3 px-4">{lang === 'en' ? 'Member' : 'Thành viên'}</th>
                 <th className="py-3 px-4">Email</th>
-                <th className="py-3 px-4">Vai trò</th>
-                <th className="py-3 px-4">Trạng thái</th>
-                <th className="py-3 px-4">Đăng nhập gần nhất</th>
-                <th className="py-3 px-4 text-right">Hành động</th>
+                <th className="py-3 px-4">{lang === 'en' ? 'Role' : 'Vai trò'}</th>
+                <th className="py-3 px-4">{lang === 'en' ? 'Status' : 'Trạng thái'}</th>
+                <th className="py-3 px-4">{lang === 'en' ? 'Last Login' : 'Đăng nhập gần nhất'}</th>
+                <th className="py-3 px-4 text-right">{lang === 'en' ? 'Actions' : 'Hành động'}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-zinc-200 dark:divide-[#292e42]">
@@ -668,7 +668,7 @@ export default function UsersTab({ users = [], currentUser, onRefresh }) {
                     required
                     value={statusModal.reason}
                     onChange={(e) => setStatusModal((p) => ({ ...p, reason: e.target.value }))}
-                    placeholder="Nhập lý do khóa..."
+                    placeholder={lang === 'en' ? 'Enter ban reason...' : 'Nhập lý do khóa...'}
                     className="w-full px-3 py-2 rounded text-xs bg-zinc-50 dark:bg-[#1a1b26] border border-zinc-300 dark:border-[#292e42] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-rose-600 dark:focus:border-[#f7768e]"
                   />
                 </div>
@@ -801,7 +801,7 @@ export default function UsersTab({ users = [], currentUser, onRefresh }) {
                     required
                     value={resetModal.password}
                     onChange={(e) => setResetModal((p) => ({ ...p, password: e.target.value, error: '' }))}
-                    placeholder="Nhập ít nhất 6 ký tự..."
+                    placeholder={lang === 'en' ? 'Minimum 6 characters...' : 'Nhập ít nhất 6 ký tự...'}
                     className="w-full pl-3 pr-20 py-2.5 rounded text-xs font-mono bg-zinc-50 dark:bg-[#1a1b26] border border-zinc-300 dark:border-[#292e42] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-amber-600 dark:focus:border-[#e0af68]"
                   />
                   <div className="absolute right-2 top-1.5 flex items-center gap-1">
@@ -941,7 +941,7 @@ export default function UsersTab({ users = [], currentUser, onRefresh }) {
                       type={createModal.showPassword ? 'text' : 'password'}
                       value={createModal.password}
                       onChange={(e) => setCreateModal({ ...createModal, password: e.target.value })}
-                      placeholder="Tối thiểu 6 ký tự"
+                      placeholder={lang === 'en' ? 'Minimum 6 characters' : 'Tối thiểu 6 ký tự'}
                       className="w-full pl-3 pr-9 py-2 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                     />
                     <button

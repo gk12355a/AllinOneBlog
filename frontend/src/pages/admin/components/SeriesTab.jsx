@@ -27,7 +27,7 @@ import { useApp } from '../../../contexts/AppContext';
 import PaginationControl from './PaginationControl';
 
 export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdated }) {
-  const { t, showToast } = useApp();
+  const { t, lang, showToast } = useApp();
   const [seriesList, setSeriesList] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
@@ -201,11 +201,11 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
 
       if (editingSeriesId) {
         await seriesService.updateSeries(editingSeriesId, payload);
-        showToast('Cập nhật thông tin Series thành công!');
+        showToast(lang === 'en' ? 'Series updated!' : 'Cập nhật thông tin Series thành công!');
       } else {
         const res = await seriesService.createSeries(payload);
         const created = res?.data || res;
-        showToast('Tạo Series mới thành công!');
+        showToast(lang === 'en' ? 'Series created!' : 'Tạo Series mới thành công!');
         if (created?.id) {
           fetchSeriesDetail(created);
         }
@@ -231,7 +231,7 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
 
     try {
       await seriesService.deleteSeries(id);
-      showToast('Đã xóa Series thành công!');
+      showToast(lang === 'en' ? 'Series deleted!' : 'Đã xóa Series thành công!');
       if (editingSeriesId === id) {
         setIsModalOpen(false);
       }
@@ -307,7 +307,7 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
         payload.duration = vid?.duration || '10:00';
       } else if (itemTypeTab === 'placeholder') {
         if (!placeholderData.title.trim()) {
-          alert('Vui lòng nhập tiêu đề bài học dự kiến!');
+          alert(lang === 'en' ? 'Please enter the planned lesson title!' : 'Vui lòng nhập tiêu đề bài học dự kiến!');
           setIsSubmittingItem(false);
           return;
         }
@@ -332,7 +332,7 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
       fetchSeries();
       if (onSeriesUpdated) onSeriesUpdated();
     } catch (err) {
-      alert(err.response?.data?.message || err.message || 'Lỗi thêm bài học');
+      alert(err.response?.data?.message || err.message || (lang === 'en' ? 'Failed to add lesson' : 'Lỗi thêm bài học'));
     } finally {
       setIsSubmittingItem(false);
     }
@@ -340,7 +340,7 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
 
   // Remove Item from Series
   const handleRemoveItem = async (itemId, title) => {
-    if (!window.confirm(`Gỡ mục "${title}" khỏi chuỗi bài học?\n(Bài viết / Video gốc sẽ không bị xóa)`)) {
+    if (!window.confirm(`Gỡ mục "${title}" khỏi chuỗi {lang === 'en' ? 'lessons' : 'bài học'}?\n(Bài viết / Video gốc sẽ không bị xóa)`)) {
       return;
     }
     try {
@@ -418,7 +418,7 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
         <div>
           <h2 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-[#c0caf5] flex items-center gap-2">
             <Layers className="w-4 h-4 text-blue-600 dark:text-[#7aa2f7]" />
-            <span>Lộ Trình & Series</span>
+            <span>{lang === 'en' ? 'Learning Paths & Series' : 'Lộ Trình & Series'}</span>
             <span className="text-xs px-2 py-0.5 rounded-sm border border-zinc-300 dark:border-[#292e42] bg-zinc-100 dark:bg-[#1e202f] text-zinc-700 dark:text-[#7aa2f7] font-bold">
               [{filteredSeries.length}]
             </span>
@@ -435,7 +435,7 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
               type="text"
               value={searchFilter}
               onChange={(e) => setSearchFilter(e.target.value)}
-              placeholder="Tìm series, slug..."
+              placeholder={lang === 'en' ? 'Search series, slug...' : 'Tìm series, slug...'}
               className="text-xs pl-8 pr-7 py-1.5 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7] w-48 sm:w-60"
             />
             {searchFilter && (
@@ -453,7 +453,7 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-blue-600 hover:bg-blue-700 dark:bg-[#7aa2f7] dark:hover:bg-[#7aa2f7]/90 text-white dark:text-[#1a1b26] text-xs font-bold transition-colors"
           >
             <Plus className="w-4 h-4" />
-            <span>Tạo mới</span>
+            <span>{lang === 'en' ? 'Create New' : 'Tạo mới'}</span>
           </button>
         </div>
       </div>
@@ -468,7 +468,7 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
         {filteredSeries.length === 0 ? (
           <div className="p-12 text-center text-zinc-500 dark:text-[#828bb8] space-y-2">
             <Layers className="w-10 h-10 mx-auto text-zinc-400 dark:text-[#828bb8] stroke-1" />
-            <p className="text-xs font-medium">[empty] Chưa có Series nào phù hợp.</p>
+            <p className="text-xs font-medium">{lang === 'en' ? '[empty] No matching Series found.' : '[empty] Chưa có Series nào phù hợp.'}</p>
           </div>
         ) : (
           paginatedSeries.map((s) => (
@@ -496,7 +496,7 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
                       {s.level || 'beginner'}
                     </span>
                     <span className="px-2 py-0.5 rounded-sm text-[10px] font-semibold bg-blue-50 dark:bg-[#7aa2f7]/15 text-blue-700 dark:text-[#7aa2f7] border border-blue-300 dark:border-[#7aa2f7]/40">
-                      {s.status === 'completed' ? 'Hoàn thành' : s.status === 'upcoming' ? 'Sắp ra mắt' : 'Đang cập nhật'}
+                      {s.status === 'completed' ? (lang === 'en' ? 'Completed' : 'Hoàn thành') : s.status === 'upcoming' ? (lang === 'en' ? 'Upcoming' : 'Sắp ra mắt') : (lang === 'en' ? 'In Progress' : 'Đang cập nhật')}
                     </span>
                   </div>
 
@@ -504,10 +504,10 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
                     <span className="font-mono text-zinc-500 dark:text-[#828bb8]">/{s.slug}</span>
                     <span>•</span>
                     <span className="text-blue-600 dark:text-[#7aa2f7] font-semibold">
-                      {s.total_items ?? (s.all_posts?.length || s.posts?.length || 0)} bài học
+                      {s.total_items ?? (s.all_posts?.length || s.posts?.length || 0)} {lang === 'en' ? 'lessons' : 'bài học'}
                     </span>
                     <span>•</span>
-                    <span>{s.total_duration_minutes ? `${s.total_duration_minutes} phút` : 'Chưa có thời lượng'}</span>
+                    <span>{s.total_duration_minutes ? `${s.total_duration_minutes} ${lang === 'en' ? 'mins' : 'phút'}` : (lang === 'en' ? 'No duration' : 'Chưa có thời lượng')}</span>
                   </div>
                 </div>
               </div>
@@ -519,13 +519,13 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
                   className="px-2.5 py-1.5 rounded text-xs font-semibold text-blue-600 dark:text-[#7aa2f7] hover:bg-blue-50 dark:hover:bg-[#7aa2f7]/15 border border-blue-300 dark:border-[#7aa2f7]/40 transition-colors flex items-center gap-1"
                 >
                   <Edit3 className="w-3.5 h-3.5" />
-                  <span>Sửa</span>
+                  <span>{lang === 'en' ? 'Edit' : 'Sửa'}</span>
                 </button>
                 <button
                   type="button"
                   onClick={(e) => handleDeleteSeries(s.id, s.title, e)}
                   className="p-1.5 text-red-600 dark:text-[#f7768e] rounded hover:bg-red-50 dark:hover:bg-[#f7768e]/15 transition-colors border border-red-300 dark:border-[#f7768e]/40"
-                  title="Xóa Series"
+                  title={lang === 'en' ? 'Delete Series' : 'Xóa Series'}
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>
@@ -558,7 +558,7 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
                 </div>
                 <div>
                   <h3 className="text-sm sm:text-base font-bold text-zinc-900 dark:text-[#c0caf5]">
-                    {editingSeriesId ? 'Chỉnh Sửa Series' : 'Tạo Series Mới'}
+                    {editingSeriesId ? (lang === 'en' ? 'Edit Series' : 'Chỉnh Sửa Series') : (lang === 'en' ? 'Create New Series' : 'Tạo Series Mới')}
                   </h3>
                   <p className="text-[11px] text-zinc-500 dark:text-[#828bb8]">
                     {editingSeriesId ? `$ edit series --target="${seriesForm.title || editingSeriesId}"` : '$ new series --init'}
@@ -587,7 +587,7 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
                 }`}
               >
                 <Layers className="w-3.5 h-3.5" />
-                <span>Thông tin Series</span>
+                <span>{lang === 'en' ? 'Series Info' : 'Thông tin Series'}</span>
               </button>
 
               {editingSeriesId && (
@@ -601,7 +601,7 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
                   }`}
                 >
                   <BookOpen className="w-3.5 h-3.5" />
-                  <span>Lộ trình học ({currentItems.length})</span>
+                  <span>{lang === 'en' ? `Curriculum (${currentItems.length})` : `Lộ trình học (${currentItems.length})`}</span>
                 </button>
               )}
             </div>
@@ -774,7 +774,7 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
                       onClick={() => setIsModalOpen(false)}
                       className="px-4 py-2 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-xs font-semibold text-zinc-700 dark:text-[#c0caf5] hover:bg-zinc-100 dark:hover:bg-[#1e202f] transition-colors"
                     >
-                      Hủy bỏ
+                      {lang === 'en' ? 'Cancel' : 'Hủy bỏ'}
                     </button>
                     <button
                       type="submit"
@@ -790,7 +790,7 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
               {/* TAB 2: QUẢN LÝ LỘ TRÌNH (POSTS + VIDEOS + DỰ KIẾN) */}
               {editingSeriesId && activeFormTab === 'curriculum' && (
                 <div className="space-y-6">
-                  {/* Box Thêm bài học mới */}
+                  {/* Box Thêm {lang === 'en' ? 'lessons' : 'bài học'} mới */}
                   <div className="p-4 rounded bg-zinc-50 dark:bg-[#1e202f] border border-zinc-300 dark:border-[#292e42] space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-xs font-bold text-zinc-900 dark:text-[#c0caf5] uppercase tracking-wider flex items-center gap-1.5">
@@ -919,7 +919,7 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
                             type="text"
                             value={placeholderData.title}
                             onChange={(e) => setPlaceholderData({ ...placeholderData, title: e.target.value })}
-                            placeholder="Tiêu đề bài học dự kiến *"
+                            placeholder="Tiêu đề {lang === 'en' ? 'lessons' : 'bài học'} dự kiến *"
                             className="w-full text-xs p-2 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                           />
                         </div>
@@ -953,7 +953,7 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
                     </button>
                   </div>
 
-                  {/* Danh sách các bài học hiện tại trong Series */}
+                  {/* Danh sách các {lang === 'en' ? 'lessons' : 'bài học'} hiện tại trong Series */}
                   <div className="space-y-2">
                     <div className="flex items-center justify-between pb-2 border-b border-zinc-300 dark:border-[#292e42]">
                       <span className="text-xs font-bold text-zinc-900 dark:text-[#c0caf5]">
@@ -967,7 +967,7 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
                     {currentItems.length === 0 ? (
                       <div className="p-8 text-center border border-dashed border-zinc-300 dark:border-[#292e42] rounded bg-zinc-50 dark:bg-[#1a1b26]">
                         <BookOpen className="w-8 h-8 mx-auto text-zinc-400 dark:text-[#828bb8] stroke-1 mb-1" />
-                        <p className="text-xs text-zinc-500 dark:text-[#828bb8]">Chưa có bài học nào trong lộ trình này.</p>
+                        <p className="text-xs text-zinc-500 dark:text-[#828bb8]">Chưa có {lang === 'en' ? 'lessons' : 'bài học'} nào trong lộ trình này.</p>
                       </div>
                     ) : (
                       <div className="space-y-2 max-h-[350px] overflow-y-auto pr-1">
@@ -1044,7 +1044,7 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
                                 type="button"
                                 onClick={() => handleRemoveItem(item.id, item.title)}
                                 className="px-2 py-1 text-red-600 dark:text-[#f7768e] rounded-sm border border-red-300 dark:border-[#f7768e]/40 hover:bg-red-50 dark:hover:bg-[#f7768e]/15 text-[11px] font-semibold transition-colors shrink-0"
-                                title="Gỡ khỏi chuỗi bài học"
+                                title="Gỡ khỏi chuỗi {lang === 'en' ? 'lessons' : 'bài học'}"
                               >
                                 Gỡ
                               </button>

@@ -19,7 +19,7 @@ import { profileApi, mediaApi } from '../../../services/api';
 import { useApp } from '../../../contexts/AppContext';
 
 export default function ProfileTab({ initialProfile, onProfileUpdated }) {
-  const { t } = useApp();
+  const { t, lang } = useApp();
 
   const [profileForm, setProfileForm] = useState({
     full_name: '',
@@ -157,7 +157,7 @@ export default function ProfileTab({ initialProfile, onProfileUpdated }) {
     if (!file) return;
 
     if (file.size > 5 * 1024 * 1024) {
-      alert('Dung lượng ảnh tối đa là 5MB.');
+      alert(lang === 'en' ? 'Maximum image size is 5MB.' : 'Dung lượng ảnh tối đa là 5MB.');
       return;
     }
 
@@ -171,12 +171,12 @@ export default function ProfileTab({ initialProfile, onProfileUpdated }) {
 
       if (uploadedUrl) {
         setProfileForm(prev => ({ ...prev, avatar_url: uploadedUrl }));
-        alert('Tải ảnh đại diện lên thành công! Hãy bấm "Lưu Thay Đổi Hồ Sơ" để áp dụng ra Trang chủ.');
+        alert(lang === 'en' ? 'Avatar uploaded! Click "Save Profile Changes" to apply to Home.' : 'Tải ảnh đại diện lên thành công! Hãy bấm "Lưu Thay Đổi Hồ Sơ" để áp dụng ra Trang chủ.');
       } else {
-        throw new Error(res?.message || 'Tải ảnh thất bại');
+        throw new Error(res?.message || (lang === 'en' ? 'Image upload failed' : 'Tải ảnh thất bại'));
       }
     } catch (err) {
-      alert(err?.message || err?.response?.data?.message || 'Lỗi khi tải ảnh');
+      alert(err?.message || err?.response?.data?.message || (lang === 'en' ? 'Error uploading image' : 'Lỗi khi tải ảnh'));
     } finally {
       setIsUploadingAvatar(false);
     }
@@ -201,7 +201,7 @@ export default function ProfileTab({ initialProfile, onProfileUpdated }) {
       if (onProfileUpdated) onProfileUpdated(data);
       alert(t('admin.profile_update_success'));
     } catch (err) {
-      alert(err.response?.data?.message || err.message || 'Lỗi khi cập nhật hồ sơ');
+      alert(err.response?.data?.message || err.message || (lang === 'en' ? 'Error updating profile' : 'Lỗi khi cập nhật hồ sơ'));
     } finally {
       setIsSaving(false);
     }
@@ -271,7 +271,7 @@ export default function ProfileTab({ initialProfile, onProfileUpdated }) {
     setProfileForm({
       ...profileForm,
       timeline: [
-        { year: '2026', title: 'Vị trí công việc', company: 'Công ty', description: 'Mô tả chi tiết...' },
+        { year: '2026', title: lang === 'en' ? 'Job Title' : 'Vị trí công việc', company: lang === 'en' ? 'Company' : 'Công ty', description: lang === 'en' ? 'Detailed description...' : 'Mô tả chi tiết...' },
         ...profileForm.timeline
       ]
     });
@@ -470,7 +470,7 @@ export default function ProfileTab({ initialProfile, onProfileUpdated }) {
               </label>
               <label className="cursor-pointer text-[11px] font-bold text-blue-600 dark:text-[#7aa2f7] hover:underline inline-flex items-center gap-1 font-mono">
                 <Upload className="w-3.5 h-3.5" />
-                <span>{isUploadingAvatar ? 'Đang tải lên...' : 'Tải ảnh mới từ máy'}</span>
+                <span>{isUploadingAvatar ? (lang === 'en' ? 'Uploading...' : 'Đang tải lên...') : (lang === 'en' ? 'Upload new image' : 'Tải ảnh mới từ máy')}</span>
                 <input
                   type="file"
                   accept="image/png, image/jpeg, image/webp"
@@ -711,7 +711,7 @@ export default function ProfileTab({ initialProfile, onProfileUpdated }) {
                           [{item.year || 'N/A'}]
                         </span>
                         <span className="font-bold text-zinc-900 dark:text-[#c0caf5] truncate">
-                          {item.title || '(Chưa có chức danh)'}
+                          {item.title || (lang === 'en' ? '(No title)' : '(Chưa có chức danh)')}
                         </span>
                         {item.company && (
                           <span className="text-zinc-500 dark:text-[#828bb8] truncate hidden sm:inline">
