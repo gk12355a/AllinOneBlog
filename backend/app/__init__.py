@@ -1,5 +1,6 @@
 import os
 from flask import Flask, jsonify
+from flasgger import Swagger
 from werkzeug.middleware.proxy_fix import ProxyFix
 from app.config import Config
 from app.extensions import db, jwt, limiter, cors, socketio
@@ -20,6 +21,38 @@ def create_app(config_class=Config):
     jwt.init_app(app)
     limiter.init_app(app)
     socketio.init_app(app)
+
+    # Khởi tạo Swagger API Docs
+    swagger_config = {
+        "headers": [],
+        "specs": [
+            {
+                "endpoint": "apispec_1",
+                "route": "/apispec_1.json",
+                "rule_filter": lambda rule: True,
+                "model_filter": lambda tag: True,
+            }
+        ],
+        "static_url_path": "/flasgger_static",
+        "swagger_ui": True,
+        "specs_route": "/apidocs/",
+    }
+    swagger_template = {
+        "info": {
+            "title": "AllinOneBlog API",
+            "version": "1.0.0",
+        },
+        "uiversion": 3,
+        "securityDefinitions": {
+            "Bearer": {
+                "type": "apiKey",
+                "name": "Authorization",
+                "in": "header",
+                "description": "JWT Authorization header using the Bearer scheme. Example: 'Bearer {token}'",
+            }
+        },
+    }
+    Swagger(app, config=swagger_config, template=swagger_template)
 
     # Thiết lập Structured Logging chuyên nghiệp
     from app.utils.logger import setup_logger
