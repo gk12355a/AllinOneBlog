@@ -17,7 +17,6 @@ import {
 import api, { userLibraryApi } from '../../services/api';
 import TableOfContents from '../../components/TableOfContents';
 import ReactionBar from '../../components/ReactionBar';
-import AudioPlayer from '../../components/AudioPlayer';
 import CodeBlock from '../../components/CodeBlock';
 import CommentSection from '../../components/CommentSection';
 import ShareButtons from '../../components/ShareButtons';
@@ -425,7 +424,6 @@ export default function BlogDetail() {
           </div>
 
           {/* Audio Player (Text-to-Speech) */}
-          <AudioPlayer textContent={displayContent} title={displayTitle} />
 
           {/* Cover Image */}
           {post.cover_image && (
