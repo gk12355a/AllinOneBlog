@@ -1,6 +1,14 @@
 {
   "rewrites": [
     {
+      "source": "/rss.xml",
+      "destination": "https://allinoneblog.onrender.com/rss.xml"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "https://allinoneblog.onrender.com/sitemap.xml"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
