@@ -113,7 +113,9 @@ class Profile(db.Model):
     headline = db.Column(
         db.String(255), default="Full-stack Developer & Tech Enthusiast"
     )
+    headline_en = db.Column(db.String(200), default="")
     bio = db.Column(db.Text, default="")
+    bio_en = db.Column(db.Text, default="")
     avatar_url = db.Column(db.String(255), default="")
     resume_url = db.Column(db.String(255), default="")
     live_status = db.Column(db.String(100), default="🟢 Sẵn sàng nhận dự án mới")
@@ -129,7 +131,9 @@ class Profile(db.Model):
             "id": self.id,
             "full_name": self.full_name,
             "headline": self.headline,
+            "headline_en": self.headline_en or "",
             "bio": self.bio,
+            "bio_en": self.bio_en or "",
             "avatar_url": self.avatar_url,
             "resume_url": self.resume_url,
             "live_status": self.live_status,
@@ -530,7 +534,10 @@ class Video(db.Model):
             "series_id": self.series_id,
             "order_index": self.order_index,
             "title": self.title,
+            "title_en": self.title_en or "",
             "description": self.description,
+            "description_en": self.description_en or "",
+            "content_en": self.content_en or "",
             "platform": self.platform,
             "video_url": self.video_url,
             "thumbnail_url": self.thumbnail_url,
@@ -552,7 +559,10 @@ class Project(db.Model):
 
     id = db.Column(db.Integer, primary_key=True)
     title = db.Column(db.String(200), nullable=False)
+    title_en = db.Column(db.String(255), default="")
     description = db.Column(db.Text, default="")
+    description_en = db.Column(db.Text, default="")
+    content_en = db.Column(db.Text, default="")
     image_url = db.Column(db.String(500), default="")
     demo_link = db.Column(db.String(500), default="")
     github_link = db.Column(db.String(500), default="")
@@ -574,7 +584,10 @@ class Project(db.Model):
         data = {
             "id": self.id,
             "title": self.title,
+            "title_en": self.title_en or "",
             "description": self.description,
+            "description_en": self.description_en or "",
+            "content_en": self.content_en or "",
             "image_url": self.image_url,
             "demo_link": demo,
             "github_link": github,

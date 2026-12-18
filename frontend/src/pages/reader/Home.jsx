@@ -186,11 +186,15 @@ export default function Home() {
             </div>
 
             <p className="text-base sm:text-lg font-semibold text-amber-700 dark:text-[#e0af68] border-l-2 border-blue-600 dark:border-[#7aa2f7] pl-3">
-              {profile?.headline || t('home.headline') || 'DevOps Engineer | Cloud & Infrastructure Specialist'}
+              {lang === 'en'
+                ? (profile?.headline_en || profile?.headline || t('home.headline') || 'DevOps Engineer | Cloud & Infrastructure Specialist')
+                : (profile?.headline || t('home.headline') || 'DevOps Engineer | Cloud & Infrastructure Specialist')}
             </p>
 
             <p className="text-zinc-600 dark:text-[#828bb8] leading-relaxed max-w-xl text-xs sm:text-sm whitespace-pre-line">
-              {profile?.bio || t('home.bio')}
+              {lang === 'en'
+                ? (profile?.bio_en || profile?.bio || t('home.bio'))
+                : (profile?.bio || t('home.bio'))}
             </p>
 
             {/* Action Buttons */}
@@ -336,11 +340,11 @@ export default function Home() {
                 <div className="space-y-2">
                   <h3 className="text-lg sm:text-xl font-bold text-zinc-900 dark:text-[#c0caf5] group-hover:text-blue-600 dark:group-hover:text-[#7aa2f7] transition-colors">
                     <Link to={`/projects/${proj.id}`} className="hover:underline">
-                      {proj.title}
+                      {lang === 'en' ? (proj.title_en || proj.title) : proj.title}
                     </Link>
                   </h3>
                   <p className="text-xs sm:text-sm text-zinc-600 dark:text-[#828bb8] line-clamp-3 leading-relaxed">
-                    {proj.description}
+                    {lang === 'en' ? (proj.description_en || proj.description) : proj.description}
                   </p>
                 </div>
 

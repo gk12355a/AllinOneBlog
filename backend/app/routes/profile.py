@@ -29,8 +29,12 @@ def update_profile():
         profile.full_name = data["full_name"]
     if "headline" in data:
         profile.headline = data["headline"]
+    if "headline_en" in data:
+        profile.headline_en = data["headline_en"]
     if "bio" in data:
         profile.bio = data["bio"]
+    if "bio_en" in data:
+        profile.bio_en = data["bio_en"]
     if "avatar_url" in data:
         profile.avatar_url = data["avatar_url"]
     if "resume_url" in data:

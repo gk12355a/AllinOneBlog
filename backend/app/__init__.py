@@ -178,6 +178,25 @@ def create_app(config_class=Config):
                     if "translation_group_id" not in post_cols:
                         db.session.execute(text("ALTER TABLE posts ADD COLUMN translation_group_id VARCHAR(64)"))
                         db.session.commit()
+                if "profile" in inspector.get_table_names():
+                    profile_cols = [c["name"] for c in inspector.get_columns("profile")]
+                    if "headline_en" not in profile_cols:
+                        db.session.execute(text("ALTER TABLE profile ADD COLUMN headline_en VARCHAR(200) DEFAULT ''"))
+                        db.session.commit()
+                    if "bio_en" not in profile_cols:
+                        db.session.execute(text("ALTER TABLE profile ADD COLUMN bio_en TEXT DEFAULT ''"))
+                        db.session.commit()
+                if "projects" in inspector.get_table_names():
+                    project_cols = [c["name"] for c in inspector.get_columns("projects")]
+                    if "title_en" not in project_cols:
+                        db.session.execute(text("ALTER TABLE projects ADD COLUMN title_en VARCHAR(255) DEFAULT ''"))
+                        db.session.commit()
+                    if "description_en" not in project_cols:
+                        db.session.execute(text("ALTER TABLE projects ADD COLUMN description_en TEXT DEFAULT ''"))
+                        db.session.commit()
+                    if "content_en" not in project_cols:
+                        db.session.execute(text("ALTER TABLE projects ADD COLUMN content_en TEXT DEFAULT ''"))
+                        db.session.commit()
             except Exception:
                 db.session.rollback()
             from app.models import User

@@ -118,11 +118,11 @@ export default function ProjectDetail() {
           </div>
 
           <h1 className="text-2xl sm:text-4xl font-extrabold text-zinc-900 dark:text-[#c0caf5] tracking-tight leading-tight">
-            {project.title}
+            {lang === 'en' ? (project.title_en || project.title) : project.title}
           </h1>
 
           <p className="text-sm sm:text-base text-zinc-600 dark:text-[#828bb8] leading-relaxed max-w-3xl">
-            {project.description}
+            {lang === 'en' ? (project.description_en || project.description) : project.description}
           </p>
 
           {/* Action links: Live Demo & GitHub */}

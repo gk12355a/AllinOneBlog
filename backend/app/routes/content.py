@@ -51,7 +51,10 @@ def create_project():
 
     project = Project(
         title=title,
+        title_en=data.get("title_en", "").strip(),
         description=data.get("description", "").strip(),
+        description_en=data.get("description_en", "").strip(),
+        content_en=data.get("content_en", "").strip(),
         image_url=data.get("image_url", "").strip(),
         demo_link=data.get("demo_link", "").strip(),
         github_link=data.get("github_link", "").strip(),
@@ -76,8 +79,14 @@ def update_project(project_id: int):
     data = request.get_json() or {}
     if "title" in data:
         project.title = data["title"].strip()
+    if "title_en" in data:
+        project.title_en = data["title_en"].strip()
     if "description" in data:
         project.description = data["description"].strip()
+    if "description_en" in data:
+        project.description_en = data["description_en"].strip()
+    if "content_en" in data:
+        project.content_en = data["content_en"].strip()
     if "image_url" in data:
         project.image_url = data["image_url"].strip()
     if "demo_link" in data:

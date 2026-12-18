@@ -24,7 +24,9 @@ export default function ProfileTab({ initialProfile, onProfileUpdated }) {
   const [profileForm, setProfileForm] = useState({
     full_name: '',
     headline: '',
+    headline_en: '',
     bio: '',
+    bio_en: '',
     live_status: '',
     avatar_url: '',
     resume_url: '',
@@ -138,7 +140,9 @@ export default function ProfileTab({ initialProfile, onProfileUpdated }) {
       setProfileForm({
         full_name: initialProfile.full_name || '',
         headline: initialProfile.headline || '',
+        headline_en: initialProfile.headline_en || '',
         bio: initialProfile.bio || '',
+        bio_en: initialProfile.bio_en || '',
         live_status: initialProfile.live_status || '',
         avatar_url: initialProfile.avatar_url || '',
         resume_url: initialProfile.resume_url || '',
@@ -422,6 +426,19 @@ export default function ProfileTab({ initialProfile, onProfileUpdated }) {
 
           <div className="md:col-span-2">
             <label className={labelClass}>
+              Headline (EN)
+            </label>
+            <input
+              type="text"
+              value={profileForm.headline_en}
+              onChange={(e) => setProfileForm({ ...profileForm, headline_en: e.target.value })}
+              placeholder="DevOps Engineer | Cloud & Infrastructure Specialist"
+              className={inputClass}
+            />
+          </div>
+
+          <div className="md:col-span-2">
+            <label className={labelClass}>
               {t('admin.bio_label')}
             </label>
             <textarea
@@ -429,6 +446,19 @@ export default function ProfileTab({ initialProfile, onProfileUpdated }) {
               value={profileForm.bio}
               onChange={(e) => setProfileForm({ ...profileForm, bio: e.target.value })}
               placeholder="Là một kỹ sư DevOps, tôi đam mê..."
+              className={inputClass}
+            />
+          </div>
+
+          <div className="md:col-span-2">
+            <label className={labelClass}>
+              Bio / Giới thiệu (EN)
+            </label>
+            <textarea
+              rows={3}
+              value={profileForm.bio_en}
+              onChange={(e) => setProfileForm({ ...profileForm, bio_en: e.target.value })}
+              placeholder="As a DevOps engineer, I am passionate about..."
               className={inputClass}
             />
           </div>

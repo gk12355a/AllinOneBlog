@@ -21,7 +21,10 @@ export default function ProjectsTab({ projects = [], onProjectsUpdated }) {
 
   const [projectForm, setProjectForm] = useState({
     title: '',
+    title_en: '',
     description: '',
+    description_en: '',
+    content_en: '',
     tech_stack: '',
     demo_link: '',
     github_link: '',
@@ -144,7 +147,10 @@ export default function ProjectsTab({ projects = [], onProjectsUpdated }) {
     setEditingProjectId(null);
     setProjectForm({
       title: '',
+      title_en: '',
       description: '',
+      description_en: '',
+      content_en: '',
       tech_stack: '',
       demo_link: '',
       github_link: '',
@@ -166,7 +172,10 @@ export default function ProjectsTab({ projects = [], onProjectsUpdated }) {
 
     setProjectForm({
       title: proj.title || '',
+      title_en: proj.title_en || '',
       description: proj.description || '',
+      description_en: proj.description_en || '',
+      content_en: proj.content_en || '',
       tech_stack: techStackStr,
       demo_link: proj.demo_link || '',
       github_link: proj.github_link || '',
@@ -434,6 +443,19 @@ export default function ProjectsTab({ projects = [], onProjectsUpdated }) {
 
               <div>
                 <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-600 dark:text-[#828bb8] mb-1">
+                  Title (EN)
+                </label>
+                <input
+                  type="text"
+                  value={projectForm.title_en}
+                  onChange={(e) => setProjectForm({ ...projectForm, title_en: e.target.value })}
+                  placeholder="e.g. Microservices Blog Cloud Platform"
+                  className="w-full text-xs p-2.5 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] font-semibold focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-600 dark:text-[#828bb8] mb-1">
                   {t('admin.project_desc')} <span className="text-rose-600 dark:text-[#f7768e]">*</span>
                 </label>
                 <textarea
@@ -442,6 +464,32 @@ export default function ProjectsTab({ projects = [], onProjectsUpdated }) {
                   value={projectForm.description}
                   onChange={(e) => setProjectForm({ ...projectForm, description: e.target.value })}
                   placeholder="Mô tả mục tiêu, kiến trúc và kết quả đạt được của dự án..."
+                  className="w-full text-xs p-2.5 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7] leading-relaxed"
+                />
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-600 dark:text-[#828bb8] mb-1">
+                  Description (EN)
+                </label>
+                <textarea
+                  rows={3}
+                  value={projectForm.description_en}
+                  onChange={(e) => setProjectForm({ ...projectForm, description_en: e.target.value })}
+                  placeholder="Describe the project goals, architecture, and outcomes in English..."
+                  className="w-full text-xs p-2.5 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7] leading-relaxed"
+                />
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-600 dark:text-[#828bb8] mb-1">
+                  Content (EN)
+                </label>
+                <textarea
+                  rows={3}
+                  value={projectForm.content_en}
+                  onChange={(e) => setProjectForm({ ...projectForm, content_en: e.target.value })}
+                  placeholder="Detailed project content in English (optional)..."
                   className="w-full text-xs p-2.5 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7] leading-relaxed"
                 />
               </div>
