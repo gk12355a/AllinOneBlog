@@ -32,34 +32,39 @@ export default function BackToTop() {
   return (
     <button
       onClick={scrollToTop}
-      className="fixed bottom-6 right-6 z-40 p-2.5 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-xl text-zinc-700 dark:text-zinc-200 hover:text-blue-600 dark:hover:text-blue-400 transition-all hover:scale-110 flex items-center justify-center group"
+      className="fixed bottom-6 right-6 z-40 px-2.5 py-1.5 rounded bg-white dark:bg-[#24283b] border border-zinc-300 dark:border-[#7aa2f7]/60 text-zinc-800 dark:text-[#c0caf5] hover:border-blue-600 dark:hover:border-[#7aa2f7] hover:text-blue-600 dark:hover:text-[#7aa2f7] transition-colors flex items-center gap-1.5 font-mono text-xs group"
       title="Cuộn lên đầu trang"
     >
       {/* Vòng tròn phần trăm cuộn */}
-      <svg className="w-10 h-10 -rotate-90 pointer-events-none" viewBox="0 0 44 44">
-        <circle
-          cx="22"
-          cy="22"
-          r={radius}
-          className="text-zinc-200 dark:text-zinc-800"
-          strokeWidth="3"
-          stroke="currentColor"
-          fill="transparent"
-        />
-        <circle
-          cx="22"
-          cy="22"
-          r={radius}
-          className="text-blue-600 dark:text-blue-400 transition-all duration-150"
-          strokeWidth="3"
-          strokeDasharray={circumference}
-          strokeDashoffset={strokeDashoffset}
-          strokeLinecap="round"
-          stroke="currentColor"
-          fill="transparent"
-        />
-      </svg>
-      <ArrowUp className="w-4 h-4 absolute group-hover:-translate-y-0.5 transition-transform" />
+      <span className="relative flex items-center justify-center w-7 h-7">
+        <svg className="w-7 h-7 -rotate-90 pointer-events-none" viewBox="0 0 44 44">
+          <circle
+            cx="22"
+            cy="22"
+            r={radius}
+            className="text-zinc-200 dark:text-[#292e42]"
+            strokeWidth="3.5"
+            stroke="currentColor"
+            fill="transparent"
+          />
+          <circle
+            cx="22"
+            cy="22"
+            r={radius}
+            className="text-blue-600 dark:text-[#7aa2f7] transition-all duration-150"
+            strokeWidth="3.5"
+            strokeDasharray={circumference}
+            strokeDashoffset={strokeDashoffset}
+            strokeLinecap="butt"
+            stroke="currentColor"
+            fill="transparent"
+          />
+        </svg>
+        <ArrowUp className="w-3.5 h-3.5 absolute group-hover:-translate-y-0.5 transition-transform" />
+      </span>
+      <span className="font-bold text-[11px] tabular-nums text-blue-600 dark:text-[#7aa2f7]">
+        {Math.round(scrollProgress)}%
+      </span>
     </button>
   );
 }

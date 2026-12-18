@@ -93,32 +93,37 @@ export default function SeriesList() {
   const isSingle = filteredSeries.length === 1;
 
   return (
-    <div className="space-y-10 py-10 animate-fade-in min-h-[calc(100vh-14rem)] flex flex-col justify-start">
-      {/* 1. Header Section */}
-      <div className="space-y-3">
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-zinc-900 dark:text-zinc-100 tracking-tight text-balance">
+    <div className="space-y-8 py-10 animate-fade-in min-h-[calc(100vh-14rem)] flex flex-col justify-start font-mono">
+      {/* 1. Terminal Header Section */}
+      <div className="space-y-2 border-b border-zinc-300 dark:border-[#292e42] pb-6">
+        <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-zinc-100 dark:bg-[#24283b] border border-zinc-300 dark:border-[#292e42] text-xs">
+          <span className="text-emerald-700 dark:text-[#9ece6a] font-bold">$</span>
+          <span className="text-blue-700 dark:text-[#7aa2f7] font-semibold">ls -la ~/series/</span>
+          <span className="text-zinc-500 dark:text-[#828bb8]">[{filteredSeries.length}]</span>
+        </div>
+        <h1 className="text-2xl sm:text-4xl font-extrabold text-zinc-900 dark:text-[#c0caf5] tracking-tight text-balance">
           {t('series.title')}
         </h1>
-        <p className="text-zinc-600 dark:text-zinc-300 text-sm sm:text-base leading-relaxed max-w-3xl">
+        <p className="text-zinc-600 dark:text-[#828bb8] text-xs sm:text-sm leading-relaxed max-w-3xl">
           {t('series.subtitle')}
         </p>
       </div>
 
       {/* 2. Structured Filter & Search Bar */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 p-4 rounded-2xl bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-zinc-800/80 shadow-sm backdrop-blur-sm">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-3.5 rounded bg-white dark:bg-[#24283b] border border-zinc-300 dark:border-[#292e42]">
         <div className="relative flex-1 max-w-md">
-          <Search className="w-4 h-4 text-zinc-400 absolute left-3.5 top-3 pointer-events-none" />
+          <Search className="w-4 h-4 text-zinc-400 dark:text-[#828bb8] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={t('series.search_placeholder')}
-            className="w-full pl-10 pr-4 py-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-950/70 text-sm outline-none focus:border-blue-500 text-zinc-900 dark:text-zinc-100"
+            className="w-full pl-9 pr-3 py-2 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] text-xs sm:text-sm outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7] text-zinc-900 dark:text-[#c0caf5] placeholder:text-zinc-400 dark:placeholder:text-[#828bb8]/70"
           />
         </div>
 
         {/* Level Filters */}
-        <div className="inline-flex p-1 rounded-xl bg-zinc-100 dark:bg-zinc-800/90 border border-zinc-200 dark:border-zinc-700/60 text-xs font-semibold shrink-0">
+        <div className="inline-flex flex-wrap p-1 rounded bg-zinc-100 dark:bg-[#1e202f] border border-zinc-300 dark:border-[#292e42] text-xs font-semibold shrink-0 gap-1">
           {[
             { id: 'all', label: t('series.all_levels') },
             { id: 'beginner', label: t('series.level_beginner') },
@@ -128,13 +133,13 @@ export default function SeriesList() {
             <button
               key={lvl.id}
               onClick={() => setSelectedLevel(lvl.id)}
-              className={`px-3 py-1.5 rounded-lg transition-all ${
+              className={`px-2.5 py-1 rounded-sm transition-colors ${
                 selectedLevel === lvl.id
-                  ? 'bg-white dark:bg-zinc-900 text-blue-600 dark:text-blue-400 shadow-sm font-bold'
-                  : 'text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200'
+                  ? 'bg-blue-600 dark:bg-[#7aa2f7] text-white dark:text-[#1a1b26] font-bold'
+                  : 'text-zinc-600 dark:text-[#828bb8] hover:text-zinc-900 dark:hover:text-[#c0caf5] hover:bg-white dark:hover:bg-[#1a1b26]'
               }`}
             >
-              {lvl.label}
+              [{lvl.label}]
             </button>
           ))}
         </div>
@@ -144,13 +149,14 @@ export default function SeriesList() {
       {isLoading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {[1, 2].map((i) => (
-            <div key={i} className="h-64 rounded-3xl bg-zinc-200/70 dark:bg-zinc-850 animate-pulse"></div>
+            <div key={i} className="h-64 rounded bg-zinc-200/70 dark:bg-[#24283b] border border-zinc-300 dark:border-[#292e42] animate-pulse"></div>
           ))}
         </div>
       ) : filteredSeries.length === 0 ? (
-        <div className="text-center py-20 px-4 rounded-3xl border border-dashed border-zinc-200 dark:border-zinc-800 bg-white/50 dark:bg-zinc-900/50 space-y-3">
-          <Layers className="w-12 h-12 mx-auto text-zinc-400 stroke-1" />
-          <p className="text-base font-semibold text-zinc-800 dark:text-zinc-200">
+        <div className="text-center py-16 px-4 rounded border border-dashed border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#24283b] space-y-3">
+          <Layers className="w-10 h-10 mx-auto text-zinc-400 dark:text-[#828bb8] stroke-1" />
+          <p className="text-sm font-bold text-zinc-800 dark:text-[#c0caf5]">
+            <span className="text-amber-700 dark:text-[#e0af68] mr-1.5">[empty]</span>
             {t('series.empty')}
           </p>
         </div>
@@ -161,60 +167,59 @@ export default function SeriesList() {
             <Link
               key={s.id}
               to={`/series/${s.slug}`}
-              className="group rounded-3xl overflow-hidden bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-blue-500/60 transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 flex flex-col lg:flex-row"
+              className="group rounded overflow-hidden bg-white dark:bg-[#24283b] border border-zinc-300 dark:border-[#292e42] hover:border-blue-600 dark:hover:border-[#7aa2f7] transition-colors flex flex-col lg:flex-row"
             >
-              <div className="lg:w-5/12 h-64 sm:h-80 overflow-hidden relative bg-zinc-900">
+              <div className="lg:w-5/12 h-64 sm:h-80 overflow-hidden relative bg-zinc-900 border-b lg:border-b-0 lg:border-r border-zinc-300 dark:border-[#292e42]">
                 <img
                   src={s.cover_image || 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=1000&auto=format&fit=crop&q=80'}
                   alt={s.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover group-hover:opacity-90 transition-opacity duration-300"
                 />
-                {/* Brand blue/indigo gradient overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-blue-900/20 pointer-events-none"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#1a1b26]/90 via-[#1a1b26]/30 to-transparent pointer-events-none"></div>
 
                 {/* Status Badge */}
-                <div className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-600/90 backdrop-blur-md text-white text-xs font-bold shadow-md">
-                  <span className="w-2 h-2 rounded-full bg-white animate-pulse"></span>
-                  <span>{t(`series.status_${s.calculatedStatus}`)}</span>
+                <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm bg-[#1a1b26]/90 border border-[#9ece6a]/60 text-[#9ece6a] text-[11px] font-bold">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#9ece6a] animate-pulse"></span>
+                  <span>[{t(`series.status_${s.calculatedStatus}`)}]</span>
                 </div>
 
                 {/* Level Badge */}
-                <div className="absolute top-4 right-4 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur-md text-zinc-200 text-xs font-semibold border border-white/10 shadow-md">
-                  <Award className="w-3.5 h-3.5 text-amber-400" />
-                  <span>{t(`series.level_${s.calculatedLevel}`)}</span>
+                <div className="absolute top-3 right-3 inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-[#1a1b26]/90 text-[#e0af68] text-[11px] font-semibold border border-[#292e42]">
+                  <Award className="w-3 h-3 text-[#e0af68]" />
+                  <span>[{t(`series.level_${s.calculatedLevel}`)}]</span>
                 </div>
               </div>
 
               <div className="lg:w-7/12 p-6 sm:p-8 flex flex-col justify-between space-y-5">
                 <div className="space-y-3">
-                  <div className="flex items-center gap-4 text-xs font-medium text-zinc-500 dark:text-zinc-400 flex-wrap">
-                    <span className="flex items-center gap-1 text-blue-600 dark:text-blue-400 font-semibold">
-                      <BookOpen className="w-4 h-4" />
+                  <div className="flex items-center gap-3 text-xs font-medium text-zinc-500 dark:text-[#828bb8] flex-wrap">
+                    <span className="flex items-center gap-1 text-blue-600 dark:text-[#7aa2f7] font-bold">
+                      <BookOpen className="w-3.5 h-3.5" />
                       {s.total_posts} {t('series.posts_count')}
                     </span>
                     {s.total_videos > 0 && (
                       <span className="flex items-center gap-1">
-                        • {s.total_videos} {t('series.videos_count')}
+                        | {s.total_videos} {t('series.videos_count')}
                       </span>
                     )}
                     {s.total_reading_time > 0 && (
                       <span className="flex items-center gap-1">
-                        <Clock className="w-3.5 h-3.5 text-zinc-400" />
+                        <Clock className="w-3.5 h-3.5 text-zinc-400 dark:text-[#828bb8]" />
                         ~{s.total_reading_time} {t('blog.reading_time')}
                       </span>
                     )}
                     {s.updated_at && (
-                      <span className="text-zinc-400">
-                        • {t('blog.reading_time') ? 'Cập nhật' : 'Updated'}: {formatDate(s.updated_at)}
+                      <span className="text-zinc-500 dark:text-[#828bb8]">
+                        | {t('blog.reading_time') ? 'Cập nhật' : 'Updated'}: {formatDate(s.updated_at)}
                       </span>
                     )}
                   </div>
 
-                  <h2 className="text-2xl sm:text-3xl font-extrabold text-zinc-900 dark:text-zinc-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors leading-snug">
+                  <h2 className="text-xl sm:text-3xl font-extrabold text-zinc-900 dark:text-[#c0caf5] group-hover:text-blue-600 dark:group-hover:text-[#7aa2f7] transition-colors leading-snug">
                     {s.title}
                   </h2>
 
-                  <p className="text-sm text-zinc-600 dark:text-zinc-400 line-clamp-3 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-zinc-600 dark:text-[#828bb8] line-clamp-3 leading-relaxed">
                     {s.description || 'Lộ trình bài viết được cấu trúc tỉ mỉ từ cơ bản đến nâng cao.'}
                   </p>
 
@@ -224,24 +229,24 @@ export default function SeriesList() {
                       {s.tags.slice(0, 5).map((tg, idx) => (
                         <span
                           key={idx}
-                          className="px-2.5 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 text-xs font-mono font-medium border border-zinc-200/50 dark:border-zinc-700/50"
+                          className="px-2 py-0.5 rounded-sm bg-zinc-100 dark:bg-[#1a1b26] text-zinc-700 dark:text-[#bb9af7] text-[11px] font-medium border border-zinc-300 dark:border-[#292e42]"
                         >
-                          #{tg}
+                          [#{tg}]
                         </span>
                       ))}
                     </div>
                   )}
                 </div>
 
-                <div className="pt-4 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between">
-                  <div className="flex items-center gap-2 text-xs text-zinc-500">
-                    <Sparkles className="w-4 h-4 text-amber-500" />
+                <div className="pt-4 border-t border-dashed border-zinc-300 dark:border-[#292e42] flex items-center justify-between gap-3 flex-wrap">
+                  <div className="flex items-center gap-2 text-xs text-zinc-500 dark:text-[#828bb8]">
+                    <Sparkles className="w-3.5 h-3.5 text-amber-600 dark:text-[#e0af68]" />
                     <span>Lộ trình hoàn chỉnh chuẩn Clean Architecture</span>
                   </div>
 
-                  <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-md group-hover:shadow-lg transition-all group-hover:scale-105">
-                    <span>{t('series.explore_roadmap')}</span>
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  <div className="inline-flex items-center gap-2 px-4 py-2 rounded bg-blue-600 dark:bg-[#7aa2f7] text-white dark:text-[#1a1b26] font-bold text-xs transition-colors">
+                    <span>$ {t('series.explore_roadmap')}</span>
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                   </div>
                 </div>
               </div>
@@ -255,54 +260,54 @@ export default function SeriesList() {
             <Link
               key={s.id}
               to={`/series/${s.slug}`}
-              className="group rounded-3xl overflow-hidden bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-blue-500/60 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 flex flex-col h-full"
+              className="group rounded overflow-hidden bg-white dark:bg-[#24283b] border border-zinc-300 dark:border-[#292e42] hover:border-blue-600 dark:hover:border-[#7aa2f7] transition-colors flex flex-col h-full"
             >
-              <div className="h-48 overflow-hidden bg-zinc-900 relative">
+              <div className="h-48 overflow-hidden bg-zinc-900 relative border-b border-zinc-300 dark:border-[#292e42]">
                 <img
                   src={s.cover_image || 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800&auto=format&fit=crop&q=80'}
                   alt={s.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover group-hover:opacity-90 transition-opacity duration-300"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#1a1b26]/85 via-[#1a1b26]/20 to-transparent pointer-events-none"></div>
 
-                <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-600/90 backdrop-blur-md text-white text-[11px] font-bold shadow-md">
-                  <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
-                  <span>{t(`series.status_${s.calculatedStatus}`)}</span>
+                <div className="absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-[#1a1b26]/90 border border-[#9ece6a]/60 text-[#9ece6a] text-[10px] font-bold">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#9ece6a] animate-pulse"></span>
+                  <span>[{t(`series.status_${s.calculatedStatus}`)}]</span>
                 </div>
 
-                <span className="absolute top-3 right-3 px-2 py-0.5 rounded-md bg-black/75 backdrop-blur-md text-zinc-200 text-[11px] font-semibold border border-white/10 shadow-md">
-                  {t(`series.level_${s.calculatedLevel}`)}
+                <span className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-sm bg-[#1a1b26]/90 text-[#e0af68] text-[10px] font-bold border border-[#292e42]">
+                  [{t(`series.level_${s.calculatedLevel}`)}]
                 </span>
               </div>
 
-              <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
+              <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
                 <div className="space-y-2.5">
-                  <div className="flex items-center gap-3 text-xs font-medium text-zinc-500 dark:text-zinc-400">
-                    <span className="flex items-center gap-1 text-blue-600 dark:text-blue-400 font-semibold">
+                  <div className="flex items-center gap-2.5 text-[11px] font-medium text-zinc-500 dark:text-[#828bb8] flex-wrap">
+                    <span className="flex items-center gap-1 text-blue-600 dark:text-[#7aa2f7] font-bold">
                       <BookOpen className="w-3.5 h-3.5" />
                       {s.total_posts} {t('series.posts_count')}
                     </span>
-                    {s.total_videos > 0 && <span>• {s.total_videos} videos</span>}
+                    {s.total_videos > 0 && <span>| {s.total_videos} videos</span>}
                     {s.total_reading_time > 0 && (
                       <span className="flex items-center gap-1">
-                        <Clock className="w-3 h-3 text-zinc-400" />
+                        <Clock className="w-3 h-3 text-zinc-400 dark:text-[#828bb8]" />
                         ~{s.total_reading_time}m
                       </span>
                     )}
                   </div>
 
-                  <h2 className="text-lg font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2">
+                  <h2 className="text-base font-bold text-zinc-900 dark:text-[#c0caf5] group-hover:text-blue-600 dark:group-hover:text-[#7aa2f7] transition-colors line-clamp-2">
                     {s.title}
                   </h2>
 
-                  <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 line-clamp-3 leading-relaxed">
+                  <p className="text-xs text-zinc-600 dark:text-[#828bb8] line-clamp-3 leading-relaxed">
                     {s.description}
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800/60 flex items-center justify-between text-xs font-semibold text-blue-600 dark:text-blue-400">
-                  <span>{t('series.explore_roadmap')}</span>
-                  <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                <div className="pt-3 border-t border-dashed border-zinc-300 dark:border-[#292e42] flex items-center justify-between text-xs font-bold text-blue-600 dark:text-[#7aa2f7]">
+                  <span>$ {t('series.explore_roadmap')}</span>
+                  <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                 </div>
               </div>
             </Link>

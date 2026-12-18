@@ -207,20 +207,23 @@ export default function AlbumDetail() {
 
   if (loading) {
     return (
-      <div className="py-24 text-center">
-        <div className="inline-block animate-spin w-9 h-9 border-4 border-indigo-600 border-t-transparent rounded-full mb-4"></div>
-        <p className="text-sm font-medium text-zinc-500">{t('loading')}</p>
+      <div className="py-24 text-center font-mono">
+        <div className="inline-block animate-spin w-8 h-8 border-2 border-blue-600 dark:border-[#7aa2f7] border-t-transparent rounded-full mb-4"></div>
+        <p className="text-xs font-medium text-zinc-500 dark:text-[#828bb8]">$ loading ~/albums/{slug}...</p>
       </div>
     );
   }
 
   if (!album) {
     return (
-      <div className="py-24 text-center space-y-4">
-        <h2 className="text-2xl font-bold text-zinc-800 dark:text-zinc-200">{t('albums.empty')}</h2>
+      <div className="py-20 text-center space-y-4 font-mono border border-dashed border-zinc-300 dark:border-[#292e42] rounded bg-white dark:bg-[#24283b] my-10">
+        <h2 className="text-xl font-bold text-zinc-800 dark:text-[#c0caf5]">
+          <span className="text-rose-600 dark:text-[#f7768e] mr-2">[404]</span>
+          {t('albums.empty')}
+        </h2>
         <Link
           to="/albums"
-          className="text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center gap-2 text-sm font-semibold"
+          className="text-blue-600 dark:text-[#7aa2f7] hover:underline inline-flex items-center gap-2 text-xs font-bold"
         >
           <ArrowLeft className="w-4 h-4" /> {t('albums.back_to_albums')}
         </Link>
@@ -231,21 +234,22 @@ export default function AlbumDetail() {
   const activePhoto = activePhotoIndex !== null ? photos[activePhotoIndex] : null;
 
   return (
-    <div className="py-10 space-y-12 animate-fade-in">
+    <div className="py-10 space-y-10 animate-fade-in font-mono">
       {/* 1. Header & Breadcrumb & Action bar */}
-      <div className="space-y-6 border-b border-zinc-200 dark:border-zinc-800/80 pb-8">
+      <div className="space-y-6 border-b border-zinc-300 dark:border-[#292e42] pb-8">
         {/* Breadcrumb matching header margin */}
         <div className="flex flex-wrap items-center justify-between gap-4 text-xs font-semibold">
-          <nav className="flex items-center gap-2 text-zinc-500 dark:text-zinc-400">
+          <nav className="flex items-center gap-2 text-zinc-500 dark:text-[#828bb8]">
+            <span className="text-emerald-700 dark:text-[#9ece6a] font-bold">$</span>
             <Link
               to="/albums"
-              className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors flex items-center gap-1.5"
+              className="hover:text-blue-600 dark:hover:text-[#7aa2f7] transition-colors flex items-center gap-1.5"
             >
               <Camera className="w-3.5 h-3.5" />
               <span>{t('albums.back_to_albums')}</span>
             </Link>
             <span>/</span>
-            <span className="text-zinc-800 dark:text-zinc-200 truncate max-w-xs sm:max-w-md">
+            <span className="text-zinc-900 dark:text-[#c0caf5] truncate max-w-xs sm:max-w-md">
               {album.title}
             </span>
           </nav>
@@ -254,16 +258,16 @@ export default function AlbumDetail() {
           <button
             type="button"
             onClick={handleShareAlbum}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-zinc-200 dark:border-zinc-700 hover:border-indigo-500 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 text-xs font-bold transition hover:shadow-sm"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-zinc-300 dark:border-[#292e42] hover:border-blue-600 dark:hover:border-[#7aa2f7] bg-white dark:bg-[#24283b] text-zinc-700 dark:text-[#c0caf5] text-xs font-bold transition-colors"
           >
             {copiedLink ? (
               <>
-                <Check className="w-3.5 h-3.5 text-emerald-500" />
-                <span className="text-emerald-600 dark:text-emerald-400">{t('albums.share_copied')}</span>
+                <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-[#9ece6a]" />
+                <span className="text-emerald-700 dark:text-[#9ece6a]">{t('albums.share_copied')}</span>
               </>
             ) : (
               <>
-                <Share2 className="w-3.5 h-3.5 text-indigo-500" />
+                <Share2 className="w-3.5 h-3.5 text-blue-600 dark:text-[#7aa2f7]" />
                 <span>{t('albums.share')}</span>
               </>
             )}
@@ -272,44 +276,52 @@ export default function AlbumDetail() {
 
         {/* Title & Metadata Hero */}
         <div className="max-w-3xl space-y-4">
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-100 leading-tight [text-wrap:balance]">
+          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-zinc-100 dark:bg-[#24283b] border border-zinc-300 dark:border-[#292e42] text-xs">
+            <span className="text-emerald-700 dark:text-[#9ece6a] font-bold">$</span>
+            <span className="text-blue-700 dark:text-[#7aa2f7] font-semibold">feh ~/albums/{slug}/</span>
+          </div>
+
+          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-zinc-900 dark:text-[#c0caf5] leading-tight [text-wrap:balance]">
             {album.title}
           </h1>
 
           {album.description && (
-            <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed [text-wrap:pretty]">
+            <p className="text-xs sm:text-base text-zinc-600 dark:text-[#828bb8] leading-relaxed [text-wrap:pretty]">
               {album.description}
             </p>
           )}
 
           {/* Metadata chips */}
-          <div className="flex flex-wrap items-center gap-3 pt-2 text-xs font-medium text-zinc-500 dark:text-zinc-400">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 border border-zinc-200/60 dark:border-zinc-700/60">
-              <Calendar className="w-3.5 h-3.5 text-indigo-500" />
-              <span>{formatAlbumDate(album.event_date || album.created_at)}</span>
+          <div className="flex flex-wrap items-center gap-2.5 pt-2 text-xs font-medium text-zinc-600 dark:text-[#828bb8]">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-zinc-100 dark:bg-[#24283b] text-zinc-700 dark:text-[#c0caf5] border border-zinc-300 dark:border-[#292e42]">
+              <Calendar className="w-3.5 h-3.5 text-blue-600 dark:text-[#7aa2f7]" />
+              <span>[{formatAlbumDate(album.event_date || album.created_at)}]</span>
             </span>
 
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 border border-zinc-200/60 dark:border-zinc-700/60">
-              <Camera className="w-3.5 h-3.5 text-indigo-500" />
-              <span>{photos.length} {t('albums.photos_count')}</span>
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-zinc-100 dark:bg-[#24283b] text-zinc-700 dark:text-[#c0caf5] border border-zinc-300 dark:border-[#292e42]">
+              <Camera className="w-3.5 h-3.5 text-blue-600 dark:text-[#7aa2f7]" />
+              <span>[{photos.length} {t('albums.photos_count')}]</span>
             </span>
 
-            <span className="inline-flex items-center gap-1 text-[11px] text-zinc-400">
-              <Sparkles className="w-3 h-3 text-amber-500" />
+            <span className="inline-flex items-center gap-1 text-[11px] text-zinc-500 dark:text-[#828bb8]">
+              <Sparkles className="w-3 h-3 text-amber-600 dark:text-[#e0af68]" />
               <span>Nhấp vào bất kỳ ảnh nào để xem toàn màn hình</span>
             </span>
           </div>
         </div>
       </div>
 
-      {/* 2. Masonry Gallery: Giữ nguyên tỉ lệ gốc của ảnh */}
+      {/* 2. Photo Grid */}
       {photos.length === 0 ? (
-        <div className="text-center py-20 px-4 border border-dashed border-zinc-200 dark:border-zinc-800 rounded-3xl bg-zinc-50/50 dark:bg-zinc-900/30">
-          <Camera className="w-12 h-12 mx-auto text-zinc-400 stroke-1 mb-2" />
-          <p className="text-zinc-600 dark:text-zinc-400 font-semibold">{t('albums.empty')}</p>
+        <div className="text-center py-20 px-4 border border-dashed border-zinc-300 dark:border-[#292e42] rounded bg-white dark:bg-[#24283b]">
+          <Camera className="w-10 h-10 mx-auto text-zinc-400 dark:text-[#828bb8] stroke-1 mb-2" />
+          <p className="text-zinc-700 dark:text-[#c0caf5] font-bold text-sm">
+            <span className="text-amber-700 dark:text-[#e0af68] mr-1.5">[empty]</span>
+            {t('albums.empty')}
+          </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {photos.map((photo, idx) => {
             const photoUrl = photo.photo_url || photo.url;
             return (
@@ -317,37 +329,36 @@ export default function AlbumDetail() {
                 key={photo.id || idx}
                 onClick={() => {
                   setActivePhotoIndex(idx);
-                  setIsZoomed(false);
+                  resetZoom();
                 }}
-                className="aspect-square group relative cursor-pointer overflow-hidden rounded-2xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 shadow-sm hover:shadow-2xl transition-all duration-300"
+                className="aspect-square group relative cursor-pointer overflow-hidden rounded bg-zinc-100 dark:bg-[#24283b] border border-zinc-300 dark:border-[#292e42] hover:border-blue-600 dark:hover:border-[#7aa2f7] transition-colors"
               >
-                {/* Ảnh chuẩn hóa tỉ lệ vuông 1:1 bên ngoài; khi bấm vào Lightbox sẽ xem tỉ lệ gốc */}
                 <img
                   src={photoUrl}
                   alt={photo.caption || `${album.title} - ${idx + 1}`}
                   loading="lazy"
-                  className="w-full h-full object-cover block group-hover:scale-105 transition-transform duration-500 ease-out"
+                  className="w-full h-full object-cover block group-hover:opacity-90 transition-opacity duration-300"
                 />
 
                 {/* Hover overlay với caption và icon zoom */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-between p-4 text-white">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#1a1b26]/90 via-[#1a1b26]/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex flex-col justify-between p-3.5 text-[#c0caf5]">
                   {/* Góc trên: badge số thứ tự */}
                   <div className="flex justify-end">
-                    <span className="px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-[11px] font-mono font-bold text-white border border-white/20">
-                      {idx + 1} / {photos.length}
+                    <span className="px-2 py-0.5 rounded-sm bg-[#1a1b26]/90 text-[11px] font-bold text-[#c0caf5] border border-[#292e42]">
+                      [{idx + 1} / {photos.length}]
                     </span>
                   </div>
 
                   {/* Góc dưới: caption và zoom icon */}
-                  <div className="space-y-1">
+                  <div className="space-y-1.5">
                     {photo.caption && (
-                      <p className="text-xs sm:text-sm font-medium line-clamp-2 drop-shadow">
+                      <p className="text-xs font-medium line-clamp-2">
                         {photo.caption}
                       </p>
                     )}
-                    <div className="flex items-center justify-between text-xs text-white/80 pt-1 border-t border-white/20">
-                      <span className="text-[11px]">Xem toàn màn hình</span>
-                      <ZoomIn className="w-4 h-4 text-indigo-300" />
+                    <div className="flex items-center justify-between text-xs text-[#c0caf5] pt-1.5 border-t border-dashed border-[#292e42]">
+                      <span className="text-[11px]">$ view --fullscreen</span>
+                      <ZoomIn className="w-4 h-4 text-[#7aa2f7]" />
                     </div>
                   </div>
                 </div>
@@ -358,23 +369,23 @@ export default function AlbumDetail() {
       )}
 
       {/* 3. Bottom Navigation: Album trước / sau & Về danh sách */}
-      <div className="pt-10 border-t border-zinc-200 dark:border-zinc-800/80 space-y-6">
+      <div className="pt-8 border-t border-dashed border-zinc-300 dark:border-[#292e42] space-y-6">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-center">
           {/* Cột trái: Album trước */}
           <div>
             {album.prev_album ? (
               <Link
                 to={`/album/${album.prev_album.slug}`}
-                className="group flex items-center gap-3 p-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-indigo-500/50 hover:shadow-md transition"
+                className="group flex items-center gap-3 p-4 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#24283b] hover:border-blue-600 dark:hover:border-[#7aa2f7] transition-colors"
               >
-                <div className="w-10 h-10 rounded-xl bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center text-zinc-500 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 group-hover:-translate-x-1 transition shrink-0">
-                  <ArrowLeft className="w-5 h-5" />
+                <div className="w-9 h-9 rounded bg-zinc-100 dark:bg-[#1a1b26] border border-zinc-300 dark:border-[#292e42] flex items-center justify-center text-zinc-500 dark:text-[#828bb8] group-hover:text-blue-600 dark:group-hover:text-[#7aa2f7] shrink-0">
+                  <ArrowLeft className="w-4 h-4" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="text-[11px] font-bold text-zinc-400 uppercase tracking-wider">
+                  <p className="text-[11px] font-bold text-zinc-500 dark:text-[#828bb8] uppercase tracking-wider">
                     {t('albums.prev_album')}
                   </p>
-                  <p className="text-xs sm:text-sm font-bold text-zinc-800 dark:text-zinc-200 truncate group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                  <p className="text-xs sm:text-sm font-bold text-zinc-900 dark:text-[#c0caf5] truncate group-hover:text-blue-600 dark:group-hover:text-[#7aa2f7] transition-colors">
                     {album.prev_album.title}
                   </p>
                 </div>
@@ -385,17 +396,17 @@ export default function AlbumDetail() {
           </div>
 
           {/* Cột giữa: Nút Về danh sách Albums & Lên đầu trang */}
-          <div className="flex items-center justify-center gap-3">
+          <div className="flex items-center justify-center gap-2.5">
             <Link
               to="/albums"
-              className="px-4 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs font-bold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition"
+              className="px-4 py-2 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#24283b] text-xs font-bold text-zinc-700 dark:text-[#c0caf5] hover:border-blue-600 dark:hover:border-[#7aa2f7] transition-colors"
             >
               {t('albums.all_albums')}
             </Link>
             <button
               type="button"
               onClick={scrollToTop}
-              className="p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition"
+              className="p-2 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#24283b] text-zinc-500 dark:text-[#828bb8] hover:text-blue-600 dark:hover:text-[#7aa2f7] hover:border-blue-600 dark:hover:border-[#7aa2f7] transition-colors"
               title="Lên đầu trang"
             >
               <ArrowUp className="w-4 h-4" />
@@ -407,18 +418,18 @@ export default function AlbumDetail() {
             {album.next_album ? (
               <Link
                 to={`/album/${album.next_album.slug}`}
-                className="group flex items-center justify-between gap-3 p-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-indigo-500/50 hover:shadow-md transition text-right"
+                className="group flex items-center justify-between gap-3 p-4 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#24283b] hover:border-blue-600 dark:hover:border-[#7aa2f7] transition-colors text-right"
               >
                 <div className="min-w-0 flex-1">
-                  <p className="text-[11px] font-bold text-zinc-400 uppercase tracking-wider">
+                  <p className="text-[11px] font-bold text-zinc-500 dark:text-[#828bb8] uppercase tracking-wider">
                     {t('albums.next_album')}
                   </p>
-                  <p className="text-xs sm:text-sm font-bold text-zinc-800 dark:text-zinc-200 truncate group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                  <p className="text-xs sm:text-sm font-bold text-zinc-900 dark:text-[#c0caf5] truncate group-hover:text-blue-600 dark:group-hover:text-[#7aa2f7] transition-colors">
                     {album.next_album.title}
                   </p>
                 </div>
-                <div className="w-10 h-10 rounded-xl bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center text-zinc-500 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 group-hover:translate-x-1 transition shrink-0">
-                  <ArrowRight className="w-5 h-5" />
+                <div className="w-9 h-9 rounded bg-zinc-100 dark:bg-[#1a1b26] border border-zinc-300 dark:border-[#292e42] flex items-center justify-center text-zinc-500 dark:text-[#828bb8] group-hover:text-blue-600 dark:group-hover:text-[#7aa2f7] shrink-0">
+                  <ArrowRight className="w-4 h-4" />
                 </div>
               </Link>
             ) : (
@@ -431,19 +442,19 @@ export default function AlbumDetail() {
       {/* 4. LIGHTBOX TOÀN MÀN HÌNH CHUYÊN NGHIỆP */}
       {activePhoto && (
         <div
-          className="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex flex-col justify-between animate-fade-in select-none"
+          className="fixed inset-0 z-50 bg-[#1a1b26]/95 flex flex-col justify-between animate-fade-in select-none font-mono"
           onClick={(e) => {
             if (e.target === e.currentTarget) handleCloseLightbox();
           }}
         >
           {/* Header Lightbox */}
-          <div className="p-4 sm:px-6 flex items-center justify-between text-white border-b border-white/10 z-10">
+          <div className="p-3 sm:px-6 flex items-center justify-between text-[#c0caf5] bg-[#1e202f] border-b border-[#292e42] z-10">
             {/* Vị trí ảnh & Tên ảnh */}
-            <div className="flex items-center gap-3">
-              <span className="px-3 py-1 rounded-full bg-white/10 backdrop-blur-md text-xs font-mono font-bold tracking-wider">
-                {activePhotoIndex + 1} / {photos.length}
+            <div className="flex items-center gap-3 min-w-0">
+              <span className="px-2.5 py-0.5 rounded-sm bg-[#1a1b26] border border-[#292e42] text-xs font-bold text-[#7aa2f7] shrink-0">
+                [{activePhotoIndex + 1} / {photos.length}]
               </span>
-              <span className="text-xs text-white/70 truncate hidden sm:inline max-w-sm">
+              <span className="text-xs text-[#828bb8] truncate hidden sm:inline max-w-sm">
                 {activePhoto.caption || album.title}
               </span>
             </div>
@@ -461,7 +472,7 @@ export default function AlbumDetail() {
                   });
                 }}
                 disabled={zoomLevel <= 0.5}
-                className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white/80 hover:text-white transition disabled:opacity-40"
+                className="p-2 rounded bg-[#1a1b26] border border-[#292e42] hover:border-[#7aa2f7] text-[#c0caf5] transition-colors disabled:opacity-40"
                 title="Thu nhỏ (-)"
               >
                 <ZoomOut className="w-4 h-4" />
@@ -471,7 +482,7 @@ export default function AlbumDetail() {
               <button
                 type="button"
                 onClick={resetZoom}
-                className="px-2.5 py-1 text-xs font-mono font-bold rounded-xl bg-white/10 hover:bg-white/20 text-indigo-300 hover:text-white transition"
+                className="px-2.5 py-1 text-xs font-bold rounded bg-[#1a1b26] border border-[#292e42] hover:border-[#7aa2f7] text-[#e0af68] transition-colors"
                 title="Nhấp để đặt lại 100%"
               >
                 {Math.round(zoomLevel * 100)}%
@@ -484,7 +495,7 @@ export default function AlbumDetail() {
                   setZoomLevel((prev) => Math.min(parseFloat((prev + 0.25).toFixed(2)), 5));
                 }}
                 disabled={zoomLevel >= 5}
-                className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white/80 hover:text-white transition disabled:opacity-40"
+                className="p-2 rounded bg-[#1a1b26] border border-[#292e42] hover:border-[#7aa2f7] text-[#c0caf5] transition-colors disabled:opacity-40"
                 title="Phóng to (+)"
               >
                 <ZoomIn className="w-4 h-4" />
@@ -495,14 +506,14 @@ export default function AlbumDetail() {
                 <button
                   type="button"
                   onClick={resetZoom}
-                  className="p-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white transition animate-fade-in"
+                  className="p-2 rounded bg-[#7aa2f7] text-[#1a1b26] font-bold transition-colors animate-fade-in"
                   title="Đặt lại kích thước gốc (100%)"
                 >
                   <RotateCcw className="w-4 h-4" />
                 </button>
               )}
 
-              <div className="w-px h-5 bg-white/10 mx-1 hidden sm:block" />
+              <div className="w-px h-5 bg-[#292e42] mx-1 hidden sm:block" />
 
               {/* Nút Tải ảnh */}
               <a
@@ -510,7 +521,7 @@ export default function AlbumDetail() {
                 target="_blank"
                 rel="noreferrer"
                 download
-                className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white/80 hover:text-white transition"
+                className="p-2 rounded bg-[#1a1b26] border border-[#292e42] hover:border-[#7aa2f7] text-[#c0caf5] transition-colors"
                 title={t('albums.download') || 'Tải ảnh'}
               >
                 <Download className="w-4 h-4" />
@@ -520,20 +531,20 @@ export default function AlbumDetail() {
               <button
                 type="button"
                 onClick={() => handleCopyPhotoUrl(activePhoto.photo_url || activePhoto.url)}
-                className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white/80 hover:text-white transition"
+                className="p-2 rounded bg-[#1a1b26] border border-[#292e42] hover:border-[#7aa2f7] text-[#c0caf5] transition-colors"
                 title="Sao chép link ảnh"
               >
-                {copiedPhotoUrl ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+                {copiedPhotoUrl ? <Check className="w-4 h-4 text-[#9ece6a]" /> : <Copy className="w-4 h-4" />}
               </button>
 
               {/* Nút Đóng */}
               <button
                 type="button"
                 onClick={handleCloseLightbox}
-                className="p-2 rounded-xl bg-white/10 hover:bg-red-600 text-white/80 hover:text-white transition ml-1"
+                className="p-2 rounded bg-[#1a1b26] border border-[#292e42] hover:border-[#f7768e] hover:text-[#f7768e] text-[#c0caf5] transition-colors ml-1"
                 title="Đóng (Esc)"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
           </div>
@@ -555,10 +566,10 @@ export default function AlbumDetail() {
                   e.stopPropagation();
                   handlePrevPhoto();
                 }}
-                className="absolute left-4 sm:left-6 z-20 p-3 rounded-full bg-black/60 hover:bg-white/20 text-white/80 hover:text-white backdrop-blur-md transition-all border border-white/10 hover:scale-110 shadow-2xl"
+                className="absolute left-3 sm:left-6 z-20 p-2.5 rounded bg-[#24283b]/90 hover:border-[#7aa2f7] text-[#c0caf5] hover:text-[#7aa2f7] border border-[#292e42] transition-colors"
                 title="Ảnh trước (Mũi tên trái)"
               >
-                <ChevronLeft className="w-6 h-6" />
+                <ChevronLeft className="w-5 h-5" />
               </button>
             )}
 
@@ -581,7 +592,7 @@ export default function AlbumDetail() {
                 src={activePhoto.photo_url || activePhoto.url}
                 alt={activePhoto.caption || ''}
                 draggable={false}
-                className="max-w-[90vw] max-h-[75vh] object-contain rounded-lg shadow-2xl pointer-events-none"
+                className="max-w-[90vw] max-h-[75vh] object-contain rounded border border-[#292e42] pointer-events-none"
               />
             </div>
 
@@ -593,37 +604,37 @@ export default function AlbumDetail() {
                   e.stopPropagation();
                   handleNextPhoto();
                 }}
-                className="absolute right-4 sm:right-6 z-20 p-3 rounded-full bg-black/60 hover:bg-white/20 text-white/80 hover:text-white backdrop-blur-md transition-all border border-white/10 hover:scale-110 shadow-2xl"
+                className="absolute right-3 sm:right-6 z-20 p-2.5 rounded bg-[#24283b]/90 hover:border-[#7aa2f7] text-[#c0caf5] hover:text-[#7aa2f7] border border-[#292e42] transition-colors"
                 title="Ảnh tiếp theo (Mũi tên phải)"
               >
-                <ChevronRight className="w-6 h-6" />
+                <ChevronRight className="w-5 h-5" />
               </button>
             )}
           </div>
 
           {/* Footer Lightbox: Chú thích ảnh & Hướng dẫn cử chỉ tiện lợi */}
-          <div className="p-4 sm:px-6 bg-black/60 backdrop-blur-md border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left z-10">
+          <div className="p-3 sm:px-6 bg-[#1e202f] border-t border-[#292e42] flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left z-10">
             <div className="min-w-0 flex-1">
               {activePhoto.caption ? (
-                <p className="text-sm font-medium text-white max-w-2xl truncate">
+                <p className="text-xs sm:text-sm font-medium text-[#c0caf5] max-w-2xl truncate">
                   {activePhoto.caption}
                 </p>
               ) : (
-                <p className="text-xs text-zinc-400 italic">
+                <p className="text-xs text-[#828bb8] italic">
                   {album.title}
                 </p>
               )}
             </div>
 
-            <div className="text-[11px] text-zinc-400 font-mono hidden md:flex items-center gap-3">
-              <span className="text-indigo-300 font-semibold">🖱️ Cuộn chuột để zoom</span>
-              <span>•</span>
+            <div className="text-[11px] text-[#828bb8] hidden md:flex items-center gap-3">
+              <span className="text-[#7aa2f7] font-semibold">Cuộn chuột để zoom</span>
+              <span>|</span>
               <span>Kéo để di chuyển</span>
-              <span>•</span>
+              <span>|</span>
               <span>Nhấp đúp: 2.5x</span>
-              <span>•</span>
+              <span>|</span>
               <span>← / → : Chuyển ảnh</span>
-              <span>•</span>
+              <span>|</span>
               <span>Esc : Đóng</span>
             </div>
           </div>

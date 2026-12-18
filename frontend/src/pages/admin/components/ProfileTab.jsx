@@ -13,8 +13,7 @@ import {
   ChevronsDown,
   FoldVertical,
   UnfoldVertical,
-  Upload,
-  RefreshCw
+  Upload
 } from 'lucide-react';
 import { profileApi, mediaApi } from '../../../services/api';
 import { useApp } from '../../../contexts/AppContext';
@@ -353,30 +352,37 @@ export default function ProfileTab({ initialProfile, onProfileUpdated }) {
     setDragOverTimelineIdx(null);
   };
 
+  const inputClass =
+    'w-full text-xs p-2.5 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] placeholder:text-zinc-400 dark:placeholder:text-[#828bb8]/60 font-mono focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7] transition-colors';
+
+  const labelClass =
+    'block text-[11px] font-bold uppercase tracking-wider text-zinc-600 dark:text-[#828bb8] mb-1.5 font-mono';
+
   return (
-    <form onSubmit={handleSaveProfile} className="space-y-8 animate-fade-in">
+    <form onSubmit={handleSaveProfile} className="space-y-6 font-mono text-zinc-900 dark:text-[#c0caf5]">
       {/* 1. Basic Info */}
-      <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 space-y-4">
-        <div className="flex items-center justify-between pb-3 border-b border-zinc-100 dark:border-zinc-800">
+      <div className="bg-white dark:bg-[#24283b] border border-zinc-300 dark:border-[#292e42] rounded overflow-hidden">
+        <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 bg-zinc-100 dark:bg-[#1e202f] border-b border-zinc-300 dark:border-[#292e42]">
           <div className="flex items-center gap-2">
-            <UserCheck className="w-5 h-5 text-indigo-600" />
-            <h2 className="text-base font-bold text-zinc-900 dark:text-zinc-100">
+            <span className="text-blue-600 dark:text-[#7aa2f7] font-bold text-xs">$</span>
+            <UserCheck className="w-4 h-4 text-blue-600 dark:text-[#7aa2f7]" />
+            <h2 className="text-sm font-bold text-zinc-900 dark:text-[#c0caf5] uppercase tracking-wider">
               {t('admin.profile_info_title')}
             </h2>
           </div>
           <button
             type="submit"
             disabled={isSaving}
-            className="inline-flex items-center gap-1.5 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold shadow-sm transition disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 dark:bg-[#7aa2f7] dark:text-[#1a1b26] dark:hover:opacity-90 text-white rounded text-xs font-bold font-mono transition-colors disabled:opacity-50"
           >
             <Save className="w-3.5 h-3.5" />
-            {isSaving ? t('admin.saving') : t('admin.save_profile_btn')}
+            <span>{isSaving ? t('admin.saving') : t('admin.save_profile_btn')}</span>
           </button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="p-5 grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1">
+            <label className={labelClass}>
               {t('admin.full_name')}
             </label>
             <input
@@ -384,12 +390,12 @@ export default function ProfileTab({ initialProfile, onProfileUpdated }) {
               value={profileForm.full_name}
               onChange={(e) => setProfileForm({ ...profileForm, full_name: e.target.value })}
               placeholder="Đỗ Trí Kiên"
-              className="w-full text-xs p-2.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-transparent"
+              className={inputClass}
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1">
+            <label className={labelClass}>
               {t('admin.live_status_label')}
             </label>
             <input
@@ -397,12 +403,12 @@ export default function ProfileTab({ initialProfile, onProfileUpdated }) {
               value={profileForm.live_status}
               onChange={(e) => setProfileForm({ ...profileForm, live_status: e.target.value })}
               placeholder="🟢 Available for new projects"
-              className="w-full text-xs p-2.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-transparent"
+              className={inputClass}
             />
           </div>
 
           <div className="md:col-span-2">
-            <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1">
+            <label className={labelClass}>
               {t('admin.headline_label')}
             </label>
             <input
@@ -410,12 +416,12 @@ export default function ProfileTab({ initialProfile, onProfileUpdated }) {
               value={profileForm.headline}
               onChange={(e) => setProfileForm({ ...profileForm, headline: e.target.value })}
               placeholder="DevOps Engineer | Cloud & Infrastructure Specialist"
-              className="w-full text-xs p-2.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-transparent"
+              className={inputClass}
             />
           </div>
 
           <div className="md:col-span-2">
-            <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1">
+            <label className={labelClass}>
               {t('admin.bio_label')}
             </label>
             <textarea
@@ -423,16 +429,16 @@ export default function ProfileTab({ initialProfile, onProfileUpdated }) {
               value={profileForm.bio}
               onChange={(e) => setProfileForm({ ...profileForm, bio: e.target.value })}
               placeholder="Là một kỹ sư DevOps, tôi đam mê..."
-              className="w-full text-xs p-2.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-transparent"
+              className={inputClass}
             />
           </div>
 
           <div>
-            <div className="flex items-center justify-between mb-1">
-              <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400">
+            <div className="flex items-center justify-between mb-1.5">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-600 dark:text-[#828bb8] font-mono">
                 {t('admin.avatar_url')}
               </label>
-              <label className="cursor-pointer text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center gap-1">
+              <label className="cursor-pointer text-[11px] font-bold text-blue-600 dark:text-[#7aa2f7] hover:underline inline-flex items-center gap-1 font-mono">
                 <Upload className="w-3.5 h-3.5" />
                 <span>{isUploadingAvatar ? 'Đang tải lên...' : 'Tải ảnh mới từ máy'}</span>
                 <input
@@ -444,9 +450,9 @@ export default function ProfileTab({ initialProfile, onProfileUpdated }) {
                 />
               </label>
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2.5">
               {profileForm.avatar_url && (
-                <div className="w-10 h-10 rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800 shrink-0">
+                <div className="w-10 h-10 rounded overflow-hidden border border-zinc-300 dark:border-[#292e42] bg-zinc-100 dark:bg-[#1a1b26] shrink-0">
                   <img src={profileForm.avatar_url} alt="Avatar Preview" className="w-full h-full object-cover" />
                 </div>
               )}
@@ -455,13 +461,13 @@ export default function ProfileTab({ initialProfile, onProfileUpdated }) {
                 value={profileForm.avatar_url}
                 onChange={(e) => setProfileForm({ ...profileForm, avatar_url: e.target.value })}
                 placeholder="https://..."
-                className="w-full text-xs p-2.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-transparent text-zinc-800 dark:text-zinc-200 font-mono"
+                className={inputClass}
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1">
+            <label className={labelClass}>
               {t('admin.resume_url')}
             </label>
             <input
@@ -469,31 +475,33 @@ export default function ProfileTab({ initialProfile, onProfileUpdated }) {
               value={profileForm.resume_url}
               onChange={(e) => setProfileForm({ ...profileForm, resume_url: e.target.value })}
               placeholder="https://.../cv.pdf"
-              className="w-full text-xs p-2.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-transparent"
+              className={inputClass}
             />
           </div>
         </div>
       </div>
 
       {/* 2. Technical Skills */}
-      <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 space-y-4">
-        <div className="flex items-center justify-between pb-3 border-b border-zinc-100 dark:border-zinc-800">
+      <div className="bg-white dark:bg-[#24283b] border border-zinc-300 dark:border-[#292e42] rounded overflow-hidden">
+        <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 bg-zinc-100 dark:bg-[#1e202f] border-b border-zinc-300 dark:border-[#292e42]">
           <div className="flex items-center gap-2">
-            <Code className="w-5 h-5 text-blue-600" />
-            <h2 className="text-base font-bold text-zinc-900 dark:text-zinc-100">
+            <span className="text-blue-600 dark:text-[#7aa2f7] font-bold text-xs">$</span>
+            <Code className="w-4 h-4 text-blue-600 dark:text-[#7aa2f7]" />
+            <h2 className="text-sm font-bold text-zinc-900 dark:text-[#c0caf5] uppercase tracking-wider">
               {t('admin.skills_section')}
             </h2>
           </div>
           <button
             type="button"
             onClick={addSkillCategory}
-            className="inline-flex items-center gap-1 px-3 py-1.5 bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 rounded-lg text-xs font-semibold hover:bg-blue-100 transition"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-blue-300 dark:border-[#7aa2f7]/40 bg-blue-50 dark:bg-[#7aa2f7]/10 text-blue-700 dark:text-[#7aa2f7] hover:bg-blue-100 dark:hover:bg-[#7aa2f7]/20 text-xs font-bold font-mono transition-colors"
           >
-            <Plus className="w-3.5 h-3.5" /> {t('admin.add_skill_group')}
+            <Plus className="w-3.5 h-3.5" />
+            <span>{t('admin.add_skill_group')}</span>
           </button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="p-5 grid grid-cols-1 md:grid-cols-2 gap-4">
           {profileForm.skills.map((skillGroup, sIdx) => {
             const isDragging = draggedSkillIdx === sIdx;
             const isDragOver = dragOverSkillIdx === sIdx;
@@ -506,19 +514,20 @@ export default function ProfileTab({ initialProfile, onProfileUpdated }) {
                 onDragOver={(e) => handleSkillDragOver(e, sIdx)}
                 onDrop={(e) => handleSkillDrop(e, sIdx)}
                 onDragEnd={handleSkillDragEnd}
-                className={`p-4 rounded-xl border transition-all duration-150 space-y-3 relative group ${isDragging
-                    ? 'opacity-40 scale-[0.98] border-dashed border-blue-400 dark:border-blue-500 bg-blue-50/10'
+                className={`p-4 rounded border transition-all duration-150 space-y-3 relative group ${
+                  isDragging
+                    ? 'opacity-40 scale-[0.98] border-dashed border-blue-500 dark:border-[#7aa2f7] bg-blue-50/30 dark:bg-[#7aa2f7]/10'
                     : isDragOver
-                      ? 'border-blue-500 ring-2 ring-blue-500/30 bg-blue-50/10'
-                      : 'border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/50 hover:border-zinc-300 dark:hover:border-zinc-700'
-                  }`}
+                      ? 'border-blue-600 dark:border-[#7aa2f7] bg-blue-50/40 dark:bg-[#7aa2f7]/15'
+                      : 'border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1e202f] hover:border-zinc-400 dark:hover:border-[#7aa2f7]/60'
+                }`}
               >
                 {/* Top bar with drag handle and actions */}
-                <div className="flex items-center justify-between pb-1 border-b border-zinc-200/50 dark:border-zinc-800/50">
-                  <div className="flex items-center gap-1.5 cursor-grab active:cursor-grabbing text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 transition select-none">
+                <div className="flex items-center justify-between pb-2 border-b border-zinc-200 dark:border-[#292e42]">
+                  <div className="flex items-center gap-1.5 cursor-grab active:cursor-grabbing text-zinc-500 dark:text-[#828bb8] hover:text-blue-600 dark:hover:text-[#7aa2f7] transition-colors select-none">
                     <GripVertical className="w-4 h-4" />
-                    <span className="text-[11px] font-mono font-bold px-1.5 py-0.5 rounded bg-zinc-200/60 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400">
-                      #{sIdx + 1}
+                    <span className="text-[11px] font-mono font-bold px-1.5 py-0.5 rounded-sm border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-700 dark:text-[#7aa2f7]">
+                      [{String(sIdx + 1).padStart(2, '0')}]
                     </span>
                   </div>
 
@@ -527,7 +536,7 @@ export default function ProfileTab({ initialProfile, onProfileUpdated }) {
                       type="button"
                       disabled={sIdx === 0}
                       onClick={() => moveSkillCategory(sIdx, sIdx - 1)}
-                      className="p-1 rounded text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 disabled:opacity-20 transition"
+                      className="p-1 rounded-sm border border-transparent hover:border-zinc-300 dark:hover:border-[#292e42] text-zinc-500 dark:text-[#828bb8] hover:text-zinc-900 dark:hover:text-[#c0caf5] disabled:opacity-25 transition-colors"
                       title={t('admin.move_up')}
                     >
                       <ChevronUp className="w-4 h-4" />
@@ -536,7 +545,7 @@ export default function ProfileTab({ initialProfile, onProfileUpdated }) {
                       type="button"
                       disabled={sIdx === profileForm.skills.length - 1}
                       onClick={() => moveSkillCategory(sIdx, sIdx + 1)}
-                      className="p-1 rounded text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 disabled:opacity-20 transition"
+                      className="p-1 rounded-sm border border-transparent hover:border-zinc-300 dark:hover:border-[#292e42] text-zinc-500 dark:text-[#828bb8] hover:text-zinc-900 dark:hover:text-[#c0caf5] disabled:opacity-25 transition-colors"
                       title={t('admin.move_down')}
                     >
                       <ChevronDown className="w-4 h-4" />
@@ -544,7 +553,7 @@ export default function ProfileTab({ initialProfile, onProfileUpdated }) {
                     <button
                       type="button"
                       onClick={() => removeSkillCategory(sIdx)}
-                      className="p-1 text-red-500 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-950/30 rounded transition ml-1"
+                      className="p-1 rounded-sm border border-transparent hover:border-rose-300 dark:hover:border-[#f7768e]/40 text-rose-600 dark:text-[#f7768e] hover:bg-rose-50 dark:hover:bg-[#f7768e]/10 transition-colors ml-1"
                       title={t('admin.delete_skill_tip')}
                     >
                       <Trash2 className="w-4 h-4" />
@@ -553,7 +562,7 @@ export default function ProfileTab({ initialProfile, onProfileUpdated }) {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-semibold text-zinc-500 uppercase tracking-wider mb-1">
+                  <label className="block text-[10px] font-bold text-zinc-500 dark:text-[#828bb8] uppercase tracking-wider mb-1 font-mono">
                     {t('admin.category_name')}
                   </label>
                   <input
@@ -561,11 +570,11 @@ export default function ProfileTab({ initialProfile, onProfileUpdated }) {
                     value={skillGroup.category}
                     onChange={(e) => updateSkillCategory(sIdx, 'category', e.target.value)}
                     placeholder="Container & Orchestration"
-                    className="w-full text-xs font-bold p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900"
+                    className="w-full text-xs font-bold p-2 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] font-mono focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-semibold text-zinc-500 uppercase tracking-wider mb-1">
+                  <label className="block text-[10px] font-bold text-zinc-500 dark:text-[#828bb8] uppercase tracking-wider mb-1 font-mono">
                     {t('admin.skills_list')}
                   </label>
                   <input
@@ -574,7 +583,7 @@ export default function ProfileTab({ initialProfile, onProfileUpdated }) {
                     onChange={(e) => updateSkillCategory(sIdx, 'items', e.target.value)}
                     onBlur={(e) => updateSkillCategory(sIdx, 'items', parseSkillItems(e.target.value))}
                     placeholder="Kubernetes (CKA), Docker, Proxmox..."
-                    className="w-full text-xs p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900"
+                    className="w-full text-xs p-2 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] font-mono focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                   />
                 </div>
               </div>
@@ -584,15 +593,16 @@ export default function ProfileTab({ initialProfile, onProfileUpdated }) {
       </div>
 
       {/* 3. Work Experience Timeline with Drag & Drop */}
-      <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-zinc-100 dark:border-zinc-800 gap-3">
-          <div className="flex items-center gap-2">
-            <Briefcase className="w-5 h-5 text-emerald-600 shrink-0" />
+      <div className="bg-white dark:bg-[#24283b] border border-zinc-300 dark:border-[#292e42] rounded overflow-hidden">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between px-5 py-3.5 bg-zinc-100 dark:bg-[#1e202f] border-b border-zinc-300 dark:border-[#292e42] gap-3">
+          <div className="flex items-start sm:items-center gap-2.5">
+            <span className="text-emerald-700 dark:text-[#9ece6a] font-bold text-xs mt-0.5 sm:mt-0">$</span>
+            <Briefcase className="w-4 h-4 text-emerald-700 dark:text-[#9ece6a] shrink-0 mt-0.5 sm:mt-0" />
             <div>
-              <h2 className="text-base font-bold text-zinc-900 dark:text-zinc-100">
+              <h2 className="text-sm font-bold text-zinc-900 dark:text-[#c0caf5] uppercase tracking-wider">
                 {t('admin.timeline_section')}
               </h2>
-              <p className="text-[11px] text-zinc-400 mt-0.5">
+              <p className="text-[11px] text-zinc-500 dark:text-[#828bb8] mt-0.5">
                 {t('admin.timeline_hint')}
               </p>
             </div>
@@ -601,7 +611,7 @@ export default function ProfileTab({ initialProfile, onProfileUpdated }) {
             <button
               type="button"
               onClick={toggleAllTimelineCollapse}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-xs font-semibold font-mono text-zinc-700 dark:text-[#c0caf5] hover:border-blue-600 dark:hover:border-[#7aa2f7] transition-colors"
               title={allTimelineCollapsed ? t('admin.expand_all') : t('admin.collapse_all')}
             >
               {allTimelineCollapsed ? <UnfoldVertical className="w-3.5 h-3.5" /> : <FoldVertical className="w-3.5 h-3.5" />}
@@ -610,14 +620,15 @@ export default function ProfileTab({ initialProfile, onProfileUpdated }) {
             <button
               type="button"
               onClick={addTimelineItem}
-              className="inline-flex items-center gap-1 px-3 py-1.5 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 rounded-lg text-xs font-semibold hover:bg-emerald-100 transition whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-emerald-300 dark:border-[#9ece6a]/40 bg-emerald-50 dark:bg-[#9ece6a]/10 text-emerald-700 dark:text-[#9ece6a] hover:bg-emerald-100 dark:hover:bg-[#9ece6a]/20 text-xs font-bold font-mono transition-colors whitespace-nowrap"
             >
-              <Plus className="w-3.5 h-3.5" /> {t('admin.add_timeline_btn')}
+              <Plus className="w-3.5 h-3.5" />
+              <span>{t('admin.add_timeline_btn')}</span>
             </button>
           </div>
         </div>
 
-        <div className="space-y-3">
+        <div className="p-5 space-y-3">
           {profileForm.timeline.map((item, tIdx) => {
             const isPointerActive = pointerDragState !== null;
             const isDragging = isPointerActive
@@ -637,25 +648,26 @@ export default function ProfileTab({ initialProfile, onProfileUpdated }) {
                 onDragOver={(e) => handleTimelineDragOver(e, tIdx)}
                 onDrop={(e) => handleTimelineDrop(e, tIdx)}
                 onDragEnd={handleTimelineDragEnd}
-                className={`p-3.5 rounded-xl border transition-all duration-150 space-y-3 relative group select-none ${isDragging
-                    ? 'opacity-40 scale-[0.98] border-dashed border-emerald-400 dark:border-emerald-500 bg-emerald-50/10 shadow-inner'
+                className={`p-3.5 rounded border transition-all duration-150 space-y-3 relative group select-none ${
+                  isDragging
+                    ? 'opacity-40 scale-[0.98] border-dashed border-emerald-600 dark:border-[#9ece6a] bg-emerald-50/30 dark:bg-[#9ece6a]/10'
                     : isDragOver
-                      ? 'border-emerald-500 ring-2 ring-emerald-500/30 bg-emerald-50/10'
-                      : 'border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/50 hover:border-zinc-300 dark:hover:border-zinc-700'
-                  }`}
+                      ? 'border-emerald-600 dark:border-[#9ece6a] bg-emerald-50/40 dark:bg-[#9ece6a]/15'
+                      : 'border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1e202f] hover:border-zinc-400 dark:hover:border-[#9ece6a]/60'
+                }`}
               >
                 {/* Header bar of Card: Drag Handle + Position Badge + Quick Reorder Buttons + Delete */}
                 <div
                   onPointerDown={(e) => handlePointerDownDrag(e, tIdx)}
-                  className="flex items-center justify-between gap-2 pb-1.5 border-b border-zinc-200/60 dark:border-zinc-800/60 cursor-grab active:cursor-grabbing touch-none"
+                  className="flex items-center justify-between gap-2 pb-2 border-b border-zinc-200 dark:border-[#292e42] cursor-grab active:cursor-grabbing touch-none"
                 >
                   <div className="flex items-center gap-2 min-w-0 flex-1 pr-2">
                     <div
-                      className="flex items-center gap-1.5 text-zinc-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition select-none shrink-0"
+                      className="flex items-center gap-1.5 text-zinc-500 dark:text-[#828bb8] hover:text-emerald-700 dark:hover:text-[#9ece6a] transition-colors select-none shrink-0"
                       title={t('admin.drag_card_hint')}
                     >
                       <GripVertical className="w-4 h-4" />
-                      <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-zinc-200/70 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">
+                      <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded-sm border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-emerald-700 dark:text-[#9ece6a]">
                         {t('admin.pos_badge')} #{tIdx + 1}
                       </span>
                     </div>
@@ -663,15 +675,23 @@ export default function ProfileTab({ initialProfile, onProfileUpdated }) {
                     {isCollapsed ? (
                       <div
                         onClick={() => toggleTimelineCollapse(tIdx)}
-                        className="flex items-center gap-2 text-xs truncate cursor-pointer hover:text-emerald-600 dark:hover:text-emerald-400 transition"
+                        className="flex items-center gap-2 text-xs truncate cursor-pointer hover:text-emerald-700 dark:hover:text-[#9ece6a] transition-colors"
                       >
-                        <span className="font-mono font-semibold text-zinc-500 shrink-0">{item.year || 'N/A'}</span>
-                        <span className="font-bold text-zinc-900 dark:text-zinc-100 truncate">{item.title || '(Chưa có chức danh)'}</span>
-                        {item.company && <span className="text-zinc-400 truncate hidden sm:inline">@{item.company}</span>}
+                        <span className="font-mono font-semibold text-zinc-500 dark:text-[#828bb8] shrink-0">
+                          [{item.year || 'N/A'}]
+                        </span>
+                        <span className="font-bold text-zinc-900 dark:text-[#c0caf5] truncate">
+                          {item.title || '(Chưa có chức danh)'}
+                        </span>
+                        {item.company && (
+                          <span className="text-zinc-500 dark:text-[#828bb8] truncate hidden sm:inline">
+                            @{item.company}
+                          </span>
+                        )}
                       </div>
                     ) : (
-                      <span className="text-[11px] text-zinc-400 hidden sm:inline italic">
-                        {t('admin.drag_card_hint')}
+                      <span className="text-[11px] text-zinc-500 dark:text-[#828bb8] hidden sm:inline">
+                        // {t('admin.drag_card_hint')}
                       </span>
                     )}
                   </div>
@@ -681,7 +701,7 @@ export default function ProfileTab({ initialProfile, onProfileUpdated }) {
                       type="button"
                       disabled={tIdx === 0}
                       onClick={() => moveTimelineItem(tIdx, 0)}
-                      className="p-1 rounded text-zinc-400 hover:text-emerald-600 dark:hover:text-emerald-400 disabled:opacity-20 transition"
+                      className="p-1 rounded-sm text-zinc-500 dark:text-[#828bb8] hover:text-emerald-700 dark:hover:text-[#9ece6a] disabled:opacity-25 transition-colors"
                       title={t('admin.move_to_top')}
                     >
                       <ChevronsUp className="w-4 h-4" />
@@ -690,7 +710,7 @@ export default function ProfileTab({ initialProfile, onProfileUpdated }) {
                       type="button"
                       disabled={tIdx === 0}
                       onClick={() => moveTimelineItem(tIdx, tIdx - 1)}
-                      className="p-1 rounded text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 disabled:opacity-20 transition"
+                      className="p-1 rounded-sm text-zinc-500 dark:text-[#828bb8] hover:text-zinc-900 dark:hover:text-[#c0caf5] disabled:opacity-25 transition-colors"
                       title={t('admin.move_up')}
                     >
                       <ChevronUp className="w-4 h-4" />
@@ -699,7 +719,7 @@ export default function ProfileTab({ initialProfile, onProfileUpdated }) {
                       type="button"
                       disabled={tIdx === profileForm.timeline.length - 1}
                       onClick={() => moveTimelineItem(tIdx, tIdx + 1)}
-                      className="p-1 rounded text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 disabled:opacity-20 transition"
+                      className="p-1 rounded-sm text-zinc-500 dark:text-[#828bb8] hover:text-zinc-900 dark:hover:text-[#c0caf5] disabled:opacity-25 transition-colors"
                       title={t('admin.move_down')}
                     >
                       <ChevronDown className="w-4 h-4" />
@@ -708,7 +728,7 @@ export default function ProfileTab({ initialProfile, onProfileUpdated }) {
                       type="button"
                       disabled={tIdx === profileForm.timeline.length - 1}
                       onClick={() => moveTimelineItem(tIdx, profileForm.timeline.length - 1)}
-                      className="p-1 rounded text-zinc-400 hover:text-emerald-600 dark:hover:text-emerald-400 disabled:opacity-20 transition"
+                      className="p-1 rounded-sm text-zinc-500 dark:text-[#828bb8] hover:text-emerald-700 dark:hover:text-[#9ece6a] disabled:opacity-25 transition-colors"
                       title={t('admin.move_to_bottom')}
                     >
                       <ChevronsDown className="w-4 h-4" />
@@ -716,7 +736,7 @@ export default function ProfileTab({ initialProfile, onProfileUpdated }) {
                     <button
                       type="button"
                       onClick={() => toggleTimelineCollapse(tIdx)}
-                      className="p-1 rounded text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 transition"
+                      className="p-1 rounded-sm text-zinc-500 dark:text-[#828bb8] hover:text-zinc-900 dark:hover:text-[#c0caf5] transition-colors"
                       title={t('admin.toggle_expand')}
                     >
                       {isCollapsed ? <ChevronDown className="w-4 h-4" /> : <ChevronUp className="w-4 h-4" />}
@@ -724,7 +744,7 @@ export default function ProfileTab({ initialProfile, onProfileUpdated }) {
                     <button
                       type="button"
                       onClick={() => removeTimelineItem(tIdx)}
-                      className="p-1 text-red-500 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-950/30 rounded transition ml-1"
+                      className="p-1 text-rose-600 dark:text-[#f7768e] hover:bg-rose-50 dark:hover:bg-[#f7768e]/10 rounded-sm transition-colors ml-1"
                       title={t('admin.delete_timeline_tip')}
                     >
                       <Trash2 className="w-4 h-4" />
@@ -736,7 +756,7 @@ export default function ProfileTab({ initialProfile, onProfileUpdated }) {
                   <>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       <div>
-                        <label className="block text-[11px] font-semibold text-zinc-500 uppercase tracking-wider mb-1">
+                        <label className="block text-[10px] font-bold text-zinc-500 dark:text-[#828bb8] uppercase tracking-wider mb-1 font-mono">
                           {t('admin.period_time')}
                         </label>
                         <input
@@ -744,11 +764,11 @@ export default function ProfileTab({ initialProfile, onProfileUpdated }) {
                           value={item.year}
                           onChange={(e) => updateTimelineItem(tIdx, 'year', e.target.value)}
                           placeholder="09/2025 - 12/2025"
-                          className="w-full text-xs font-mono p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900"
+                          className="w-full text-xs font-mono p-2 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-emerald-600 dark:focus:border-[#9ece6a]"
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-semibold text-zinc-500 uppercase tracking-wider mb-1">
+                        <label className="block text-[10px] font-bold text-zinc-500 dark:text-[#828bb8] uppercase tracking-wider mb-1 font-mono">
                           {t('admin.job_title')}
                         </label>
                         <input
@@ -756,11 +776,11 @@ export default function ProfileTab({ initialProfile, onProfileUpdated }) {
                           value={item.title}
                           onChange={(e) => updateTimelineItem(tIdx, 'title', e.target.value)}
                           placeholder="Thực tập sinh lập trình viên"
-                          className="w-full text-xs font-bold p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900"
+                          className="w-full text-xs font-bold font-mono p-2 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-emerald-600 dark:focus:border-[#9ece6a]"
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-semibold text-zinc-500 uppercase tracking-wider mb-1">
+                        <label className="block text-[10px] font-bold text-zinc-500 dark:text-[#828bb8] uppercase tracking-wider mb-1 font-mono">
                           {t('admin.company_org')}
                         </label>
                         <input
@@ -768,12 +788,12 @@ export default function ProfileTab({ initialProfile, onProfileUpdated }) {
                           value={item.company}
                           onChange={(e) => updateTimelineItem(tIdx, 'company', e.target.value)}
                           placeholder="CMC Global"
-                          className="w-full text-xs p-2.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900"
+                          className="w-full text-xs font-mono p-2 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-emerald-600 dark:focus:border-[#9ece6a]"
                         />
                       </div>
                     </div>
                     <div>
-                      <label className="block text-[11px] font-semibold text-zinc-500 uppercase tracking-wider mb-1">
+                      <label className="block text-[10px] font-bold text-zinc-500 dark:text-[#828bb8] uppercase tracking-wider mb-1 font-mono">
                         {t('admin.desc_achievements')}
                       </label>
                       <textarea
@@ -781,7 +801,7 @@ export default function ProfileTab({ initialProfile, onProfileUpdated }) {
                         value={item.description}
                         onChange={(e) => updateTimelineItem(tIdx, 'description', e.target.value)}
                         placeholder="Phát triển backend Java Spring Boot, RESTful APIs..."
-                        className="w-full text-xs p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900"
+                        className="w-full text-xs font-mono p-2 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-emerald-600 dark:focus:border-[#9ece6a]"
                       />
                     </div>
                   </>
@@ -802,27 +822,27 @@ export default function ProfileTab({ initialProfile, onProfileUpdated }) {
               pointerEvents: 'none',
               zIndex: 9999
             }}
-            className="p-3.5 rounded-xl border border-emerald-500 bg-white/95 dark:bg-zinc-900/95 shadow-2xl opacity-90 scale-[1.02] backdrop-blur-md transition-transform duration-75 ring-2 ring-emerald-500/40"
+            className="p-3.5 rounded border-2 border-emerald-600 dark:border-[#9ece6a] bg-white dark:bg-[#24283b] opacity-95 transition-transform duration-75 font-mono"
           >
-            <div className="flex items-center gap-2 pb-1.5 border-b border-zinc-200/60 dark:border-zinc-800/60">
-              <GripVertical className="w-4 h-4 text-emerald-600" />
-              <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300">
+            <div className="flex items-center gap-2 pb-1.5 border-b border-zinc-200 dark:border-[#292e42]">
+              <GripVertical className="w-4 h-4 text-emerald-600 dark:text-[#9ece6a]" />
+              <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded-sm border border-emerald-300 dark:border-[#9ece6a]/40 bg-emerald-50 dark:bg-[#9ece6a]/10 text-emerald-700 dark:text-[#9ece6a]">
                 {t('admin.pos_badge')} #{pointerDragState.currentIndex + 1}
               </span>
-              <span className="text-xs font-mono font-semibold text-zinc-500">
+              <span className="text-xs font-mono font-semibold text-zinc-500 dark:text-[#828bb8]">
                 {profileForm.timeline[pointerDragState.fromIndex].year}
               </span>
-              <span className="text-xs font-bold text-zinc-900 dark:text-zinc-100 truncate">
+              <span className="text-xs font-bold text-zinc-900 dark:text-[#c0caf5] truncate">
                 {profileForm.timeline[pointerDragState.fromIndex].title || '(Vị trí đang di chuyển)'}
               </span>
               {profileForm.timeline[pointerDragState.fromIndex].company && (
-                <span className="text-xs text-zinc-400 truncate">
+                <span className="text-xs text-zinc-500 dark:text-[#828bb8] truncate">
                   @{profileForm.timeline[pointerDragState.fromIndex].company}
                 </span>
               )}
             </div>
             {profileForm.timeline[pointerDragState.fromIndex].description && (
-              <p className="text-[11px] text-zinc-500 line-clamp-1 mt-1.5 italic">
+              <p className="text-[11px] text-zinc-500 dark:text-[#828bb8] line-clamp-1 mt-1.5">
                 {profileForm.timeline[pointerDragState.fromIndex].description}
               </p>
             )}
@@ -830,14 +850,14 @@ export default function ProfileTab({ initialProfile, onProfileUpdated }) {
         )}
       </div>
 
-      <div className="flex justify-end pt-4">
+      <div className="flex justify-end pt-2">
         <button
           type="submit"
           disabled={isSaving}
-          className="inline-flex items-center gap-2 px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-bold shadow-md transition disabled:opacity-50"
+          className="inline-flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 dark:bg-[#7aa2f7] dark:text-[#1a1b26] dark:hover:opacity-90 text-white rounded text-xs font-bold font-mono transition-colors disabled:opacity-50"
         >
           <Save className="w-4 h-4" />
-          {isSaving ? t('admin.saving') : t('admin.save_home_profile_btn')}
+          <span>{isSaving ? t('admin.saving') : t('admin.save_home_profile_btn')}</span>
         </button>
       </div>
     </form>

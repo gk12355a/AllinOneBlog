@@ -11,17 +11,20 @@ export default function CodeBlock({ language, code }) {
   };
 
   return (
-    <div className="relative rounded-2xl overflow-hidden my-6 border border-zinc-200 dark:border-zinc-800 bg-zinc-950 text-zinc-100 font-mono text-sm shadow-xl">
+    <div className="relative rounded overflow-hidden my-6 border border-zinc-300 dark:border-[#292e42] bg-[#16161e] text-[#c0caf5] font-mono text-sm">
       {/* Header Bar */}
-      <div className="flex items-center justify-between px-4 py-2.5 bg-zinc-900 border-b border-zinc-800 text-xs text-zinc-400">
-        <span className="font-semibold uppercase tracking-wider text-blue-400">{language || 'code'}</span>
+      <div className="flex items-center justify-between px-4 py-2 bg-[#1e202f] border-b border-[#292e42] text-xs text-[#828bb8]">
+        <div className="flex items-center gap-2">
+          <span className="text-[#9ece6a]">$</span>
+          <span className="font-semibold uppercase tracking-wider text-[#7aa2f7]">{language || 'code'}</span>
+        </div>
         <button
           onClick={handleCopy}
-          className="flex items-center gap-1.5 px-2 py-1 rounded-md hover:bg-zinc-800 text-zinc-300 transition-colors"
+          className="flex items-center gap-1.5 px-2 py-0.5 rounded border border-[#292e42] bg-[#1a1b26] hover:border-[#7aa2f7] text-[#c0caf5] transition-colors"
           title="Sao chép mã"
         >
-          {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-          <span>{copied ? 'Đã chép!' : 'Chép code'}</span>
+          {copied ? <Check className="w-3.5 h-3.5 text-[#9ece6a]" /> : <Copy className="w-3.5 h-3.5" />}
+          <span>{copied ? '[copied]' : '[copy]'}</span>
         </button>
       </div>
 

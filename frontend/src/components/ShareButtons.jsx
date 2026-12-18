@@ -23,17 +23,21 @@ export function ShareButtons({ title, url = window.location.href, className = ""
   };
 
   return (
-    <div className={`flex items-center gap-2 flex-wrap ${className}`}>
+    <div className={`flex items-center gap-1.5 flex-wrap font-mono ${className}`}>
       {/* Copy Link Button */}
       <button
         onClick={handleCopy}
-        className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors shadow-sm"
+        className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded border text-xs font-semibold transition-colors ${
+          copied
+            ? 'border-emerald-600 dark:border-[#9ece6a] bg-emerald-50 dark:bg-[#9ece6a]/15 text-emerald-700 dark:text-[#9ece6a]'
+            : 'border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#24283b] text-zinc-800 dark:text-[#c0caf5] hover:border-blue-600 dark:hover:border-[#7aa2f7] hover:text-blue-600 dark:hover:text-[#7aa2f7]'
+        }`}
         title="Sao chép liên kết bài viết"
       >
         {copied ? (
           <>
-            <Check className="w-3.5 h-3.5 text-emerald-500" />
-            <span className="text-emerald-500 font-medium">Đã sao chép!</span>
+            <Check className="w-3.5 h-3.5 text-emerald-700 dark:text-[#9ece6a]" />
+            <span className="font-bold">Đã sao chép!</span>
           </>
         ) : (
           <>
@@ -46,7 +50,7 @@ export function ShareButtons({ title, url = window.location.href, className = ""
       {/* Facebook */}
       <button
         onClick={() => openShare(`https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`)}
-        className="p-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-950/30 transition-colors"
+        className="p-1.5 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#24283b] text-zinc-700 dark:text-[#828bb8] hover:border-blue-600 hover:text-blue-600 dark:hover:border-[#7aa2f7] dark:hover:text-[#7aa2f7] hover:bg-blue-50 dark:hover:bg-[#1e202f] transition-colors"
         title="Chia sẻ lên Facebook"
       >
         <FacebookIcon className="w-4 h-4" />
@@ -55,7 +59,7 @@ export function ShareButtons({ title, url = window.location.href, className = ""
       {/* Twitter / X */}
       <button
         onClick={() => openShare(`https://twitter.com/intent/tweet?url=${shareUrl}&text=${shareTitle}`)}
-        className="p-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-sky-500 hover:bg-sky-50 dark:hover:bg-sky-950/30 transition-colors"
+        className="p-1.5 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#24283b] text-zinc-700 dark:text-[#828bb8] hover:border-sky-600 hover:text-sky-600 dark:hover:border-[#7aa2f7] dark:hover:text-[#7aa2f7] hover:bg-sky-50 dark:hover:bg-[#1e202f] transition-colors"
         title="Chia sẻ lên X (Twitter)"
       >
         <TwitterXIcon className="w-4 h-4" />
@@ -64,7 +68,7 @@ export function ShareButtons({ title, url = window.location.href, className = ""
       {/* LinkedIn */}
       <button
         onClick={() => openShare(`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`)}
-        className="p-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-blue-700 hover:bg-blue-50 dark:hover:bg-blue-950/30 transition-colors"
+        className="p-1.5 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#24283b] text-zinc-700 dark:text-[#828bb8] hover:border-blue-700 hover:text-blue-700 dark:hover:border-[#7aa2f7] dark:hover:text-[#7aa2f7] hover:bg-blue-50 dark:hover:bg-[#1e202f] transition-colors"
         title="Chia sẻ lên LinkedIn"
       >
         <LinkedinIcon className="w-4 h-4" />
@@ -73,7 +77,7 @@ export function ShareButtons({ title, url = window.location.href, className = ""
       {/* Telegram */}
       <button
         onClick={() => openShare(`https://t.me/share/url?url=${shareUrl}&text=${shareTitle}`)}
-        className="p-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-sky-600 hover:bg-sky-50 dark:hover:bg-sky-950/30 transition-colors"
+        className="p-1.5 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#24283b] text-zinc-700 dark:text-[#828bb8] hover:border-sky-600 hover:text-sky-600 dark:hover:border-[#7aa2f7] dark:hover:text-[#7aa2f7] hover:bg-sky-50 dark:hover:bg-[#1e202f] transition-colors"
         title="Chia sẻ lên Telegram"
       >
         <Send className="w-4 h-4" />

@@ -106,7 +106,7 @@ export default function ReactionBar({ slug, initialReactions }) {
   };
 
   return (
-    <div className="flex items-center gap-2 sm:gap-3 py-4 flex-wrap">
+    <div className="flex items-center gap-2 sm:gap-2.5 py-3 flex-wrap font-mono">
       {reactionConfig.map(({ type, icon, label }) => {
         const count = reactions[type] || 0;
         const isSelected = activeReaction === type;
@@ -115,15 +115,23 @@ export default function ReactionBar({ slug, initialReactions }) {
           <button
             key={type}
             onClick={() => handleReact(type)}
-            className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium border transition-all hover:scale-105 active:scale-95 ${
+            className={`flex items-center gap-2 px-3 py-1.5 rounded text-xs font-medium border transition-colors ${
               isSelected
-                ? 'bg-indigo-50 dark:bg-indigo-950/60 border-indigo-400 dark:border-indigo-600 text-indigo-600 dark:text-indigo-400 shadow-sm ring-2 ring-indigo-500/20'
-                : 'bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800/80'
+                ? 'bg-blue-50 dark:bg-[#7aa2f7]/15 border-blue-600 dark:border-[#7aa2f7] text-blue-700 dark:text-[#7aa2f7]'
+                : 'bg-white dark:bg-[#24283b] border-zinc-300 dark:border-[#292e42] text-zinc-800 dark:text-[#c0caf5] hover:border-blue-600 dark:hover:border-[#7aa2f7] hover:bg-zinc-50 dark:hover:bg-[#1e202f]'
             }`}
             title={label}
           >
-            <span className="text-base">{icon}</span>
-            <span className="font-semibold text-xs">{count}</span>
+            <span className="text-base shrink-0">{icon}</span>
+            <span
+              className={`px-1.5 py-0.5 rounded-sm text-[11px] font-bold tabular-nums border ${
+                isSelected
+                  ? 'bg-blue-600 border-blue-600 text-white dark:bg-[#7aa2f7] dark:border-[#7aa2f7] dark:text-[#1a1b26]'
+                  : 'bg-zinc-100 dark:bg-[#1a1b26] border-zinc-300 dark:border-[#292e42] text-zinc-700 dark:text-[#c0caf5]'
+              }`}
+            >
+              {count}
+            </span>
           </button>
         );
       })}

@@ -38,11 +38,11 @@ export default function Pagination({
   };
 
   return (
-    <nav className={`flex items-center justify-center gap-1.5 ${className}`} aria-label="Pagination">
+    <nav className={`flex items-center justify-center gap-1.5 font-mono ${className}`} aria-label="Pagination">
       <button
         onClick={() => onPageChange(currentPage - 1)}
         disabled={currentPage === 1}
-        className="p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 disabled:opacity-30 disabled:cursor-not-allowed hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-400 transition"
+        className="p-2 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#24283b] text-zinc-700 dark:text-[#c0caf5] hover:border-blue-600 dark:hover:border-[#7aa2f7] hover:text-blue-600 dark:hover:text-[#7aa2f7] disabled:opacity-35 disabled:cursor-not-allowed transition-colors"
         aria-label="Previous Page"
       >
         <ChevronLeft className="w-4 h-4" />
@@ -51,7 +51,7 @@ export default function Pagination({
       {getPages().map((page, index) => {
         if (page === '...') {
           return (
-            <span key={`dots-${index}`} className="px-3 py-1.5 text-zinc-400">
+            <span key={`dots-${index}`} className="px-2.5 py-1.5 text-xs text-zinc-500 dark:text-[#828bb8] select-none">
               ...
             </span>
           );
@@ -62,10 +62,10 @@ export default function Pagination({
           <button
             key={page}
             onClick={() => onPageChange(page)}
-            className={`min-w-9 h-9 px-3 rounded-lg text-sm font-medium transition ${
+            className={`min-w-9 h-9 px-3 rounded border text-xs transition-colors ${
               isCurrent
-                ? 'bg-indigo-600 text-white font-semibold shadow-sm'
-                : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800'
+                ? 'bg-blue-600 border-blue-600 text-white dark:bg-[#7aa2f7] dark:border-[#7aa2f7] dark:text-[#1a1b26] font-bold'
+                : 'bg-white dark:bg-[#1a1b26] border-zinc-300 dark:border-[#292e42] text-zinc-700 dark:text-[#c0caf5] hover:border-blue-600 dark:hover:border-[#7aa2f7] hover:text-blue-600 dark:hover:text-[#7aa2f7] font-semibold'
             }`}
           >
             {page}
@@ -76,7 +76,7 @@ export default function Pagination({
       <button
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
-        className="p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 disabled:opacity-30 disabled:cursor-not-allowed hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-400 transition"
+        className="p-2 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#24283b] text-zinc-700 dark:text-[#c0caf5] hover:border-blue-600 dark:hover:border-[#7aa2f7] hover:text-blue-600 dark:hover:text-[#7aa2f7] disabled:opacity-35 disabled:cursor-not-allowed transition-colors"
         aria-label="Next Page"
       >
         <ChevronRight className="w-4 h-4" />

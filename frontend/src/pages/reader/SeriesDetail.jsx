@@ -105,12 +105,12 @@ export default function SeriesDetail() {
 
   if (isLoading) {
     return (
-      <div className="py-20 space-y-6 animate-pulse">
-        <div className="h-8 w-48 bg-zinc-200 dark:bg-zinc-800 rounded-xl"></div>
-        <div className="h-44 bg-zinc-200 dark:bg-zinc-800 rounded-3xl"></div>
+      <div className="py-12 space-y-6 animate-pulse font-mono">
+        <div className="h-8 w-48 bg-zinc-200 dark:bg-[#24283b] border border-zinc-300 dark:border-[#292e42] rounded"></div>
+        <div className="h-44 bg-zinc-200 dark:bg-[#24283b] border border-zinc-300 dark:border-[#292e42] rounded"></div>
         <div className="space-y-3">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="h-20 bg-zinc-200 dark:bg-zinc-800 rounded-2xl"></div>
+            <div key={i} className="h-20 bg-zinc-200 dark:bg-[#24283b] border border-zinc-300 dark:border-[#292e42] rounded"></div>
           ))}
         </div>
       </div>
@@ -119,13 +119,14 @@ export default function SeriesDetail() {
 
   if (!series) {
     return (
-      <div className="text-center py-24 space-y-3">
-        <Layers className="w-12 h-12 mx-auto text-zinc-400 stroke-1" />
-        <p className="text-base font-semibold text-zinc-800 dark:text-zinc-200">
+      <div className="text-center py-20 space-y-3 font-mono border border-dashed border-zinc-300 dark:border-[#292e42] rounded bg-white dark:bg-[#24283b] my-10">
+        <Layers className="w-10 h-10 mx-auto text-zinc-400 dark:text-[#828bb8] stroke-1" />
+        <p className="text-sm font-bold text-zinc-800 dark:text-[#c0caf5]">
+          <span className="text-rose-600 dark:text-[#f7768e] mr-1.5">[404]</span>
           Không tìm thấy chuỗi bài viết này.
         </p>
-        <Link to="/series" className="text-sm font-semibold text-blue-600 hover:underline inline-block">
-          Quay lại danh sách Series
+        <Link to="/series" className="text-xs font-bold text-blue-600 dark:text-[#7aa2f7] hover:underline inline-block">
+          &larr; Quay lại danh sách Series
         </Link>
       </div>
     );
@@ -176,148 +177,161 @@ export default function SeriesDetail() {
   }[series.status || 'updating'] || 'Đang cập nhật';
 
   return (
-    <div className="py-10 space-y-10 animate-fade-in">
+    <div className="py-10 space-y-8 animate-fade-in font-mono">
       {/* 1. Breadcrumbs */}
-      <nav className="flex items-center gap-2 text-xs font-semibold text-zinc-500">
+      <nav className="flex items-center gap-2 text-xs font-semibold text-zinc-500 dark:text-[#828bb8] flex-wrap">
+        <span className="text-emerald-700 dark:text-[#9ece6a] font-bold">$</span>
         <Link
           to="/series"
-          className="flex items-center gap-1.5 text-zinc-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+          className="flex items-center gap-1.5 text-zinc-600 dark:text-[#828bb8] hover:text-blue-600 dark:hover:text-[#7aa2f7] transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>{t('series.breadcrumb_all')}</span>
         </Link>
         <span>/</span>
-        <span className="text-zinc-900 dark:text-zinc-100 truncate max-w-xs sm:max-w-md">
+        <span className="text-zinc-900 dark:text-[#c0caf5] truncate max-w-xs sm:max-w-md">
           {series.title}
         </span>
       </nav>
 
-      {/* 2. Series Hero Banner */}
-      <div className="rounded-3xl overflow-hidden bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-xl flex flex-col lg:flex-row">
-        {series.cover_image && (
-          <div className="lg:w-5/12 h-64 sm:h-80 lg:h-auto overflow-hidden relative bg-zinc-900 shrink-0">
-            <img
-              src={series.cover_image}
-              alt={series.title}
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent pointer-events-none"></div>
-
-            <div className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-white text-xs font-bold shadow-md">
-              <span className={`w-2 h-2 rounded-full ${series.status === 'completed' ? 'bg-emerald-400' : 'bg-amber-400 animate-pulse'}`}></span>
-              <span>{statusLabel}</span>
-            </div>
-
-            <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white text-xs">
-              <span className="px-3 py-1.5 rounded-lg bg-black/75 backdrop-blur-md border border-white/15 font-mono shadow-sm">
-                {series.total_posts || 0} bài • {series.total_videos || 0} video
-              </span>
-              <span className="px-3 py-1.5 rounded-lg bg-black/75 backdrop-blur-md border border-white/15 font-mono shadow-sm">
-                ~{series.total_duration_minutes || 0} phút học
-              </span>
-            </div>
+      {/* 2. Series Hero Banner (Terminal Window) */}
+      <div className="rounded overflow-hidden bg-white dark:bg-[#24283b] border border-zinc-300 dark:border-[#292e42]">
+        <div className="px-4 py-2 bg-zinc-100 dark:bg-[#1e202f] border-b border-zinc-300 dark:border-[#292e42] flex items-center justify-between text-[11px] text-zinc-600 dark:text-[#828bb8]">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="w-2.5 h-2.5 rounded-full bg-rose-500 dark:bg-[#f7768e]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-amber-500 dark:bg-[#e0af68]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 dark:bg-[#9ece6a]" />
+            <span className="ml-1 truncate">~/series/{slug}/README.md</span>
           </div>
-        )}
+          <span className="shrink-0 text-blue-700 dark:text-[#7aa2f7] font-bold">[roadmap]</span>
+        </div>
 
-        <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-6">
-          <div className="space-y-4">
-            <div className="flex items-center justify-between gap-2 flex-wrap text-xs">
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 font-semibold border border-blue-200/50 dark:border-blue-800/50">
-                  Lộ trình học tổng hợp
-                </span>
-                <span className="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 font-medium border border-zinc-200 dark:border-zinc-700">
-                  Cấp độ: {levelLabel}
-                </span>
-              </div>
-
-              <CopyForLLMButton
-                getMarkdown={async () => {
-                  const postsInSeries = series.posts || [];
-                  const fullPosts = await Promise.all(
-                    postsInSeries.map(async (p) => {
-                      if (p.content) return p;
-                      try {
-                        const res = await api.get(`/posts/${p.slug}`);
-                        return res?.data || res || p;
-                      } catch {
-                        return p;
-                      }
-                    })
-                  );
-
-                  const header = [
-                    `# Series: ${series.title}`,
-                    '',
-                    `> **URL:** ${window.location.href}`,
-                    `> **Level:** ${levelLabel}`,
-                    series.description ? `> **Description:** ${series.description}` : null,
-                    `> **Total Articles:** ${fullPosts.length}`,
-                    '',
-                    '---',
-                    ''
-                  ].filter((line) => line !== null).join('\n');
-
-                  const body = fullPosts.map((p, idx) => [
-                    `## ${idx + 1}. ${p.title}`,
-                    `> Link: ${window.location.origin}/blog/${p.slug}`,
-                    '',
-                    p.content || p.excerpt || ''
-                  ].join('\n')).join('\n\n---\n\n');
-
-                  return `${header}\n${body}`;
-                }}
+        <div className="flex flex-col lg:flex-row">
+          {series.cover_image && (
+            <div className="lg:w-5/12 h-64 sm:h-80 lg:h-auto overflow-hidden relative bg-zinc-900 shrink-0 border-b lg:border-b-0 lg:border-r border-zinc-300 dark:border-[#292e42]">
+              <img
+                src={series.cover_image}
+                alt={series.title}
+                className="w-full h-full object-cover"
               />
-            </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-[#1a1b26]/90 via-[#1a1b26]/40 to-transparent pointer-events-none"></div>
 
-            <h1 className="text-2xl sm:text-4xl font-extrabold text-zinc-900 dark:text-zinc-100 tracking-tight leading-snug text-balance">
-              {series.title}
-            </h1>
-
-            <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed max-w-2xl text-pretty">
-              {series.description}
-            </p>
-          </div>
-
-          {/* Action Row & Progress Bar */}
-          <div className="space-y-4 pt-4 border-t border-zinc-100 dark:border-zinc-800/80">
-            {/* Progress bar */}
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between text-xs font-semibold text-zinc-600 dark:text-zinc-400">
-                <span>Tiến độ học tập: {completedCount}/{totalCount} mục</span>
-                <span className="text-blue-600 dark:text-blue-400 font-mono">{progressPercent}%</span>
+              <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm bg-[#1a1b26]/90 border border-[#292e42] text-[#c0caf5] text-[11px] font-bold">
+                <span className={`w-1.5 h-1.5 rounded-full ${series.status === 'completed' ? 'bg-[#9ece6a]' : 'bg-[#e0af68] animate-pulse'}`}></span>
+                <span>[{statusLabel}]</span>
               </div>
-              <div className="w-full h-2 rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
-                <div
-                  className="h-full bg-gradient-to-r from-blue-600 to-indigo-500 rounded-full transition-all duration-500"
-                  style={{ width: `${progressPercent}%` }}
-                ></div>
+
+              <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[#c0caf5] text-[11px] gap-2 flex-wrap">
+                <span className="px-2.5 py-1 rounded-sm bg-[#1a1b26]/90 border border-[#292e42]">
+                  {series.total_posts || 0} bài • {series.total_videos || 0} video
+                </span>
+                <span className="px-2.5 py-1 rounded-sm bg-[#1a1b26]/90 border border-[#292e42]">
+                  ~{series.total_duration_minutes || 0} phút học
+                </span>
               </div>
             </div>
+          )}
 
-            <div className="flex items-center gap-3 flex-wrap">
-              {nextIncompleteItem && (
-                <Link
-                  to={getStepLink(nextIncompleteItem)}
-                  className="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md transition-all hover:scale-105 inline-flex items-center gap-2"
-                >
-                  <PlayCircle className="w-4 h-4" />
-                  <span>
-                    {completedCount > 0
-                      ? `Tiếp tục học: Bước ${nextIncompleteItem.position}`
-                      : 'Bắt đầu học ngay'}
+          <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-6">
+            <div className="space-y-4">
+              <div className="flex items-center justify-between gap-2 flex-wrap text-xs">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="px-2 py-0.5 rounded-sm bg-blue-50 dark:bg-[#7aa2f7]/15 text-blue-700 dark:text-[#7aa2f7] font-bold border border-blue-300 dark:border-[#7aa2f7]/40">
+                    [Lộ trình học tổng hợp]
                   </span>
-                </Link>
-              )}
+                  <span className="px-2 py-0.5 rounded-sm bg-zinc-100 dark:bg-[#1a1b26] text-zinc-700 dark:text-[#e0af68] font-medium border border-zinc-300 dark:border-[#292e42]">
+                    [Cấp độ: {levelLabel}]
+                  </span>
+                </div>
 
-              <button
-                type="button"
-                onClick={handleShare}
-                className="px-4 py-3 rounded-xl border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 font-semibold text-xs transition inline-flex items-center gap-2"
-              >
-                <Share2 className="w-4 h-4" />
-                <span>{copied ? 'Đã sao chép link!' : 'Chia sẻ lộ trình'}</span>
-              </button>
+                <CopyForLLMButton
+                  getMarkdown={async () => {
+                    const postsInSeries = series.posts || [];
+                    const fullPosts = await Promise.all(
+                      postsInSeries.map(async (p) => {
+                        if (p.content) return p;
+                        try {
+                          const res = await api.get(`/posts/${p.slug}`);
+                          return res?.data || res || p;
+                        } catch {
+                          return p;
+                        }
+                      })
+                    );
+
+                    const header = [
+                      `# Series: ${series.title}`,
+                      '',
+                      `> **URL:** ${window.location.href}`,
+                      `> **Level:** ${levelLabel}`,
+                      series.description ? `> **Description:** ${series.description}` : null,
+                      `> **Total Articles:** ${fullPosts.length}`,
+                      '',
+                      '---',
+                      ''
+                    ].filter((line) => line !== null).join('\n');
+
+                    const body = fullPosts.map((p, idx) => [
+                      `## ${idx + 1}. ${p.title}`,
+                      `> Link: ${window.location.origin}/blog/${p.slug}`,
+                      '',
+                      p.content || p.excerpt || ''
+                    ].join('\n')).join('\n\n---\n\n');
+
+                    return `${header}\n${body}`;
+                  }}
+                />
+              </div>
+
+              <h1 className="text-2xl sm:text-4xl font-extrabold text-zinc-900 dark:text-[#c0caf5] tracking-tight leading-snug text-balance">
+                {series.title}
+              </h1>
+
+              <p className="text-xs sm:text-sm text-zinc-600 dark:text-[#828bb8] leading-relaxed max-w-2xl text-pretty">
+                {series.description}
+              </p>
+            </div>
+
+            {/* Action Row & Progress Bar */}
+            <div className="space-y-4 pt-4 border-t border-dashed border-zinc-300 dark:border-[#292e42]">
+              {/* Terminal Progress bar */}
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between text-xs font-semibold text-zinc-600 dark:text-[#828bb8]">
+                  <span>Tiến độ học tập: {completedCount}/{totalCount} mục</span>
+                  <span className="text-blue-600 dark:text-[#7aa2f7] font-bold">[{progressPercent}%]</span>
+                </div>
+                <div className="w-full h-2.5 rounded-sm bg-zinc-100 dark:bg-[#1a1b26] border border-zinc-300 dark:border-[#292e42] overflow-hidden p-0.5">
+                  <div
+                    className="h-full bg-blue-600 dark:bg-[#9ece6a] rounded-sm transition-all duration-300"
+                    style={{ width: `${progressPercent}%` }}
+                  ></div>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3 flex-wrap">
+                {nextIncompleteItem && (
+                  <Link
+                    to={getStepLink(nextIncompleteItem)}
+                    className="px-5 py-2.5 rounded bg-blue-600 hover:bg-blue-700 dark:bg-[#7aa2f7] dark:hover:bg-[#7aa2f7]/90 text-white dark:text-[#1a1b26] font-bold text-xs transition-colors inline-flex items-center gap-2"
+                  >
+                    <PlayCircle className="w-4 h-4" />
+                    <span>
+                      {completedCount > 0
+                        ? `Tiếp tục học: Bước ${nextIncompleteItem.position}`
+                        : 'Bắt đầu học ngay'}
+                    </span>
+                  </Link>
+                )}
+
+                <button
+                  type="button"
+                  onClick={handleShare}
+                  className="px-4 py-2.5 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] hover:border-blue-600 dark:hover:border-[#7aa2f7] text-zinc-700 dark:text-[#c0caf5] font-semibold text-xs transition-colors inline-flex items-center gap-2"
+                >
+                  <Share2 className="w-3.5 h-3.5" />
+                  <span>{copied ? 'Đã sao chép link!' : 'Chia sẻ lộ trình'}</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -327,18 +341,18 @@ export default function SeriesDetail() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Column: Timeline Roadmap (8 Cols) */}
         <div className="lg:col-span-8 space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-            <h2 className="text-xl font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-              <BookOpen className="w-5 h-5 text-blue-600 dark:text-blue-400" />
-              <span>Dòng thời gian học tập</span>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 border-b border-zinc-300 dark:border-[#292e42] pb-3">
+            <h2 className="text-lg font-bold text-zinc-900 dark:text-[#c0caf5] flex items-center gap-2">
+              <BookOpen className="w-4 h-4 text-blue-600 dark:text-[#7aa2f7]" />
+              <span>$ cat ./roadmap.timeline</span>
             </h2>
-            <span className="text-xs text-zinc-500 font-medium">
-              Bấm vào số tròn để đánh dấu đã hoàn thành
+            <span className="text-[11px] text-zinc-500 dark:text-[#828bb8] font-medium">
+              Bấm vào số bước để đánh dấu đã hoàn thành
             </span>
           </div>
 
           {/* Timeline Container */}
-          <div className="relative pl-6 sm:pl-8 space-y-6 before:absolute before:left-3 sm:before:left-4 before:top-4 before:bottom-4 before:w-0.5 before:bg-zinc-200 dark:before:bg-zinc-800">
+          <div className="relative pl-6 sm:pl-8 space-y-5 before:absolute before:left-3 sm:before:left-4 before:top-4 before:bottom-4 before:w-px before:bg-zinc-300 dark:before:bg-[#292e42]">
             {visibleItems.map((item, idx) => {
               const isCompleted = completedItemIds.includes(item.id);
               const isPost = item.item_type === 'post';
@@ -363,18 +377,18 @@ export default function SeriesDetail() {
                     <button
                       type="button"
                       onClick={(e) => toggleItemComplete(e, item)}
-                      className={`absolute -left-6 sm:-left-8 top-5 w-6 h-6 sm:w-8 sm:h-8 rounded-full flex items-center justify-center font-bold text-xs transition-all z-10 ${
+                      className={`absolute -left-6 sm:-left-8 top-5 w-6 h-6 sm:w-8 sm:h-8 rounded flex items-center justify-center font-bold text-xs transition-colors z-10 border ${
                         isCompleted
-                          ? 'bg-emerald-500 text-white ring-4 ring-emerald-500/20 shadow-md'
-                          : 'bg-white dark:bg-zinc-900 text-blue-600 dark:text-blue-400 border-2 border-blue-600 dark:border-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 ring-4 ring-white dark:ring-zinc-950'
+                          ? 'bg-emerald-600 dark:bg-[#9ece6a] text-white dark:text-[#1a1b26] border-emerald-600 dark:border-[#9ece6a]'
+                          : 'bg-white dark:bg-[#1a1b26] text-blue-600 dark:text-[#7aa2f7] border-blue-600 dark:border-[#7aa2f7] hover:bg-blue-50 dark:hover:bg-[#24283b]'
                       }`}
                       title={isCompleted ? 'Đánh dấu chưa học' : 'Đánh dấu đã hoàn thành'}
                     >
                       {isCompleted ? <Check className="w-4 h-4 stroke-[3]" /> : idx + 1}
                     </button>
                   ) : (
-                    <div className="absolute -left-6 sm:-left-8 top-5 w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-500 border border-zinc-300 dark:border-zinc-700 flex items-center justify-center text-xs font-bold ring-4 ring-white dark:ring-zinc-950 z-10 shadow-sm">
-                      <span className="text-[11px] font-mono">{idx + 1}</span>
+                    <div className="absolute -left-6 sm:-left-8 top-5 w-6 h-6 sm:w-8 sm:h-8 rounded bg-zinc-100 dark:bg-[#1e202f] text-zinc-500 dark:text-[#828bb8] border border-zinc-300 dark:border-[#292e42] flex items-center justify-center text-xs font-bold z-10">
+                      <span className="text-[11px]">{idx + 1}</span>
                     </div>
                   )}
 
@@ -382,80 +396,82 @@ export default function SeriesDetail() {
                   {linkUrl ? (
                     <Link
                       to={linkUrl}
-                      className={`block p-5 sm:p-6 rounded-2xl bg-white dark:bg-zinc-900 border transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5 ${
+                      className={`block p-5 rounded bg-white dark:bg-[#24283b] border transition-colors ${
                         isCompleted
-                          ? 'border-emerald-500/40 bg-emerald-50/5 dark:bg-emerald-950/10'
-                          : 'border-zinc-200 dark:border-zinc-800 hover:border-blue-500/60'
+                          ? 'border-emerald-600/60 dark:border-[#9ece6a]/60 bg-emerald-50/30 dark:bg-[#9ece6a]/5'
+                          : 'border-zinc-300 dark:border-[#292e42] hover:border-blue-600 dark:hover:border-[#7aa2f7]'
                       }`}
                     >
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-zinc-100 dark:border-zinc-800/60">
-                        <div className="flex items-center gap-2 text-xs font-semibold">
-                          <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold ${
-                            isPost ? 'bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400' : 'bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400'
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-dashed border-zinc-300 dark:border-[#292e42]">
+                        <div className="flex items-center gap-2 text-xs font-semibold flex-wrap">
+                          <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-sm text-[11px] font-bold border ${
+                            isPost
+                              ? 'bg-blue-50 dark:bg-[#7aa2f7]/15 text-blue-700 dark:text-[#7aa2f7] border-blue-300 dark:border-[#7aa2f7]/40'
+                              : 'bg-rose-50 dark:bg-[#f7768e]/15 text-rose-700 dark:text-[#f7768e] border-rose-300 dark:border-[#f7768e]/40'
                           }`}>
                             {isPost ? <FileText className="w-3 h-3" /> : <VideoIcon className="w-3 h-3" />}
-                            <span>Bước {idx + 1} • {isPost ? 'Bài viết' : 'Video thực hành'}</span>
+                            <span>[Bước {idx + 1} • {isPost ? 'Bài viết' : 'Video thực hành'}]</span>
                           </span>
 
                           {item.section_title && (
-                            <span className="text-zinc-400 truncate max-w-xs">
+                            <span className="text-zinc-500 dark:text-[#828bb8] truncate max-w-xs">
                               / {item.section_title}
                             </span>
                           )}
 
-                          <span className="flex items-center gap-1 text-zinc-500 dark:text-zinc-400 font-normal">
+                          <span className="flex items-center gap-1 text-zinc-500 dark:text-[#828bb8] font-normal">
                             <Clock className="w-3.5 h-3.5" />
                             {displayDuration || 'N/A'}
                           </span>
                         </div>
 
                         {isCompleted && (
-                          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
+                          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 dark:text-[#9ece6a]">
                             <CheckCircle2 className="w-3.5 h-3.5" />
-                            <span>Đã học</span>
+                            <span>[Đã học]</span>
                           </span>
                         )}
                       </div>
 
-                      <h3 className="font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors text-base sm:text-lg mt-3 leading-snug">
+                      <h3 className="font-bold text-zinc-900 dark:text-[#c0caf5] group-hover:text-blue-600 dark:group-hover:text-[#7aa2f7] transition-colors text-base mt-3 leading-snug">
                         {displayTitle}
                       </h3>
 
                       {item.note && (
-                        <p className="text-sm text-zinc-600 dark:text-zinc-400 line-clamp-2 mt-2 leading-relaxed">
+                        <p className="text-xs sm:text-sm text-zinc-600 dark:text-[#828bb8] line-clamp-2 mt-2 leading-relaxed">
                           {item.note}
                         </p>
                       )}
 
-                      <div className="pt-3 mt-3 flex items-center justify-between text-xs font-semibold text-blue-600 dark:text-blue-400">
-                        <span>{isPost ? 'Đọc bài viết' : 'Xem video'}</span>
-                        <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                      <div className="pt-3 mt-3 flex items-center justify-between text-xs font-bold text-blue-600 dark:text-[#7aa2f7]">
+                        <span>$ {isPost ? 'Đọc bài viết' : 'Xem video'}</span>
+                        <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                       </div>
                     </Link>
                   ) : (
                     /* Placeholder Card */
-                    <div className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-dashed border-zinc-300 dark:border-zinc-700 shadow-sm transition hover:border-zinc-400">
-                      <div className="flex items-center justify-between text-xs pb-2 border-b border-zinc-100 dark:border-zinc-800">
-                        <div className="flex items-center gap-2 font-semibold text-zinc-700 dark:text-zinc-300">
-                          <Lock className="w-3.5 h-3.5 text-amber-500" />
+                    <div className="p-5 rounded bg-white dark:bg-[#24283b] border border-dashed border-zinc-300 dark:border-[#292e42] transition-colors hover:border-amber-500 dark:hover:border-[#e0af68]">
+                      <div className="flex items-center justify-between text-xs pb-2 border-b border-dashed border-zinc-300 dark:border-[#292e42] gap-2 flex-wrap">
+                        <div className="flex items-center gap-2 font-semibold text-zinc-700 dark:text-[#c0caf5]">
+                          <Lock className="w-3.5 h-3.5 text-amber-600 dark:text-[#e0af68]" />
                           <span>Bước {idx + 1}: {item.section_title || 'Kế hoạch học tập'}</span>
                         </div>
-                        <span className="px-2.5 py-1 rounded-md bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 text-xs font-bold tracking-wide">
-                          Sắp ra mắt
+                        <span className="px-2 py-0.5 rounded-sm bg-amber-50 dark:bg-[#e0af68]/15 text-amber-700 dark:text-[#e0af68] border border-amber-300 dark:border-[#e0af68]/40 text-[11px] font-bold">
+                          [Sắp ra mắt]
                         </span>
                       </div>
 
-                      <h3 className="font-bold text-zinc-800 dark:text-zinc-200 text-base mt-2.5">
+                      <h3 className="font-bold text-zinc-800 dark:text-[#c0caf5] text-sm sm:text-base mt-2.5">
                         {item.title}
                       </h3>
 
                       {item.note && (
-                        <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1.5 leading-relaxed">
+                        <p className="text-xs sm:text-sm text-zinc-600 dark:text-[#828bb8] mt-1.5 leading-relaxed">
                           {item.note}
                         </p>
                       )}
 
-                      <div className="pt-3 mt-3 flex items-center gap-1.5 text-xs text-zinc-500 font-mono">
+                      <div className="pt-3 mt-3 flex items-center gap-1.5 text-xs text-zinc-500 dark:text-[#828bb8]">
                         <Clock className="w-3.5 h-3.5" />
                         <span>Dự kiến: {item.duration || '5 phút'}</span>
                       </div>
@@ -469,61 +485,67 @@ export default function SeriesDetail() {
 
         {/* Right Column: Roadmap Highlights & Author Card (4 Cols) */}
         <div className="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
-          <div className="p-6 rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm space-y-4">
-            <h3 className="text-xs font-bold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider">
-              Thông tin lộ trình
-            </h3>
+          <div className="rounded overflow-hidden bg-white dark:bg-[#24283b] border border-zinc-300 dark:border-[#292e42]">
+            <div className="px-4 py-2 bg-zinc-100 dark:bg-[#1e202f] border-b border-zinc-300 dark:border-[#292e42]">
+              <h3 className="text-xs font-bold text-zinc-900 dark:text-[#c0caf5] uppercase tracking-wider">
+                Thông tin lộ trình
+              </h3>
+            </div>
 
-            <div className="space-y-3 text-xs">
-              <div className="flex items-center justify-between py-2 border-b border-zinc-100 dark:border-zinc-800/60">
-                <span className="text-zinc-500">Tổng số bước</span>
-                <span className="font-bold text-zinc-900 dark:text-zinc-100">{totalCount} mục</span>
+            <div className="p-5 space-y-2.5 text-xs">
+              <div className="flex items-center justify-between py-2 border-b border-dashed border-zinc-200 dark:border-[#292e42]">
+                <span className="text-zinc-500 dark:text-[#828bb8]">Tổng số bước</span>
+                <span className="font-bold text-zinc-900 dark:text-[#c0caf5]">{totalCount} mục</span>
               </div>
-              <div className="flex items-center justify-between py-2 border-b border-zinc-100 dark:border-zinc-800/60">
-                <span className="text-zinc-500">Bài viết hướng dẫn</span>
-                <span className="font-bold text-blue-600 dark:text-blue-400">{series.total_posts || 0} bài</span>
+              <div className="flex items-center justify-between py-2 border-b border-dashed border-zinc-200 dark:border-[#292e42]">
+                <span className="text-zinc-500 dark:text-[#828bb8]">Bài viết hướng dẫn</span>
+                <span className="font-bold text-blue-600 dark:text-[#7aa2f7]">{series.total_posts || 0} bài</span>
               </div>
-              <div className="flex items-center justify-between py-2 border-b border-zinc-100 dark:border-zinc-800/60">
-                <span className="text-zinc-500">Video thực hành</span>
-                <span className="font-bold text-rose-600 dark:text-rose-400">{series.total_videos || 0} video</span>
+              <div className="flex items-center justify-between py-2 border-b border-dashed border-zinc-200 dark:border-[#292e42]">
+                <span className="text-zinc-500 dark:text-[#828bb8]">Video thực hành</span>
+                <span className="font-bold text-rose-600 dark:text-[#f7768e]">{series.total_videos || 0} video</span>
               </div>
-              <div className="flex items-center justify-between py-2 border-b border-zinc-100 dark:border-zinc-800/60">
-                <span className="text-zinc-500">Mục chuẩn bị</span>
-                <span className="font-bold text-amber-600 dark:text-amber-400">{series.total_placeholders || 0} mục</span>
+              <div className="flex items-center justify-between py-2">
+                <span className="text-zinc-500 dark:text-[#828bb8]">Mục chuẩn bị</span>
+                <span className="font-bold text-amber-700 dark:text-[#e0af68]">{series.total_placeholders || 0} mục</span>
               </div>
             </div>
           </div>
 
-          <div className="p-6 rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm space-y-4">
-            <h3 className="text-xs font-bold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider">
-              Tác giả biên soạn
-            </h3>
-
-            <div className="flex items-center gap-3">
-              {profile?.avatar_url ? (
-                <img
-                  src={profile.avatar_url}
-                  alt={profile.full_name || 'Tác giả'}
-                  className="w-12 h-12 rounded-2xl object-cover border border-zinc-200 dark:border-zinc-700 shadow-sm shrink-0"
-                />
-              ) : (
-                <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-500 text-white flex items-center justify-center font-bold text-lg shadow-md shrink-0">
-                  {profile?.full_name?.charAt(0) || 'K'}
-                </div>
-              )}
-              <div>
-                <h4 className="font-bold text-zinc-900 dark:text-zinc-100 text-sm">
-                  {profile?.full_name || 'Đỗ Trí Kiên'}
-                </h4>
-                <p className="text-xs text-zinc-500">
-                  {profile?.headline || 'DevOps & Full-Stack Engineer'}
-                </p>
-              </div>
+          <div className="rounded overflow-hidden bg-white dark:bg-[#24283b] border border-zinc-300 dark:border-[#292e42]">
+            <div className="px-4 py-2 bg-zinc-100 dark:bg-[#1e202f] border-b border-zinc-300 dark:border-[#292e42]">
+              <h3 className="text-xs font-bold text-zinc-900 dark:text-[#c0caf5] uppercase tracking-wider">
+                Tác giả biên soạn
+              </h3>
             </div>
 
-            <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
-              {profile?.bio || 'Các bài viết được đúc kết từ kinh nghiệm thực chiến phát triển ứng dụng Production, containerization và kiến trúc bảo mật.'}
-            </p>
+            <div className="p-5 space-y-4">
+              <div className="flex items-center gap-3">
+                {profile?.avatar_url ? (
+                  <img
+                    src={profile.avatar_url}
+                    alt={profile.full_name || 'Tác giả'}
+                    className="w-12 h-12 rounded object-cover border border-zinc-300 dark:border-[#292e42] shrink-0"
+                  />
+                ) : (
+                  <div className="w-12 h-12 rounded bg-blue-600 dark:bg-[#7aa2f7] text-white dark:text-[#1a1b26] flex items-center justify-center font-bold text-lg shrink-0">
+                    {profile?.full_name?.charAt(0) || 'K'}
+                  </div>
+                )}
+                <div>
+                  <h4 className="font-bold text-zinc-900 dark:text-[#c0caf5] text-sm">
+                    {profile?.full_name || 'Đỗ Trí Kiên'}
+                  </h4>
+                  <p className="text-xs text-zinc-500 dark:text-[#828bb8]">
+                    {profile?.headline || 'DevOps & Full-Stack Engineer'}
+                  </p>
+                </div>
+              </div>
+
+              <p className="text-xs text-zinc-600 dark:text-[#828bb8] leading-relaxed">
+                {profile?.bio || 'Các bài viết được đúc kết từ kinh nghiệm thực chiến phát triển ứng dụng Production, containerization và kiến trúc bảo mật.'}
+              </p>
+            </div>
           </div>
         </div>
       </div>

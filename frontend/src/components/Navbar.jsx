@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { 
-  Sun, Moon, Search, Globe, User, LogOut, Bookmark, 
-  ShieldCheck, Menu, X, Settings, Bell, Check, Trash2, 
-  ExternalLink, Mail, AlertTriangle, Info, Sparkles, Inbox 
+import {
+  Sun, Moon, Search, Globe, User, LogOut, Bookmark,
+  ShieldCheck, Menu, X, Settings, Bell, Check, Trash2,
+  ExternalLink, Mail, AlertTriangle, Info, Sparkles, Inbox
 } from 'lucide-react';
 import { useApp } from '../contexts/AppContext';
 import { notificationService } from '../services/notificationService';
@@ -21,12 +21,12 @@ export default function Navbar() {
   const location = useLocation();
 
   const navLinks = [
-    { name: t('nav.home'), path: '/' },
-    { name: t('nav.blog'), path: '/blog' },
-    { name: t('nav.series'), path: '/series' },
-    { name: t('nav.certificates'), path: '/certificates' },
-    { name: t('nav.videos'), path: '/videos' },
-    { name: t('nav.albums'), path: '/album' },
+    { name: t('nav.home'), cmd: '~/', path: '/' },
+    { name: t('nav.blog'), cmd: 'posts/', path: '/blog' },
+    { name: t('nav.series'), cmd: 'series/', path: '/series' },
+    { name: t('nav.certificates'), cmd: 'certs/', path: '/certificates' },
+    { name: t('nav.videos'), cmd: 'videos/', path: '/videos' },
+    { name: t('nav.albums'), cmd: 'albums/', path: '/album' },
   ];
 
   // Tải danh sách thông báo khi người dùng đã đăng nhập
@@ -47,7 +47,6 @@ export default function Navbar() {
   useEffect(() => {
     if (user) {
       fetchNotifications();
-      // Polling nhẹ mỗi 45 giây để cập nhật thông báo mới
       const interval = setInterval(fetchNotifications, 45000);
       return () => clearInterval(interval);
     } else {
@@ -134,19 +133,21 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="sticky top-0 z-40 w-full border-b border-zinc-200/80 dark:border-zinc-800/80 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md transition-colors">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-        {/* Brand Logo */}
-        <Link to="/" className="flex items-center gap-2.5 font-bold text-xl tracking-tight text-zinc-900 dark:text-zinc-100 group">
+    <nav className="sticky top-0 z-40 w-full border-b border-zinc-300 dark:border-[#292e42] bg-zinc-100/95 dark:bg-[#24283b]/95 backdrop-blur-sm transition-colors font-mono">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-2">
+        {/* Brand Logo & Terminal Prompt */}
+        <Link to="/" className="flex items-center gap-2 font-bold text-sm sm:text-base tracking-tight text-zinc-900 dark:text-[#c0caf5] group shrink-0">
           <img
             src="/Logo_AllinOneBlog.png"
             alt="AllInOneBlog Logo"
-            className="h-8 w-8 object-contain rounded-lg shadow-sm group-hover:scale-105 transition-transform"
+            className="h-7 w-7 object-contain rounded border border-zinc-300 dark:border-[#292e42]"
           />
-          <span className="hidden sm:inline">AllInOne<span className="text-blue-600 dark:text-blue-400">Blog</span></span>
+          <span className="hidden sm:inline text-emerald-700 dark:text-[#9ece6a]">dtkien5@arch</span>
+          <span className="hidden sm:inline text-zinc-400 dark:text-[#828bb8]">:</span>
+          <span className="hidden lg:inline text-blue-700 dark:text-[#7aa2f7]">~$</span>
         </Link>
 
-        {/* Desktop Nav Links */}
+        {/* Desktop Nav Links (File-system path style) */}
         <div className="hidden md:flex items-center gap-1">
           {navLinks.map((link) => {
             const isActive = location.pathname === link.path || (link.path !== '/' && location.pathname.startsWith(link.path));
@@ -154,29 +155,30 @@ export default function Navbar() {
               <Link
                 key={link.path}
                 to={link.path}
-                className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
+                title={link.name}
+                className={`px-2.5 py-1 rounded text-xs font-medium transition-colors border ${
                   isActive
-                    ? 'text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40'
-                    : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800/50'
+                    ? 'border-blue-600 dark:border-[#7aa2f7] bg-blue-600 text-white dark:bg-[#7aa2f7] dark:text-[#1a1b26] font-bold'
+                    : 'border-transparent text-zinc-700 dark:text-[#c0caf5] hover:border-zinc-300 dark:hover:border-[#292e42] hover:bg-white dark:hover:bg-[#1a1b26]'
                 }`}
               >
-                {link.name}
+                {link.cmd}
               </Link>
             );
           })}
         </div>
 
         {/* Right Tools: Spotlight, Language, Theme, User Auth */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
           {/* Spotlight Search Button */}
           <button
             onClick={() => setIsSpotlightOpen(true)}
-            className="flex items-center gap-2 px-3 py-1.5 text-xs text-zinc-500 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 rounded-lg transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-2.5 py-1 text-xs text-zinc-600 dark:text-[#828bb8] bg-white dark:bg-[#1a1b26] hover:border-blue-500 dark:hover:border-[#7aa2f7] border border-zinc-300 dark:border-[#292e42] rounded transition-colors cursor-pointer"
             title={t('nav.search')}
           >
-            <Search className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">{lang === 'en' ? 'Search' : 'Tìm kiếm'}</span>
-            <kbd className="hidden sm:inline px-1 py-0.5 text-[10px] bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded font-mono">
+            <Search className="w-3.5 h-3.5 text-blue-600 dark:text-[#7aa2f7]" />
+            <span className="hidden sm:inline">/ {lang === 'en' ? 'search' : 'tìm'}</span>
+            <kbd className="hidden sm:inline px-1 py-0.2 text-[10px] bg-zinc-100 dark:bg-[#24283b] border border-zinc-300 dark:border-[#292e42] rounded font-mono text-amber-700 dark:text-[#e0af68]">
               ⌘K
             </kbd>
           </button>
@@ -184,20 +186,20 @@ export default function Navbar() {
           {/* Language Switcher (VI / EN) */}
           <button
             onClick={() => changeLanguage(lang === 'vi' ? 'en' : 'vi')}
-            className="p-2 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors flex items-center gap-1 text-xs font-semibold"
+            className="px-2 py-1 text-zinc-700 dark:text-[#c0caf5] hover:border-blue-500 dark:hover:border-[#7aa2f7] bg-white dark:bg-[#1a1b26] border border-zinc-300 dark:border-[#292e42] rounded transition-colors flex items-center gap-1 text-xs font-semibold"
             title="Đổi ngôn ngữ"
           >
-            <Globe className="w-4 h-4" />
+            <Globe className="w-3.5 h-3.5 text-blue-600 dark:text-[#7aa2f7]" />
             <span>{lang.toUpperCase()}</span>
           </button>
 
           {/* Theme Toggle (Dark / Light) */}
           <button
             onClick={toggleTheme}
-            className="p-2 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
-            title={theme === 'dark' ? 'Chuyển sang giao diện Sáng' : 'Chuyển sang giao diện Tối'}
+            className="p-1.5 text-amber-700 dark:text-[#e0af68] hover:border-amber-500 dark:hover:border-[#e0af68] bg-white dark:bg-[#1a1b26] border border-zinc-300 dark:border-[#292e42] rounded transition-colors"
+            title={theme === 'dark' ? 'Paper Terminal (Light)' : 'Tokyo Night (Dark)'}
           >
-            {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            {theme === 'dark' ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
           </button>
 
           {/* Notification Bell Dropdown (Chỉ hiện khi đã đăng nhập) */}
@@ -206,12 +208,12 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setIsNotifOpen(!isNotifOpen)}
-                className="relative p-2 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors focus:outline-none"
+                className="relative p-1.5 text-zinc-700 dark:text-[#c0caf5] bg-white dark:bg-[#1a1b26] border border-zinc-300 dark:border-[#292e42] hover:border-blue-500 dark:hover:border-[#7aa2f7] rounded transition-colors focus:outline-none"
                 title="Thông báo"
               >
-                <Bell className="w-4 h-4" />
+                <Bell className="w-3.5 h-3.5" />
                 {unreadCount > 0 && (
-                  <span className="absolute top-1 right-1 min-w-[16px] h-4 px-1 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center shadow-sm animate-pulse">
+                  <span className="absolute -top-1.5 -right-1.5 min-w-[16px] h-4 px-1 rounded-full bg-rose-600 dark:bg-[#f7768e] text-white dark:text-[#1a1b26] text-[10px] font-bold flex items-center justify-center">
                     {unreadCount > 99 ? '99+' : unreadCount}
                   </span>
                 )}
@@ -219,15 +221,15 @@ export default function Navbar() {
 
               {/* Notification Dropdown Panel */}
               {isNotifOpen && (
-                <div className="absolute right-0 mt-2.5 w-80 sm:w-96 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl shadow-2xl overflow-hidden z-50 animate-scale-up text-xs">
+                <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white dark:bg-[#24283b] border border-zinc-300 dark:border-[#7aa2f7]/60 rounded shadow-2xl overflow-hidden z-50 text-xs">
                   {/* Panel Header */}
-                  <div className="p-3.5 px-4 border-b border-zinc-100 dark:border-zinc-800 flex items-center justify-between bg-zinc-50/60 dark:bg-zinc-900/60">
+                  <div className="p-3 px-4 border-b border-zinc-200 dark:border-[#292e42] flex items-center justify-between bg-zinc-100 dark:bg-[#1e202f]">
                     <div className="flex items-center gap-2">
-                      <Bell className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
-                      <span className="font-bold text-zinc-900 dark:text-zinc-100 text-sm">Thông Báo</span>
+                      <Bell className="w-3.5 h-3.5 text-blue-600 dark:text-[#7aa2f7]" />
+                      <span className="font-bold text-zinc-900 dark:text-[#c0caf5]">$ tail -f notifications</span>
                       {unreadCount > 0 && (
-                        <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-400">
-                          {unreadCount} mới
+                        <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-700 dark:bg-[#f7768e]/20 dark:text-[#f7768e]">
+                          [{unreadCount} mới]
                         </span>
                       )}
                     </div>
@@ -236,7 +238,7 @@ export default function Navbar() {
                       <button
                         type="button"
                         onClick={handleMarkAllNotifsRead}
-                        className="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1"
+                        className="text-[11px] font-semibold text-blue-600 dark:text-[#7aa2f7] hover:underline flex items-center gap-1"
                       >
                         <Check className="w-3 h-3" />
                         <span>Đọc tất cả</span>
@@ -245,12 +247,12 @@ export default function Navbar() {
                   </div>
 
                   {/* Notification List */}
-                  <div className="max-h-80 overflow-y-auto divide-y divide-zinc-100 dark:divide-zinc-800/80">
+                  <div className="max-h-80 overflow-y-auto divide-y divide-zinc-200 dark:divide-[#292e42]">
                     {notifications.length === 0 ? (
-                      <div className="p-8 text-center text-zinc-400 space-y-1">
-                        <Bell className="w-8 h-8 mx-auto stroke-1 text-zinc-300 dark:text-zinc-700 mb-1" />
-                        <p className="font-medium">Chưa có thông báo nào.</p>
-                        <p className="text-[11px] text-zinc-500">Các hoạt động và tin nhắn mới sẽ hiển thị tại đây.</p>
+                      <div className="p-8 text-center text-zinc-400 dark:text-[#828bb8] space-y-1">
+                        <Bell className="w-7 h-7 mx-auto stroke-1 opacity-60 mb-1" />
+                        <p className="font-medium">[empty] Chưa có thông báo nào.</p>
+                        <p className="text-[11px]">Các hoạt động và tin nhắn mới sẽ hiển thị tại đây.</p>
                       </div>
                     ) : (
                       notifications.map((n) => {
@@ -262,21 +264,20 @@ export default function Navbar() {
                           <div
                             key={n.id}
                             onClick={(e) => handleMarkNotifRead(n.id, n.link, e)}
-                            className={`p-3.5 px-4 flex items-start justify-between gap-3 cursor-pointer transition group hover:bg-zinc-50 dark:hover:bg-zinc-800/40 ${
-                              !n.is_read ? 'bg-indigo-50/30 dark:bg-indigo-950/20' : ''
+                            className={`p-3 px-4 flex items-start justify-between gap-3 cursor-pointer transition group hover:bg-zinc-50 dark:hover:bg-[#1a1b26] ${
+                              !n.is_read ? 'bg-blue-50/40 dark:bg-[#7aa2f7]/10' : ''
                             }`}
                           >
                             <div className="flex items-start gap-2.5 min-w-0 flex-1">
-                              {/* Type Icon */}
                               <div
-                                className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 mt-0.5 ${
+                                className={`w-6 h-6 rounded border flex items-center justify-center shrink-0 mt-0.5 ${
                                   isContact
-                                    ? 'bg-blue-500/10 text-blue-500'
+                                    ? 'border-blue-500/40 text-blue-600 dark:text-[#7aa2f7]'
                                     : isSecurity
-                                    ? 'bg-rose-500/10 text-rose-500'
+                                    ? 'border-rose-500/40 text-rose-600 dark:text-[#f7768e]'
                                     : isSystem
-                                    ? 'bg-purple-500/10 text-purple-500'
-                                    : 'bg-indigo-500/10 text-indigo-500'
+                                    ? 'border-purple-500/40 text-purple-600 dark:text-[#bb9af7]'
+                                    : 'border-emerald-500/40 text-emerald-600 dark:text-[#9ece6a]'
                                 }`}
                               >
                                 {isContact && <Mail className="w-3.5 h-3.5" />}
@@ -288,16 +289,16 @@ export default function Navbar() {
                               <div className="min-w-0 flex-1">
                                 <div className="flex items-center gap-1.5 mb-0.5">
                                   {!n.is_read && (
-                                    <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" />
+                                    <span className="w-1.5 h-1.5 rounded-full bg-rose-500 dark:bg-[#f7768e] shrink-0" />
                                   )}
-                                  <h4 className="font-bold text-zinc-900 dark:text-zinc-100 truncate">
+                                  <h4 className="font-bold text-zinc-900 dark:text-[#c0caf5] truncate">
                                     {n.title}
                                   </h4>
                                 </div>
-                                <p className="text-zinc-600 dark:text-zinc-400 text-[11px] line-clamp-2 leading-relaxed">
+                                <p className="text-zinc-600 dark:text-[#828bb8] text-[11px] line-clamp-2 leading-relaxed">
                                   {n.message}
                                 </p>
-                                <span className="text-[10px] text-zinc-400 mt-1 block font-mono">
+                                <span className="text-[10px] text-zinc-400 dark:text-[#828bb8] mt-1 block font-mono">
                                   {n.created_at
                                     ? new Date(n.created_at).toLocaleString('vi-VN', {
                                         hour: '2-digit',
@@ -310,11 +311,10 @@ export default function Navbar() {
                               </div>
                             </div>
 
-                            {/* Action to delete */}
                             <button
                               type="button"
                               onClick={(e) => handleDeleteNotif(n.id, e)}
-                              className="opacity-0 group-hover:opacity-100 p-1 text-zinc-400 hover:text-rose-500 transition rounded"
+                              className="opacity-0 group-hover:opacity-100 p-1 text-zinc-400 hover:text-rose-500 dark:hover:text-[#f7768e] transition rounded"
                               title="Xóa thông báo"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
@@ -325,15 +325,14 @@ export default function Navbar() {
                     )}
                   </div>
 
-                  {/* Panel Footer (Xem thêm nếu là Admin) */}
                   {user.role === 'admin' && (
-                    <div className="p-2.5 border-t border-zinc-100 dark:border-zinc-800 text-center bg-zinc-50/50 dark:bg-zinc-900/50">
+                    <div className="p-2.5 border-t border-zinc-200 dark:border-[#292e42] text-center bg-zinc-50 dark:bg-[#1e202f]">
                       <Link
                         to="/admin?tab=messages"
                         onClick={() => setIsNotifOpen(false)}
-                        className="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center gap-1"
+                        className="text-[11px] font-semibold text-blue-600 dark:text-[#7aa2f7] hover:underline inline-flex items-center gap-1"
                       >
-                        <span>Quản lý tin nhắn liên hệ</span>
+                        <span>cd /admin?tab=messages (Quản lý tin nhắn)</span>
                         <ExternalLink className="w-3 h-3" />
                       </Link>
                     </div>
@@ -349,49 +348,50 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
-                className="flex items-center gap-2 p-0.5 rounded-full hover:ring-2 hover:ring-indigo-500/40 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                className="flex items-center gap-1.5 px-2 py-1 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] hover:border-blue-500 dark:hover:border-[#7aa2f7] transition-all focus:outline-none text-xs"
                 title={user.username}
               >
                 {user.avatar_url ? (
                   <img
                     src={user.avatar_url}
                     alt={user.username}
-                    className="w-8 h-8 rounded-full object-cover border border-zinc-200 dark:border-zinc-700 shadow-sm"
+                    className="w-5 h-5 rounded-full object-cover border border-zinc-300 dark:border-[#292e42]"
                   />
                 ) : (
-                  <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-600 to-purple-600 text-white flex items-center justify-center font-bold text-xs uppercase shadow-sm">
+                  <div className="w-5 h-5 rounded bg-blue-600 dark:bg-[#7aa2f7] text-white dark:text-[#1a1b26] flex items-center justify-center font-bold text-[10px] uppercase">
                     {user.username.charAt(0)}
                   </div>
                 )}
+                <span className="hidden lg:inline font-semibold text-zinc-800 dark:text-[#c0caf5]">@{user.username}</span>
               </button>
 
               {/* User Dropdown */}
               {isUserMenuOpen && (
-                <div className="absolute right-0 mt-2.5 w-56 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-2xl py-2 z-50 animate-fade-in text-sm">
-                  <div className="px-4 py-2.5 border-b border-zinc-100 dark:border-zinc-800 flex items-center gap-3">
+                <div className="absolute right-0 mt-2 w-60 bg-white dark:bg-[#24283b] border border-zinc-300 dark:border-[#7aa2f7]/60 rounded shadow-2xl py-1.5 z-50 text-xs">
+                  <div className="px-3.5 py-2.5 border-b border-zinc-200 dark:border-[#292e42] flex items-center gap-2.5 bg-zinc-50 dark:bg-[#1e202f]">
                     {user.avatar_url ? (
                       <img
                         src={user.avatar_url}
                         alt={user.username}
-                        className="w-9 h-9 rounded-full object-cover border border-zinc-200 dark:border-zinc-700 shadow-sm shrink-0"
+                        className="w-8 h-8 rounded object-cover border border-zinc-300 dark:border-[#292e42] shrink-0"
                       />
                     ) : (
-                      <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-indigo-600 to-purple-600 text-white flex items-center justify-center font-bold text-xs uppercase shadow-sm shrink-0">
+                      <div className="w-8 h-8 rounded bg-blue-600 dark:bg-[#7aa2f7] text-white dark:text-[#1a1b26] flex items-center justify-center font-bold text-xs uppercase shrink-0">
                         {user.username.charAt(0)}
                       </div>
                     )}
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-1">
-                        <p className="font-bold text-zinc-900 dark:text-zinc-100 truncate text-xs">{user.username}</p>
+                        <p className="font-bold text-zinc-900 dark:text-[#c0caf5] truncate">@{user.username}</p>
                         <span className={`text-[9px] font-mono uppercase px-1.5 py-0.5 rounded font-bold shrink-0 ${
                           user.role === 'admin'
-                            ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400'
-                            : 'bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400'
+                            ? 'bg-emerald-100 text-emerald-700 dark:bg-[#9ece6a]/20 dark:text-[#9ece6a]'
+                            : 'bg-zinc-200 text-zinc-700 dark:bg-[#292e42] dark:text-[#828bb8]'
                         }`}>
-                          {user.role}
+                          [{user.role}]
                         </span>
                       </div>
-                      <p className="text-[11px] text-zinc-500 dark:text-zinc-400 truncate mt-0.5">{user.email}</p>
+                      <p className="text-[11px] text-zinc-500 dark:text-[#828bb8] truncate mt-0.5">{user.email}</p>
                     </div>
                   </div>
 
@@ -399,66 +399,66 @@ export default function Navbar() {
                     <Link
                       to="/inbox"
                       onClick={() => setIsUserMenuOpen(false)}
-                      className={`flex items-center gap-2.5 px-3 py-2 rounded-xl transition ${
+                      className={`flex items-center gap-2 px-2.5 py-1.5 rounded transition ${
                         location.pathname === '/inbox' || location.pathname === '/messages'
-                          ? 'bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 font-semibold'
-                          : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/60'
+                          ? 'bg-blue-600 text-white dark:bg-[#7aa2f7] dark:text-[#1a1b26] font-bold'
+                          : 'text-zinc-700 dark:text-[#c0caf5] hover:bg-zinc-100 dark:hover:bg-[#1a1b26]'
                       }`}
                     >
-                      <Inbox className="w-4 h-4 text-blue-500" />
-                      <span>Hộp thư liên hệ</span>
+                      <Inbox className="w-3.5 h-3.5" />
+                      <span>~/inbox/ (Hộp thư)</span>
                     </Link>
 
                     <Link
                       to="/my-library"
                       onClick={() => setIsUserMenuOpen(false)}
-                      className={`flex items-center gap-2.5 px-3 py-2 rounded-xl transition ${
+                      className={`flex items-center gap-2 px-2.5 py-1.5 rounded transition ${
                         location.pathname === '/library' || location.pathname === '/my-library'
-                          ? 'bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 font-semibold'
-                          : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/60'
+                          ? 'bg-blue-600 text-white dark:bg-[#7aa2f7] dark:text-[#1a1b26] font-bold'
+                          : 'text-zinc-700 dark:text-[#c0caf5] hover:bg-zinc-100 dark:hover:bg-[#1a1b26]'
                       }`}
                     >
-                      <Bookmark className="w-4 h-4 text-indigo-500" />
-                      <span>{t('nav.library')}</span>
+                      <Bookmark className="w-3.5 h-3.5" />
+                      <span>~/library/ ({t('nav.library')})</span>
                     </Link>
 
                     <Link
                       to="/settings"
                       onClick={() => setIsUserMenuOpen(false)}
-                      className={`flex items-center gap-2.5 px-3 py-2 rounded-xl transition ${
+                      className={`flex items-center gap-2 px-2.5 py-1.5 rounded transition ${
                         location.pathname.startsWith('/settings')
-                          ? 'bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 font-semibold'
-                          : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/60'
+                          ? 'bg-blue-600 text-white dark:bg-[#7aa2f7] dark:text-[#1a1b26] font-bold'
+                          : 'text-zinc-700 dark:text-[#c0caf5] hover:bg-zinc-100 dark:hover:bg-[#1a1b26]'
                       }`}
                     >
-                      <Settings className="w-4 h-4 text-zinc-500" />
-                      <span>{t('nav.settings') || 'Cài đặt'}</span>
+                      <Settings className="w-3.5 h-3.5" />
+                      <span>~/.config ({t('nav.settings') || 'Cài đặt'})</span>
                     </Link>
 
                     {user.role === 'admin' && (
                       <Link
                         to="/admin"
                         onClick={() => setIsUserMenuOpen(false)}
-                        className={`flex items-center gap-2.5 px-3 py-2 rounded-xl transition ${
+                        className={`flex items-center gap-2 px-2.5 py-1.5 rounded transition ${
                           location.pathname.startsWith('/admin')
-                            ? 'bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 font-semibold'
-                            : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/60'
+                            ? 'bg-emerald-600 text-white dark:bg-[#9ece6a] dark:text-[#1a1b26] font-bold'
+                            : 'text-emerald-700 dark:text-[#9ece6a] hover:bg-zinc-100 dark:hover:bg-[#1a1b26]'
                         }`}
                       >
-                        <ShieldCheck className="w-4 h-4 text-emerald-500" />
-                        <span>{t('nav.admin')}</span>
+                        <ShieldCheck className="w-3.5 h-3.5" />
+                        <span>/admin ({t('nav.admin')})</span>
                       </Link>
                     )}
                   </div>
 
-                  <div className="pt-1.5 border-t border-zinc-100 dark:border-zinc-800 p-1.5">
+                  <div className="pt-1 border-t border-zinc-200 dark:border-[#292e42] p-1.5">
                     <button
                       type="button"
                       onClick={handleLogout}
-                      className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/20 text-left font-medium transition text-xs sm:text-sm"
+                      className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded text-rose-600 dark:text-[#f7768e] hover:bg-rose-50 dark:hover:bg-[#f7768e]/10 text-left font-medium transition"
                     >
-                      <LogOut className="w-4 h-4" />
-                      <span>{t('nav.logout')}</span>
+                      <LogOut className="w-3.5 h-3.5" />
+                      <span>exit ({t('nav.logout')})</span>
                     </button>
                   </div>
                 </div>
@@ -467,43 +467,46 @@ export default function Navbar() {
           ) : (
             <Link
               to="/login"
-              className="flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-sm transition-colors"
+              className="flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold text-white bg-blue-600 dark:bg-[#7aa2f7] dark:text-[#1a1b26] hover:opacity-90 rounded transition-colors"
             >
               <User className="w-3.5 h-3.5" />
-              <span>{t('nav.login')}</span>
+              <span>ssh {t('nav.login')}</span>
             </Link>
           )}
 
           {/* Mobile Menu Toggle */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden p-2 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-lg"
+            className="md:hidden p-1.5 text-zinc-700 dark:text-[#c0caf5] border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] rounded"
+            aria-label="Toggle Menu"
           >
-            {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {isMobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
         </div>
       </div>
 
       {/* Mobile Drawer */}
       {isMobileMenuOpen && (
-        <div className="md:hidden border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 px-4 py-3 space-y-1">
+        <div className="md:hidden border-t border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] px-4 py-3 space-y-1">
           {navLinks.map((link) => (
             <Link
               key={link.path}
               to={link.path}
               onClick={() => setIsMobileMenuOpen(false)}
-              className="block px-3 py-2 rounded-lg text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900"
+              className="flex items-center justify-between px-3 py-2 rounded text-xs font-medium text-zinc-800 dark:text-[#c0caf5] hover:bg-zinc-100 dark:hover:bg-[#24283b] border border-transparent hover:border-zinc-300 dark:hover:border-[#292e42]"
             >
-              {link.name}
+              <span className="text-blue-600 dark:text-[#7aa2f7] font-bold">{link.cmd}</span>
+              <span className="text-zinc-500 dark:text-[#828bb8]">{link.name}</span>
             </Link>
           ))}
           {user && (
             <Link
               to="/my-library"
               onClick={() => setIsMobileMenuOpen(false)}
-              className="block px-3 py-2 rounded-lg text-sm font-medium text-blue-600 dark:text-blue-400 hover:bg-zinc-100 dark:hover:bg-zinc-900"
+              className="flex items-center justify-between px-3 py-2 rounded text-xs font-medium text-blue-600 dark:text-[#7aa2f7] hover:bg-zinc-100 dark:hover:bg-[#24283b]"
             >
-              {t('nav.library')}
+              <span>~/library/</span>
+              <span>{t('nav.library')}</span>
             </Link>
           )}
         </div>

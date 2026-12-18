@@ -281,36 +281,37 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
   };
 
   return (
-    <div className="space-y-4 animate-fade-in">
+    <div className="space-y-4 font-mono animate-fade-in">
       {/* Header & Controls Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-zinc-200 dark:border-zinc-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-zinc-300 dark:border-[#292e42]">
         <div>
-          <h2 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
+          <h2 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-[#c0caf5] flex items-center gap-2">
+            <span className="text-emerald-700 dark:text-[#9ece6a]">$</span>
             <span>{t('admin.all_posts')}</span>
-            <span className="text-xs px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 font-semibold">
-              {filteredPosts.length}
+            <span className="text-xs px-2 py-0.5 rounded-sm border border-zinc-300 dark:border-[#292e42] bg-zinc-100 dark:bg-[#1e202f] text-zinc-700 dark:text-[#7aa2f7] font-bold">
+              [{filteredPosts.length}]
             </span>
           </h2>
-          <p className="text-xs text-zinc-500 mt-0.5">
-            Nhấp trực tiếp vào bài viết để mở popup xem chi tiết & chỉnh sửa.
+          <p className="text-xs text-zinc-500 dark:text-[#828bb8] mt-0.5">
+            // Nhấp trực tiếp vào bài viết để mở popup xem chi tiết & chỉnh sửa.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           {/* Search Input */}
           <div className="relative">
-            <Search className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-zinc-400 dark:text-[#828bb8] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Tìm kiếm bài viết, slug..."
-              className="text-xs pl-8 pr-7 py-1.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 w-48 sm:w-60"
+              className="text-xs pl-8 pr-7 py-1.5 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7] w-48 sm:w-60"
             />
             {searchTerm && (
               <button
                 onClick={() => setSearchTerm('')}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 dark:text-[#828bb8] hover:text-zinc-700 dark:hover:text-[#c0caf5]"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -321,7 +322,7 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
           <select
             value={visibilityFilter}
             onChange={(e) => setVisibilityFilter(e.target.value)}
-            className="text-xs px-2.5 py-1.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 font-medium"
+            className="text-xs px-2.5 py-1.5 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-800 dark:text-[#c0caf5] font-medium focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
           >
             <option value="all">Tất cả quyền</option>
             <option value="public">🌐 Public</option>
@@ -335,7 +336,7 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="text-xs px-2.5 py-1.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 font-medium"
+            className="text-xs px-2.5 py-1.5 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-800 dark:text-[#c0caf5] font-medium focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
           >
             <option value="all">Tất cả trạng thái</option>
             <option value="published">Đã công khai</option>
@@ -345,7 +346,7 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
           {/* Create Button */}
           <button
             onClick={handleOpenCreateModal}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-blue-600 hover:bg-blue-700 dark:bg-[#7aa2f7] dark:hover:bg-[#7aa2f7]/90 text-white dark:text-[#1a1b26] text-xs font-bold transition-colors"
           >
             <Plus className="w-4 h-4" />
             <span>Tạo bài mới</span>
@@ -354,10 +355,15 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
       </div>
 
       {/* Posts Full-Width List */}
-      <div className="border border-zinc-200 dark:border-zinc-800 rounded-2xl bg-white dark:bg-zinc-900 overflow-hidden shadow-sm divide-y divide-zinc-100 dark:divide-zinc-800">
+      <div className="border border-zinc-300 dark:border-[#292e42] rounded bg-white dark:bg-[#24283b] overflow-hidden divide-y divide-zinc-200 dark:divide-[#292e42]">
+        <div className="px-4 py-2 bg-zinc-100 dark:bg-[#1e202f] text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-[#828bb8] flex items-center justify-between">
+          <span>$ ls -la posts/</span>
+          <span>[{filteredPosts.length} records]</span>
+        </div>
+
         {filteredPosts.length === 0 ? (
-          <div className="p-12 text-center text-zinc-400">
-            <p className="text-sm font-medium">Không tìm thấy bài viết nào phù hợp.</p>
+          <div className="p-12 text-center text-zinc-500 dark:text-[#828bb8]">
+            <p className="text-xs font-medium">[empty] Không tìm thấy bài viết nào phù hợp.</p>
           </div>
         ) : (
           paginatedPosts.map((post) => {
@@ -366,25 +372,25 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
               <div
                 key={post.id}
                 onClick={() => handleOpenEditModal(post)}
-                className="p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 hover:bg-zinc-50 dark:hover:bg-zinc-800/40 cursor-pointer transition group"
+                className="p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 hover:bg-zinc-50 dark:hover:bg-[#1e202f]/70 cursor-pointer transition-colors group"
               >
                 <div className="flex items-center gap-3.5 min-w-0 flex-1">
                   {/* Thumbnail */}
-                  <div className="w-16 h-12 rounded-xl overflow-hidden bg-zinc-100 dark:bg-zinc-800 shrink-0 border border-zinc-200 dark:border-zinc-700 flex items-center justify-center">
+                  <div className="w-16 h-12 rounded overflow-hidden bg-zinc-100 dark:bg-[#1a1b26] shrink-0 border border-zinc-300 dark:border-[#292e42] flex items-center justify-center">
                     {post.cover_image || post.thumbnail ? (
                       <img src={post.cover_image || post.thumbnail} alt="" className="w-full h-full object-cover" />
                     ) : (
-                      <ImageIcon className="w-5 h-5 text-zinc-400" />
+                      <ImageIcon className="w-5 h-5 text-zinc-400 dark:text-[#828bb8]" />
                     )}
                   </div>
 
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2 mb-1 flex-wrap">
+                    <div className="flex items-center gap-1.5 mb-1 flex-wrap">
                       <span
-                        className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
+                        className={`px-2 py-0.5 rounded-sm text-[10px] font-bold uppercase border ${
                           post.status === 'published'
-                            ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-400'
-                            : 'bg-amber-100 text-amber-800 dark:bg-amber-950/40 dark:text-amber-400'
+                            ? 'bg-emerald-50 text-emerald-700 border-emerald-300 dark:bg-[#9ece6a]/15 dark:text-[#9ece6a] dark:border-[#9ece6a]/40'
+                            : 'bg-amber-50 text-amber-800 border-amber-300 dark:bg-[#e0af68]/15 dark:text-[#e0af68] dark:border-[#e0af68]/40'
                         }`}
                       >
                         {post.status === 'published' ? t('admin.published') : t('admin.draft')}
@@ -392,50 +398,50 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
 
                       {/* Visibility Badges */}
                       {post.visibility === 'public' && (
-                        <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-blue-100 text-blue-800 dark:bg-blue-950/40 dark:text-blue-400 flex items-center gap-1">
+                        <span className="px-2 py-0.5 rounded-sm text-[10px] font-semibold bg-blue-50 text-blue-700 border border-blue-300 dark:bg-[#7aa2f7]/15 dark:text-[#7aa2f7] dark:border-[#7aa2f7]/40 flex items-center gap-1">
                           <Globe className="w-3 h-3" /> Public
                         </span>
                       )}
                       {post.visibility === 'logged_in' && (
-                        <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-purple-100 text-purple-800 dark:bg-purple-950/40 dark:text-purple-400 flex items-center gap-1">
+                        <span className="px-2 py-0.5 rounded-sm text-[10px] font-semibold bg-purple-50 text-purple-700 border border-purple-300 dark:bg-[#bb9af7]/15 dark:text-[#bb9af7] dark:border-[#bb9af7]/40 flex items-center gap-1">
                           <Lock className="w-3 h-3" /> Thành viên
                         </span>
                       )}
                       {post.visibility === 'role' && (
-                        <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950/40 dark:text-amber-400 flex items-center gap-1">
+                        <span className="px-2 py-0.5 rounded-sm text-[10px] font-semibold bg-amber-50 text-amber-800 border border-amber-300 dark:bg-[#e0af68]/15 dark:text-[#e0af68] dark:border-[#e0af68]/40 flex items-center gap-1">
                           <Users className="w-3 h-3" /> Vai trò {post.allowed_roles?.length ? `(${post.allowed_roles.join(', ')})` : ''}
                         </span>
                       )}
                       {post.visibility === 'custom' && (
-                        <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-rose-100 text-rose-800 dark:bg-rose-950/40 dark:text-rose-400 flex items-center gap-1">
+                        <span className="px-2 py-0.5 rounded-sm text-[10px] font-semibold bg-rose-50 text-rose-700 border border-rose-300 dark:bg-[#f7768e]/15 dark:text-[#f7768e] dark:border-[#f7768e]/40 flex items-center gap-1">
                           <UserCheck className="w-3 h-3" /> Whitelist ({post.allowed_user_ids?.length || post.allowed_users?.length || 0})
                         </span>
                       )}
                       {post.visibility === 'unlisted' && (
-                        <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-zinc-200 text-zinc-800 dark:bg-zinc-800 dark:text-zinc-300 flex items-center gap-1">
+                        <span className="px-2 py-0.5 rounded-sm text-[10px] font-semibold bg-zinc-100 text-zinc-700 border border-zinc-300 dark:bg-[#1a1b26] dark:text-[#828bb8] dark:border-[#292e42] flex items-center gap-1">
                           🔗 Unlisted
                         </span>
                       )}
                       {post.excluded_users?.length > 0 && (
-                        <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-orange-100 text-orange-800 dark:bg-orange-950/40 dark:text-orange-400 flex items-center gap-1">
+                        <span className="px-2 py-0.5 rounded-sm text-[10px] font-semibold bg-rose-50 text-rose-700 border border-rose-300 dark:bg-[#f7768e]/15 dark:text-[#f7768e] dark:border-[#f7768e]/40 flex items-center gap-1">
                           <UserX className="w-3 h-3" /> Exclude ({post.excluded_users.length})
                         </span>
                       )}
 
                       {seriesInfo && (
-                        <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-indigo-50 text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/40 flex items-center gap-1 truncate max-w-[150px]">
+                        <span className="px-2 py-0.5 rounded-sm text-[10px] font-medium bg-blue-50 text-blue-700 dark:bg-[#7aa2f7]/15 dark:text-[#7aa2f7] border border-blue-300 dark:border-[#7aa2f7]/40 flex items-center gap-1 truncate max-w-[150px]">
                           <Layers className="w-2.5 h-2.5" />
                           <span className="truncate">{seriesInfo.title}</span>
                         </span>
                       )}
 
-                      <span className="text-[10px] uppercase font-bold text-zinc-400">{post.language || post.lang}</span>
+                      <span className="text-[10px] uppercase font-bold text-zinc-500 dark:text-[#828bb8]">[{post.language || post.lang}]</span>
                     </div>
 
-                    <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 truncate group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition">
+                    <h3 className="text-sm font-bold text-zinc-900 dark:text-[#c0caf5] truncate group-hover:text-blue-600 dark:group-hover:text-[#7aa2f7] transition-colors">
                       {post.title}
                     </h3>
-                    <p className="text-xs text-zinc-400 mt-0.5">
+                    <p className="text-xs text-zinc-500 dark:text-[#828bb8] mt-0.5">
                       /{post.slug} • {post.views || 0} views • {post.reading_time || 1} min read
                     </p>
                   </div>
@@ -447,7 +453,7 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                     <button
                       onClick={(e) => handleGeneratePreview(post.slug, e)}
                       title="Generate Preview Token"
-                      className="p-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-300 text-xs flex items-center gap-1"
+                      className="p-1.5 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] hover:border-blue-600 dark:hover:border-[#7aa2f7] text-zinc-700 dark:text-[#c0caf5] text-xs flex items-center gap-1 transition-colors"
                     >
                       <Eye className="w-3.5 h-3.5" />
                       <span className="hidden md:inline">{t('admin.preview')}</span>
@@ -455,14 +461,14 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                   )}
                   <button
                     onClick={() => handleOpenEditModal(post)}
-                    className="px-3 py-1.5 rounded-lg text-xs font-semibold text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 transition flex items-center gap-1"
+                    className="px-2.5 py-1.5 rounded text-xs font-semibold text-blue-600 dark:text-[#7aa2f7] hover:bg-blue-50 dark:hover:bg-[#7aa2f7]/15 border border-blue-300 dark:border-[#7aa2f7]/40 transition-colors flex items-center gap-1"
                   >
                     <Edit3 className="w-3.5 h-3.5" />
                     <span>Sửa</span>
                   </button>
                   <button
                     onClick={(e) => handleDeletePost(post.id, e)}
-                    className="p-1.5 rounded-lg border border-red-200 dark:border-red-900/50 hover:bg-red-50 dark:hover:bg-red-950/20 text-red-600"
+                    className="p-1.5 rounded border border-red-300 dark:border-[#f7768e]/40 hover:bg-red-50 dark:hover:bg-[#f7768e]/15 text-red-600 dark:text-[#f7768e] transition-colors"
                     title="Xóa bài viết"
                   >
                     <Trash2 className="w-4 h-4" />
@@ -487,37 +493,37 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
 
       {/* POPUP MODAL FOR CREATE / EDIT POST */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-sm animate-fade-in">
-          <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden animate-scale-up">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/75 animate-fade-in">
+          <div className="bg-white dark:bg-[#24283b] border border-zinc-300 dark:border-[#7aa2f7]/60 rounded w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden animate-scale-up font-mono">
             {/* Modal Header */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-200 dark:border-zinc-800">
+            <div className="flex items-center justify-between px-5 py-3.5 border-b border-zinc-300 dark:border-[#292e42] bg-zinc-100 dark:bg-[#1e202f]">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+                <div className="w-8 h-8 rounded border border-blue-300 dark:border-[#7aa2f7]/40 bg-blue-50 dark:bg-[#7aa2f7]/15 flex items-center justify-center text-blue-600 dark:text-[#7aa2f7]">
                   <Edit3 className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-zinc-900 dark:text-zinc-100">
+                  <h3 className="text-sm sm:text-base font-bold text-zinc-900 dark:text-[#c0caf5]">
                     {editingPostId ? 'Chỉnh Sửa Bài Viết' : 'Tạo Bài Viết Mới'}
                   </h3>
-                  <p className="text-xs text-zinc-400">
-                    {editingPostId ? `Đang chỉnh sửa bài ID #${editingPostId}` : 'Nhập thông tin bài viết và phân quyền'}
+                  <p className="text-[11px] text-zinc-500 dark:text-[#828bb8]">
+                    {editingPostId ? `$ edit post --id=${editingPostId}` : '$ new post --init'}
                   </p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="p-1.5 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800 transition"
+                className="p-1.5 text-zinc-500 dark:text-[#828bb8] hover:text-zinc-900 dark:hover:text-[#c0caf5] rounded border border-transparent hover:border-zinc-300 dark:hover:border-[#292e42] hover:bg-white dark:hover:bg-[#1a1b26] transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {/* Modal Body Form */}
-            <form onSubmit={handleSavePost} className="flex-1 overflow-y-auto p-6 space-y-4">
+            <form onSubmit={handleSavePost} className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1">
+                  <label className="block text-xs font-semibold text-zinc-700 dark:text-[#828bb8] mb-1">
                     {t('admin.title')} *
                   </label>
                   <input
@@ -525,19 +531,19 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                     required
                     value={newPost.title}
                     onChange={(e) => setNewPost({ ...newPost, title: e.target.value })}
-                    className="w-full text-xs p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className="w-full text-xs p-2.5 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                     placeholder="Tiêu đề bài viết..."
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1">
+                  <label className="block text-xs font-semibold text-zinc-700 dark:text-[#828bb8] mb-1">
                     {t('admin.slug')}
                   </label>
                   <input
                     type="text"
                     value={newPost.slug}
                     onChange={(e) => setNewPost({ ...newPost, slug: e.target.value })}
-                    className="w-full text-xs p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 font-mono"
+                    className="w-full text-xs p-2.5 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7] font-mono"
                     placeholder="tu-dong-sinh-neu-bo-trong"
                   />
                 </div>
@@ -545,39 +551,39 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1">
+                  <label className="block text-xs font-semibold text-zinc-700 dark:text-[#828bb8] mb-1">
                     {t('admin.language')}
                   </label>
                   <select
                     value={newPost.language}
                     onChange={(e) => setNewPost({ ...newPost, language: e.target.value })}
-                    className="w-full text-xs p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 font-medium"
+                    className="w-full text-xs p-2.5 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] font-medium focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                   >
                     <option value="vi">Tiếng Việt</option>
                     <option value="en">English</option>
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1">
+                  <label className="block text-xs font-semibold text-zinc-700 dark:text-[#828bb8] mb-1">
                     {t('admin.status')}
                   </label>
                   <select
                     value={newPost.status}
                     onChange={(e) => setNewPost({ ...newPost, status: e.target.value })}
-                    className="w-full text-xs p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 font-medium"
+                    className="w-full text-xs p-2.5 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] font-medium focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                   >
                     <option value="draft">{t('admin.draft')}</option>
                     <option value="published">{t('admin.published')}</option>
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1">
+                  <label className="block text-xs font-semibold text-zinc-700 dark:text-[#828bb8] mb-1">
                     Tác giả
                   </label>
                   <select
                     value={newPost.author_id || ''}
                     onChange={(e) => setNewPost({ ...newPost, author_id: e.target.value })}
-                    className="w-full text-xs p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 font-medium"
+                    className="w-full text-xs p-2.5 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] font-medium focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                   >
                     <option value="">Mặc định (Người tạo)</option>
                     {allUsersList.map((u) => (
@@ -588,7 +594,7 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                   </select>
                 </div>
                 <div className="col-span-2 sm:col-span-1">
-                  <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1">
+                  <label className="block text-xs font-semibold text-zinc-700 dark:text-[#828bb8] mb-1">
                     {t('admin.tags')}
                   </label>
                   <input
@@ -596,22 +602,22 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                     value={newPost.tags}
                     onChange={(e) => setNewPost({ ...newPost, tags: e.target.value })}
                     placeholder="react, python, security"
-                    className="w-full text-xs p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100"
+                    className="w-full text-xs p-2.5 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                   />
                 </div>
               </div>
 
               {editingPostId && (
-                <div className="p-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-950/60 space-y-2.5">
+                <div className="p-3 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1e202f] space-y-2.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                    <span className="text-xs font-bold text-zinc-800 dark:text-[#c0caf5]">
                       {t('admin.translationSection', 'Bản dịch (Translation)')}
                     </span>
                     <button
                       type="button"
                       onClick={handleCreateTranslation}
                       disabled={creatingTranslation}
-                      className="px-2.5 py-1 text-xs font-semibold rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white disabled:opacity-50 transition-colors"
+                      className="px-2.5 py-1 text-xs font-bold rounded bg-blue-600 hover:bg-blue-700 dark:bg-[#7aa2f7] dark:hover:bg-[#7aa2f7]/90 text-white dark:text-[#1a1b26] disabled:opacity-50 transition-colors"
                     >
                       {creatingTranslation
                         ? t('admin.creatingTranslation', 'Đang tạo...')
@@ -628,7 +634,7 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                     if (siblings.length > 0) {
                       return (
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                          <span className="text-[11px] text-zinc-500 dark:text-[#828bb8]">
                             {t('admin.linkedTranslations', 'Bản dịch liên kết:')}
                           </span>
                           {siblings.map((sib) => (
@@ -636,13 +642,13 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                               key={sib.id}
                               type="button"
                               onClick={() => handleOpenEditModal(sib)}
-                              className="inline-flex items-center gap-1.5 px-2 py-1 text-[11px] font-medium rounded-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-200 hover:border-indigo-500 transition-colors"
+                              className="inline-flex items-center gap-1.5 px-2 py-1 text-[11px] font-medium rounded bg-white dark:bg-[#1a1b26] border border-zinc-300 dark:border-[#292e42] text-zinc-800 dark:text-[#c0caf5] hover:border-blue-600 dark:hover:border-[#7aa2f7] transition-colors"
                             >
-                              <span className="uppercase font-bold text-indigo-600 dark:text-indigo-400">
+                              <span className="uppercase font-bold text-blue-600 dark:text-[#7aa2f7]">
                                 {sib.language || sib.lang || 'vi'}
                               </span>
                               <span className="truncate max-w-[180px]">{sib.title}</span>
-                              <span className="text-[10px] text-zinc-400">({sib.status})</span>
+                              <span className="text-[10px] text-zinc-400 dark:text-[#828bb8]">({sib.status})</span>
                             </button>
                           ))}
                         </div>
@@ -652,7 +658,7 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                   })()}
 
                   <div className="flex items-center gap-2">
-                    <label className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400 whitespace-nowrap">
+                    <label className="text-[11px] font-medium text-zinc-600 dark:text-[#828bb8] whitespace-nowrap">
                       {t('admin.translationGroupId', 'Translation Group ID')}:
                     </label>
                     <input
@@ -660,27 +666,27 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                       value={newPost.translation_group_id || ''}
                       onChange={(e) => setNewPost({ ...newPost, translation_group_id: e.target.value })}
                       placeholder={t('admin.translationGroupPlaceholder', 'Nhập ID nhóm bản dịch để liên kết...')}
-                      className="flex-1 text-xs px-2.5 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 font-mono"
+                      className="flex-1 text-xs px-2.5 py-1.5 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] font-mono focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                     />
                   </div>
                 </div>
               )}
 
               {/* Phân quyền truy cập (Visibility & Exclude) */}
-              <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-950/60 border border-zinc-200 dark:border-zinc-800 space-y-3">
+              <div className="p-4 rounded bg-zinc-50 dark:bg-[#1e202f] border border-zinc-300 dark:border-[#292e42] space-y-3">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-[11px] font-semibold text-zinc-600 dark:text-zinc-400 mb-1 flex items-center justify-between">
+                    <label className="block text-[11px] font-semibold text-zinc-700 dark:text-[#828bb8] mb-1 flex items-center justify-between">
                       <span className="flex items-center gap-1.5">
-                        <Lock className="w-3.5 h-3.5 text-indigo-500" />
+                        <Lock className="w-3.5 h-3.5 text-blue-600 dark:text-[#7aa2f7]" />
                         <span>Quyền truy cập (Post Visibility)</span>
                       </span>
-                      <span className="text-[10px] text-zinc-400 font-normal">Stealth Mode</span>
+                      <span className="text-[10px] text-zinc-400 dark:text-[#828bb8] font-normal">Stealth Mode</span>
                     </label>
                     <select
                       value={newPost.visibility}
                       onChange={(e) => setNewPost({ ...newPost, visibility: e.target.value })}
-                      className="w-full text-xs p-2 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 font-medium"
+                      className="w-full text-xs p-2 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] font-medium focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                     >
                       <option value="public">🌐 Công khai (Public - Mọi người)</option>
                       <option value="logged_in">🔒 Thành viên đăng nhập (Logged-in)</option>
@@ -691,15 +697,15 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-semibold text-zinc-600 dark:text-zinc-400 mb-1 flex items-center gap-1">
-                      <Layers className="w-3.5 h-3.5 text-indigo-600" />
+                    <label className="block text-[11px] font-semibold text-zinc-700 dark:text-[#828bb8] mb-1 flex items-center gap-1">
+                      <Layers className="w-3.5 h-3.5 text-blue-600 dark:text-[#7aa2f7]" />
                       <span>Gán vào Series (Lộ trình)</span>
                     </label>
                     <div className="grid grid-cols-3 gap-2">
                       <select
                         value={newPost.series_id || ''}
                         onChange={(e) => setNewPost({ ...newPost, series_id: e.target.value })}
-                        className="col-span-2 text-xs p-2 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 font-medium"
+                        className="col-span-2 text-xs p-2 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] font-medium focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                       >
                         <option value="">-- Không gán Series --</option>
                         {seriesList.map((s) => (
@@ -714,7 +720,7 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                         value={newPost.order_index}
                         onChange={(e) => setNewPost({ ...newPost, order_index: e.target.value })}
                         placeholder="Thứ tự #"
-                        className="text-xs p-2 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 font-mono font-bold text-center"
+                        className="text-xs p-2 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] font-mono font-bold text-center focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                       />
                     </div>
                   </div>
@@ -722,11 +728,11 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
 
                 {/* Role Checklist when visibility === 'role' */}
                 {newPost.visibility === 'role' && (
-                  <div className="pt-2 border-t border-zinc-200 dark:border-zinc-800 space-y-1.5">
-                    <span className="text-[11px] font-medium text-zinc-500">Chọn vai trò được phép đọc:</span>
+                  <div className="pt-2 border-t border-zinc-300 dark:border-[#292e42] space-y-1.5">
+                    <span className="text-[11px] font-medium text-zinc-500 dark:text-[#828bb8]">Chọn vai trò được phép đọc:</span>
                     <div className="flex gap-4">
                       {['admin', 'user'].map((r) => (
-                        <label key={r} className="inline-flex items-center gap-1.5 text-xs text-zinc-700 dark:text-zinc-300 cursor-pointer">
+                        <label key={r} className="inline-flex items-center gap-1.5 text-xs text-zinc-800 dark:text-[#c0caf5] cursor-pointer">
                           <input
                             type="checkbox"
                             checked={newPost.allowed_roles.includes(r)}
@@ -739,7 +745,7 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                                   : newPost.allowed_roles.filter((role) => role !== r)
                               });
                             }}
-                            className="rounded border-zinc-300 text-indigo-600 focus:ring-indigo-500"
+                            className="rounded-sm border-zinc-300 dark:border-[#292e42] text-blue-600 dark:accent-[#7aa2f7]"
                           />
                           <span className="capitalize">{r}</span>
                         </label>
@@ -750,15 +756,15 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
 
                 {/* Whitelist Users Picker when visibility === 'custom' */}
                 {newPost.visibility === 'custom' && (
-                  <div className="pt-2 border-t border-zinc-200 dark:border-zinc-800 space-y-2">
-                    <span className="text-[11px] font-medium text-zinc-500">Chọn người dùng (Whitelist cụ thể):</span>
+                  <div className="pt-2 border-t border-zinc-300 dark:border-[#292e42] space-y-2">
+                    <span className="text-[11px] font-medium text-zinc-500 dark:text-[#828bb8]">Chọn người dùng (Whitelist cụ thể):</span>
                     <div className="flex flex-wrap gap-1.5">
                       {newPost.allowed_user_ids.map((uid) => {
                         const u = allUsersList.find((usr) => usr.id === uid) || { id: uid, username: `ID #${uid}` };
                         return (
                           <span
                             key={uid}
-                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] bg-indigo-100 text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800"
+                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm text-[11px] bg-blue-50 text-blue-700 dark:bg-[#7aa2f7]/15 dark:text-[#7aa2f7] border border-blue-300 dark:border-[#7aa2f7]/40"
                           >
                             <span>{u.username}</span>
                             <button
@@ -769,7 +775,7 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                                   allowed_user_ids: newPost.allowed_user_ids.filter((id) => id !== uid)
                                 });
                               }}
-                              className="hover:text-red-500 font-bold ml-0.5"
+                              className="hover:text-red-600 dark:hover:text-[#f7768e] font-bold ml-0.5"
                             >
                               ×
                             </button>
@@ -777,7 +783,7 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                         );
                       })}
                       {newPost.allowed_user_ids.length === 0 && (
-                        <span className="text-[11px] text-amber-500 italic">Chưa chọn user nào.</span>
+                        <span className="text-[11px] text-amber-700 dark:text-[#e0af68] italic">Chưa chọn user nào.</span>
                       )}
                     </div>
                     <div className="space-y-1">
@@ -786,10 +792,10 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                         placeholder="Tìm username hoặc email..."
                         value={userSearchQuery}
                         onChange={(e) => setUserSearchQuery(e.target.value)}
-                        className="w-full text-xs p-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900"
+                        className="w-full text-xs p-1.5 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                       />
                       {userSearchQuery.trim() && (
-                        <div className="max-h-24 overflow-y-auto divide-y divide-zinc-100 dark:divide-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg bg-white dark:bg-zinc-900 text-xs">
+                        <div className="max-h-24 overflow-y-auto divide-y divide-zinc-200 dark:divide-[#292e42] border border-zinc-300 dark:border-[#292e42] rounded bg-white dark:bg-[#1a1b26] text-xs">
                           {allUsersList
                             .filter(
                               (u) =>
@@ -808,10 +814,10 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                                   });
                                   setUserSearchQuery('');
                                 }}
-                                className="p-1.5 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer flex items-center justify-between"
+                                className="p-1.5 hover:bg-zinc-100 dark:hover:bg-[#24283b] cursor-pointer flex items-center justify-between"
                               >
-                                <span className="font-medium text-zinc-800 dark:text-zinc-200">{u.username}</span>
-                                <span className="text-[10px] text-zinc-400">{u.email}</span>
+                                <span className="font-medium text-zinc-900 dark:text-[#c0caf5]">{u.username}</span>
+                                <span className="text-[10px] text-zinc-500 dark:text-[#828bb8]">{u.email}</span>
                               </div>
                             ))}
                         </div>
@@ -821,13 +827,13 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                 )}
 
                 {/* Exclude Users Picker */}
-                <div className="pt-2 border-t border-zinc-200 dark:border-zinc-800 space-y-2">
-                  <label className="block text-[11px] font-semibold text-rose-600 dark:text-rose-400 flex items-center justify-between">
+                <div className="pt-2 border-t border-zinc-300 dark:border-[#292e42] space-y-2">
+                  <label className="block text-[11px] font-semibold text-rose-700 dark:text-[#f7768e] flex items-center justify-between">
                     <span className="flex items-center gap-1.5">
                       <UserX className="w-3.5 h-3.5" />
                       <span>Loại trừ người dùng (Exclude Users)</span>
                     </span>
-                    <span className="text-[10px] text-zinc-400 font-normal">Chặn khách & User chỉ định</span>
+                    <span className="text-[10px] text-zinc-500 dark:text-[#828bb8] font-normal">Chặn khách & User chỉ định</span>
                   </label>
                   <div className="flex flex-wrap gap-1.5">
                     {newPost.excluded_user_ids.map((uid) => {
@@ -835,9 +841,9 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                       return (
                         <span
                           key={uid}
-                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300 border border-rose-200 dark:border-rose-800"
+                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm text-[11px] bg-rose-50 text-rose-700 dark:bg-[#f7768e]/15 dark:text-[#f7768e] border border-rose-300 dark:border-[#f7768e]/40"
                         >
-                          <UserX className="w-3 h-3 text-rose-500" />
+                          <UserX className="w-3 h-3 text-rose-600 dark:text-[#f7768e]" />
                           <span>{u.username}</span>
                           <button
                             type="button"
@@ -847,7 +853,7 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                                 excluded_user_ids: newPost.excluded_user_ids.filter((id) => id !== uid)
                               });
                             }}
-                            className="hover:text-red-600 font-bold ml-0.5"
+                            className="hover:text-red-700 dark:hover:text-white font-bold ml-0.5"
                           >
                             ×
                           </button>
@@ -855,9 +861,9 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                       );
                     })}
                     {newPost.excluded_user_ids.length === 0 ? (
-                      <span className="text-[10px] text-zinc-400 italic">Không có người dùng nào bị loại trừ.</span>
+                      <span className="text-[10px] text-zinc-500 dark:text-[#828bb8] italic">Không có người dùng nào bị loại trừ.</span>
                     ) : (
-                      <p className="w-full text-[10px] text-amber-500 italic mt-0.5">
+                      <p className="w-full text-[10px] text-amber-700 dark:text-[#e0af68] italic mt-0.5">
                         * Khách chưa có tài khoản và {newPost.excluded_user_ids.length} tài khoản trên sẽ không xem được bài viết này.
                       </p>
                     )}
@@ -868,10 +874,10 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                       placeholder="Thêm tài khoản cần loại trừ (username/email)..."
                       value={excludeSearchQuery}
                       onChange={(e) => setExcludeSearchQuery(e.target.value)}
-                      className="w-full text-xs p-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900"
+                      className="w-full text-xs p-1.5 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                     />
                     {excludeSearchQuery.trim() && (
-                      <div className="max-h-24 overflow-y-auto divide-y divide-zinc-100 dark:divide-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg bg-white dark:bg-zinc-900 text-xs">
+                      <div className="max-h-24 overflow-y-auto divide-y divide-zinc-200 dark:divide-[#292e42] border border-zinc-300 dark:border-[#292e42] rounded bg-white dark:bg-[#1a1b26] text-xs">
                         {allUsersList
                           .filter(
                             (u) =>
@@ -890,10 +896,10 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                                 });
                                 setExcludeSearchQuery('');
                               }}
-                              className="p-1.5 hover:bg-rose-50 dark:hover:bg-rose-950/30 cursor-pointer flex items-center justify-between text-rose-700 dark:text-rose-300"
+                              className="p-1.5 hover:bg-rose-50 dark:hover:bg-[#f7768e]/15 cursor-pointer flex items-center justify-between text-rose-700 dark:text-[#f7768e]"
                             >
                               <span className="font-medium">{u.username}</span>
-                              <span className="text-[10px] text-zinc-400">{u.email}</span>
+                              <span className="text-[10px] text-zinc-500 dark:text-[#828bb8]">{u.email}</span>
                             </div>
                           ))}
                       </div>
@@ -904,14 +910,14 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
 
               {/* Cover Image Upload */}
               <div>
-                <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1.5">
+                <label className="block text-xs font-semibold text-zinc-700 dark:text-[#828bb8] mb-1.5">
                   {t('admin.thumbnail')}
                 </label>
                 {newPost.thumbnail ? (
-                  <div className="relative rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 group h-36">
+                  <div className="relative rounded overflow-hidden border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] group h-36">
                     <img src={newPost.thumbnail} alt="Thumbnail" className="w-full h-full object-cover" />
-                    <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
-                      <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/90 hover:bg-white text-zinc-900 text-xs font-semibold cursor-pointer shadow transition">
+                    <div className="absolute inset-0 bg-black/65 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+                      <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-white hover:bg-zinc-100 text-zinc-900 text-xs font-semibold cursor-pointer border border-zinc-300 transition-colors">
                         <Upload className="w-3.5 h-3.5" />
                         <span>Đổi ảnh</span>
                         <input
@@ -925,7 +931,7 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                       <button
                         type="button"
                         onClick={() => setNewPost({ ...newPost, thumbnail: '' })}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-semibold shadow transition"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-red-600 hover:bg-red-700 text-white text-xs font-semibold transition-colors"
                       >
                         <X className="w-3.5 h-3.5" />
                         <span>Xóa</span>
@@ -934,21 +940,21 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                   </div>
                 ) : (
                   <label
-                    className={`flex flex-col items-center justify-center w-full h-24 border-2 border-dashed rounded-2xl cursor-pointer transition-all ${
+                    className={`flex flex-col items-center justify-center w-full h-24 border border-dashed rounded cursor-pointer transition-colors ${
                       uploadingThumbnail
-                        ? 'border-indigo-400 bg-indigo-50/20 cursor-wait'
-                        : 'border-zinc-300 dark:border-zinc-800 hover:border-indigo-500 bg-zinc-50/50 dark:bg-zinc-950/40'
+                        ? 'border-blue-500 dark:border-[#7aa2f7] bg-blue-50/30 dark:bg-[#7aa2f7]/10 cursor-wait'
+                        : 'border-zinc-300 dark:border-[#292e42] hover:border-blue-600 dark:hover:border-[#7aa2f7] bg-zinc-50 dark:bg-[#1a1b26]'
                     }`}
                   >
                     {uploadingThumbnail ? (
                       <div className="flex flex-col items-center gap-2">
-                        <Loader2 className="w-5 h-5 text-indigo-600 animate-spin" />
-                        <span className="text-xs text-zinc-500">Đang tải ảnh...</span>
+                        <Loader2 className="w-5 h-5 text-blue-600 dark:text-[#7aa2f7] animate-spin" />
+                        <span className="text-xs text-zinc-500 dark:text-[#828bb8]">Đang tải ảnh...</span>
                       </div>
                     ) : (
                       <div className="flex flex-col items-center justify-center p-3 text-center">
-                        <Upload className="w-4 h-4 text-zinc-400 mb-1" />
-                        <span className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">Tải ảnh bìa lên</span>
+                        <Upload className="w-4 h-4 text-zinc-400 dark:text-[#828bb8] mb-1" />
+                        <span className="text-xs font-semibold text-zinc-700 dark:text-[#c0caf5]">Tải ảnh bìa lên</span>
                       </div>
                     )}
                     <input
@@ -964,7 +970,7 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
 
               {/* Excerpt */}
               <div>
-                <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1">
+                <label className="block text-xs font-semibold text-zinc-700 dark:text-[#828bb8] mb-1">
                   {t('admin.excerpt')}
                 </label>
                 <textarea
@@ -972,13 +978,13 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                   value={newPost.excerpt}
                   onChange={(e) => setNewPost({ ...newPost, excerpt: e.target.value })}
                   placeholder="Mô tả tóm tắt nội dung bài viết..."
-                  className="w-full text-xs p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100"
+                  className="w-full text-xs p-2.5 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                 />
               </div>
 
               {/* Content Notion / Markdown Editor */}
               <div>
-                <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1.5">
+                <label className="block text-xs font-semibold text-zinc-700 dark:text-[#828bb8] mb-1.5">
                   {t('admin.content')} (Notion / Markdown) *
                 </label>
                 <NotionEditor
@@ -988,18 +994,18 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
               </div>
 
               {/* Modal Footer Controls */}
-              <div className="flex items-center justify-end gap-3 pt-3 border-t border-zinc-200 dark:border-zinc-800">
+              <div className="flex items-center justify-end gap-3 pt-3 border-t border-zinc-300 dark:border-[#292e42]">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 rounded-xl border border-zinc-200 dark:border-zinc-800 text-xs font-semibold hover:bg-zinc-100 dark:hover:bg-zinc-800 transition"
+                  className="px-4 py-2 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-700 dark:text-[#c0caf5] text-xs font-semibold hover:bg-zinc-100 dark:hover:bg-[#1e202f] transition-colors"
                 >
                   Hủy bỏ
                 </button>
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition disabled:opacity-50 flex items-center gap-1.5"
+                  className="px-5 py-2 rounded bg-blue-600 hover:bg-blue-700 dark:bg-[#7aa2f7] dark:hover:bg-[#7aa2f7]/90 text-white dark:text-[#1a1b26] text-xs font-bold transition-colors disabled:opacity-50 flex items-center gap-1.5"
                 >
                   {isSaving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                   <span>{editingPostId ? t('admin.btn_update') : t('admin.btn_save')}</span>

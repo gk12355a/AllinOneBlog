@@ -44,32 +44,43 @@ export default function TableOfContents({ content }) {
   if (headings.length === 0) return null;
 
   return (
-    <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200 dark:border-zinc-800 text-sm">
-      <div className="flex items-center gap-2 font-semibold text-zinc-900 dark:text-zinc-100 mb-3 text-xs uppercase tracking-wider">
-        <AlignLeft className="w-4 h-4 text-blue-500" />
-        <span>Trong trang này</span>
+    <div className="rounded bg-white dark:bg-[#24283b] border border-zinc-300 dark:border-[#292e42] overflow-hidden text-xs font-mono">
+      <div className="flex items-center justify-between gap-2 px-3.5 py-2.5 bg-zinc-100 dark:bg-[#1e202f] border-b border-zinc-300 dark:border-[#292e42] font-bold text-zinc-900 dark:text-[#c0caf5] uppercase tracking-wider">
+        <span className="flex items-center gap-2">
+          <AlignLeft className="w-3.5 h-3.5 text-blue-600 dark:text-[#7aa2f7] shrink-0" />
+          <span>Trong trang này</span>
+        </span>
+        <span className="text-[10px] font-normal text-zinc-500 dark:text-[#828bb8] normal-case">
+          [toc]
+        </span>
       </div>
-      <nav className="space-y-1.5 max-h-[70vh] overflow-y-auto">
-        {headings.map((h, idx) => (
-          <a
-            key={idx}
-            href={`#${h.id}`}
-            onClick={(e) => {
-              e.preventDefault();
-              document.getElementById(h.id)?.scrollIntoView({ behavior: 'smooth' });
-              setActiveId(h.id);
-            }}
-            className={`block transition-colors line-clamp-1 ${
-              h.level === 3 ? 'pl-4 text-xs' : 'text-sm font-medium'
-            } ${
-              activeId === h.id
-                ? 'text-blue-600 dark:text-blue-400 font-semibold'
-                : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200'
-            }`}
-          >
-            {h.title}
-          </a>
-        ))}
+      <nav className="p-2 space-y-0.5 max-h-[70vh] overflow-y-auto bg-white dark:bg-[#24283b]">
+        {headings.map((h, idx) => {
+          const isActive = activeId === h.id;
+          return (
+            <a
+              key={idx}
+              href={`#${h.id}`}
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById(h.id)?.scrollIntoView({ behavior: 'smooth' });
+                setActiveId(h.id);
+              }}
+              className={`flex items-center gap-1.5 py-1.5 pr-2 border-l-2 transition-colors ${
+                h.level === 3 ? 'pl-5 text-[11px]' : 'pl-2 text-xs font-medium'
+              } ${
+                isActive
+                  ? 'border-blue-600 dark:border-[#7aa2f7] bg-blue-50 dark:bg-[#1a1b26] text-blue-700 dark:text-[#7aa2f7] font-bold'
+                  : 'border-transparent text-zinc-600 dark:text-[#828bb8] hover:text-zinc-900 dark:hover:text-[#c0caf5] hover:bg-zinc-50 dark:hover:bg-[#1e202f]'
+              }`}
+            >
+              <span className={`shrink-0 select-none ${isActive ? 'text-blue-600 dark:text-[#7aa2f7]' : 'text-zinc-400 dark:text-[#828bb8]/70'}`}>
+                {isActive ? '>' : h.level === 3 ? '├─' : '#'}
+              </span>
+              <span className="truncate">{h.title}</span>
+            </a>
+          );
+        })}
       </nav>
     </div>
   );

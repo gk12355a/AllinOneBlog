@@ -205,37 +205,37 @@ export default function VideosTab({ videos = [], seriesList = [], posts = [], on
   const ytId = extractYouTubeId(form.video_url);
 
   return (
-    <div className="space-y-4 animate-fade-in">
+    <div className="space-y-4 font-mono animate-fade-in">
       {/* Header & Filter Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-zinc-200 dark:border-zinc-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-zinc-300 dark:border-[#292e42]">
         <div>
-          <h2 className="text-base sm:text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-            <VideoIcon className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+          <h2 className="text-base sm:text-lg font-bold tracking-tight text-zinc-900 dark:text-[#c0caf5] flex items-center gap-2">
+            <VideoIcon className="w-4 h-4 text-purple-700 dark:text-[#bb9af7]" />
             <span>{lang === 'vi' ? 'Quản Lý Video Showcase' : 'Manage Video Showcase'}</span>
-            <span className="text-xs px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 font-semibold">
-              {filteredVideos.length}
+            <span className="text-xs px-2 py-0.5 rounded-sm border border-zinc-300 dark:border-[#292e42] bg-zinc-100 dark:bg-[#1e202f] text-zinc-700 dark:text-[#7aa2f7] font-bold">
+              [{filteredVideos.length}]
             </span>
           </h2>
-          <p className="text-xs text-zinc-500 mt-0.5">
-            Nhấp trực tiếp vào video để mở popup xem thông tin và chỉnh sửa.
+          <p className="text-xs text-zinc-500 dark:text-[#828bb8] mt-0.5">
+            // Nhấp trực tiếp vào video để mở popup xem thông tin và chỉnh sửa.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           {/* Search Box */}
           <div className="relative">
-            <Search className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-zinc-400 dark:text-[#828bb8] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder={lang === 'vi' ? 'Tìm video theo tiêu đề, slug...' : 'Search videos...'}
-              className="w-48 sm:w-60 pl-8 pr-7 py-1.5 rounded-xl text-xs bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-800 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-48 sm:w-60 pl-8 pr-7 py-1.5 rounded text-xs bg-white dark:bg-[#1a1b26] border border-zinc-300 dark:border-[#292e42] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
             />
             {searchTerm && (
               <button
                 onClick={() => setSearchTerm('')}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 dark:text-[#828bb8] hover:text-zinc-700 dark:hover:text-[#c0caf5]"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -246,7 +246,7 @@ export default function VideosTab({ videos = [], seriesList = [], posts = [], on
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-2.5 py-1.5 rounded-xl text-xs bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 font-medium"
+            className="px-2.5 py-1.5 rounded text-xs bg-white dark:bg-[#1a1b26] border border-zinc-300 dark:border-[#292e42] text-zinc-800 dark:text-[#c0caf5] font-medium focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
           >
             <option value="all">{lang === 'vi' ? 'Tất cả trạng thái' : 'All status'}</option>
             <option value="published">{lang === 'vi' ? 'Đã công khai' : 'Published'}</option>
@@ -256,7 +256,7 @@ export default function VideosTab({ videos = [], seriesList = [], posts = [], on
           {/* Create Button */}
           <button
             onClick={handleOpenCreateModal}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-blue-600 hover:bg-blue-700 dark:bg-[#7aa2f7] dark:hover:bg-[#7aa2f7]/90 text-white dark:text-[#1a1b26] text-xs font-bold transition-colors"
           >
             <Plus className="w-4 h-4" />
             <span>Thêm Video mới</span>
@@ -265,11 +265,16 @@ export default function VideosTab({ videos = [], seriesList = [], posts = [], on
       </div>
 
       {/* Videos Full-Width List */}
-      <div className="bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-sm overflow-hidden divide-y divide-zinc-100 dark:divide-zinc-800">
+      <div className="bg-white dark:bg-[#24283b] rounded border border-zinc-300 dark:border-[#292e42] overflow-hidden divide-y divide-zinc-200 dark:divide-[#292e42]">
+        <div className="px-4 py-2 bg-zinc-100 dark:bg-[#1e202f] text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-[#828bb8] flex items-center justify-between">
+          <span>$ ls -la videos/</span>
+          <span>[{filteredVideos.length} records]</span>
+        </div>
+
         {filteredVideos.length === 0 ? (
-          <div className="text-center py-16 text-zinc-400">
+          <div className="text-center py-16 text-zinc-500 dark:text-[#828bb8]">
             <VideoIcon className="w-10 h-10 mx-auto stroke-1 mb-2" />
-            <p className="text-xs">{lang === 'vi' ? 'Không tìm thấy video nào.' : 'No videos found.'}</p>
+            <p className="text-xs">[empty] {lang === 'vi' ? 'Không tìm thấy video nào.' : 'No videos found.'}</p>
           </div>
         ) : (
           paginatedVideos.map((v) => {
@@ -278,18 +283,18 @@ export default function VideosTab({ videos = [], seriesList = [], posts = [], on
               <div
                 key={v.id}
                 onClick={() => handleOpenEditModal(v)}
-                className="p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 hover:bg-zinc-50 dark:hover:bg-zinc-800/40 cursor-pointer transition group"
+                className="p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 hover:bg-zinc-50 dark:hover:bg-[#1e202f]/70 cursor-pointer transition-colors group"
               >
                 <div className="flex items-center gap-3.5 min-w-0 flex-1">
                   {/* Thumbnail with duration */}
-                  <div className="relative w-24 h-14 rounded-xl overflow-hidden bg-zinc-950 flex-shrink-0 border border-zinc-200 dark:border-zinc-800 shadow-inner">
+                  <div className="relative w-24 h-14 rounded overflow-hidden bg-zinc-950 flex-shrink-0 border border-zinc-300 dark:border-[#292e42]">
                     <img
                       src={v.thumbnail_url || 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=400&q=80'}
                       alt={v.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                      className="w-full h-full object-cover"
                     />
                     {v.duration && (
-                      <span className="absolute bottom-1 right-1 px-1.5 py-0.2 rounded text-[10px] font-mono font-bold bg-black/80 text-white backdrop-blur-xs">
+                      <span className="absolute bottom-1 right-1 px-1 py-0.5 rounded-sm text-[10px] font-mono font-bold bg-[#1a1b26]/90 text-[#c0caf5] border border-[#292e42]">
                         {v.duration}
                       </span>
                     )}
@@ -299,29 +304,29 @@ export default function VideosTab({ videos = [], seriesList = [], posts = [], on
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2 mb-1 flex-wrap">
                       <span
-                        className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold ${
+                        className={`inline-flex items-center px-2 py-0.5 rounded-sm text-[10px] font-bold uppercase border ${
                           v.status === 'published'
-                            ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20'
-                            : 'bg-zinc-500/10 text-zinc-500 border border-zinc-500/20'
+                            ? 'bg-emerald-50 text-emerald-700 border-emerald-300 dark:bg-[#9ece6a]/15 dark:text-[#9ece6a] dark:border-[#9ece6a]/40'
+                            : 'bg-zinc-100 text-zinc-600 border-zinc-300 dark:bg-[#1a1b26] dark:text-[#828bb8] dark:border-[#292e42]'
                         }`}
                       >
                         {v.status === 'published' ? (lang === 'vi' ? 'Công khai' : 'Published') : (lang === 'vi' ? 'Nháp' : 'Draft')}
                       </span>
 
                       {sInfo && (
-                        <span className="inline-flex items-center gap-1 text-[10px] font-medium text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 px-2 py-0.5 rounded-full border border-indigo-200 dark:border-indigo-800/40 truncate max-w-[160px]">
+                        <span className="inline-flex items-center gap-1 text-[10px] font-medium text-blue-700 dark:text-[#7aa2f7] bg-blue-50 dark:bg-[#7aa2f7]/15 px-2 py-0.5 rounded-sm border border-blue-300 dark:border-[#7aa2f7]/40 truncate max-w-[160px]">
                           <Layers className="w-2.5 h-2.5 flex-shrink-0" />
                           <span className="truncate">{sInfo.title}</span>
                         </span>
                       )}
 
-                      <span className="text-[10px] text-zinc-400 font-medium">{v.category || 'Lập trình'}</span>
+                      <span className="text-[10px] text-zinc-500 dark:text-[#828bb8] font-medium">[{v.category || 'Lập trình'}]</span>
                     </div>
 
-                    <h4 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 truncate group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition" title={v.title}>
+                    <h4 className="text-sm font-bold text-zinc-900 dark:text-[#c0caf5] truncate group-hover:text-blue-600 dark:group-hover:text-[#7aa2f7] transition-colors" title={v.title}>
                       {v.title}
                     </h4>
-                    <div className="flex items-center gap-3 text-[11px] text-zinc-400 mt-1">
+                    <div className="flex items-center gap-3 text-[11px] text-zinc-500 dark:text-[#828bb8] mt-1">
                       <span className="flex items-center gap-1">
                         <Eye className="w-3 h-3" /> {v.view_count || 0} lượt xem
                       </span>
@@ -337,7 +342,7 @@ export default function VideosTab({ videos = [], seriesList = [], posts = [], on
                     href={`/videos/${v.slug || v.id}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="p-2 rounded-lg text-zinc-400 hover:text-indigo-600 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition"
+                    className="p-1.5 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] text-zinc-600 dark:text-[#828bb8] hover:text-blue-600 dark:hover:text-[#7aa2f7] hover:border-blue-600 dark:hover:border-[#7aa2f7] transition-colors"
                     title="Xem trang công khai"
                   >
                     <ExternalLink className="w-4 h-4" />
@@ -345,7 +350,7 @@ export default function VideosTab({ videos = [], seriesList = [], posts = [], on
                   <button
                     type="button"
                     onClick={() => handleOpenEditModal(v)}
-                    className="px-3 py-1.5 rounded-lg text-xs font-semibold text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 transition flex items-center gap-1"
+                    className="px-2.5 py-1.5 rounded text-xs font-semibold text-blue-600 dark:text-[#7aa2f7] hover:bg-blue-50 dark:hover:bg-[#7aa2f7]/15 border border-blue-300 dark:border-[#7aa2f7]/40 transition-colors flex items-center gap-1"
                     title="Chỉnh sửa"
                   >
                     <Edit2 className="w-3.5 h-3.5" />
@@ -354,7 +359,7 @@ export default function VideosTab({ videos = [], seriesList = [], posts = [], on
                   <button
                     type="button"
                     onClick={() => setDeleteConfirmId(v.id)}
-                    className="p-2 rounded-lg text-zinc-400 hover:text-rose-600 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition"
+                    className="p-1.5 rounded border border-red-300 dark:border-[#f7768e]/40 text-red-600 dark:text-[#f7768e] hover:bg-red-50 dark:hover:bg-[#f7768e]/15 transition-colors"
                     title="Xóa video"
                   >
                     <Trash2 className="w-4 h-4" />
@@ -379,37 +384,37 @@ export default function VideosTab({ videos = [], seriesList = [], posts = [], on
 
       {/* POPUP MODAL TẠO / SỬA VIDEO */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-sm animate-fade-in">
-          <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden animate-scale-up">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/75 animate-fade-in">
+          <div className="bg-white dark:bg-[#24283b] border border-zinc-300 dark:border-[#7aa2f7]/60 rounded w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden animate-scale-up font-mono">
             {/* Header */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-200 dark:border-zinc-800">
+            <div className="flex items-center justify-between px-5 py-3.5 border-b border-zinc-300 dark:border-[#292e42] bg-zinc-100 dark:bg-[#1e202f]">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+                <div className="w-8 h-8 rounded border border-purple-300 dark:border-[#bb9af7]/40 bg-purple-50 dark:bg-[#bb9af7]/15 flex items-center justify-center text-purple-700 dark:text-[#bb9af7]">
                   <VideoIcon className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-zinc-900 dark:text-zinc-100">
+                  <h3 className="text-sm sm:text-base font-bold text-zinc-900 dark:text-[#c0caf5]">
                     {editingVideo ? (lang === 'vi' ? 'Chỉnh Sửa Video Showcase' : 'Edit Video') : (lang === 'vi' ? 'Thêm Video Mới' : 'Add New Video')}
                   </h3>
-                  <p className="text-xs text-zinc-400">
-                    {editingVideo ? `Đang chỉnh sửa Video ID #${editingVideo.id}` : 'Điền đường link video YouTube / Vimeo và thông tin'}
+                  <p className="text-[11px] text-zinc-500 dark:text-[#828bb8]">
+                    {editingVideo ? `$ edit video --id=${editingVideo.id}` : '$ new video --init'}
                   </p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={handleCloseModal}
-                className="p-1.5 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800 transition"
+                className="p-1.5 text-zinc-500 dark:text-[#828bb8] hover:text-zinc-900 dark:hover:text-[#c0caf5] rounded border border-transparent hover:border-zinc-300 dark:hover:border-[#292e42] hover:bg-white dark:hover:bg-[#1a1b26] transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {/* Form Body */}
-            <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-6 space-y-4">
+            <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-4">
               {/* Video URL */}
               <div>
-                <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1">
+                <label className="block text-xs font-semibold text-zinc-700 dark:text-[#828bb8] mb-1">
                   Đường link Video (YouTube / Vimeo) *
                 </label>
                 <input
@@ -418,14 +423,14 @@ export default function VideosTab({ videos = [], seriesList = [], posts = [], on
                   value={form.video_url}
                   onChange={(e) => handleUrlChange(e.target.value)}
                   placeholder="https://www.youtube.com/watch?v=..."
-                  className="w-full text-xs p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 font-mono text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full text-xs p-2.5 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] font-mono text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                 />
               </div>
 
               {/* Title & Slug */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1">
+                  <label className="block text-xs font-semibold text-zinc-700 dark:text-[#828bb8] mb-1">
                     Tiêu đề Video *
                   </label>
                   <input
@@ -434,11 +439,11 @@ export default function VideosTab({ videos = [], seriesList = [], posts = [], on
                     value={form.title}
                     onChange={(e) => setForm({ ...form, title: e.target.value })}
                     placeholder="VD: Hướng dẫn Clean Architecture với Flask..."
-                    className="w-full text-xs p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100"
+                    className="w-full text-xs p-2.5 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1">
+                  <label className="block text-xs font-semibold text-zinc-700 dark:text-[#828bb8] mb-1">
                     Đường dẫn Slug (URL)
                   </label>
                   <input
@@ -446,7 +451,7 @@ export default function VideosTab({ videos = [], seriesList = [], posts = [], on
                     value={form.slug}
                     onChange={(e) => setForm({ ...form, slug: e.target.value })}
                     placeholder="tu-dong-sinh-neu-bo-trong"
-                    className="w-full text-xs p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 font-mono text-zinc-900 dark:text-zinc-100"
+                    className="w-full text-xs p-2.5 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] font-mono text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                   />
                 </div>
               </div>
@@ -455,10 +460,10 @@ export default function VideosTab({ videos = [], seriesList = [], posts = [], on
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="sm:col-span-2">
                   <div className="flex items-center justify-between mb-1">
-                    <label className="text-xs font-semibold text-zinc-600 dark:text-zinc-400">
+                    <label className="text-xs font-semibold text-zinc-700 dark:text-[#828bb8]">
                       Ảnh thu nhỏ (Thumbnail URL)
                     </label>
-                    <label className="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 cursor-pointer transition">
+                    <label className="inline-flex items-center gap-1 text-[11px] font-semibold text-blue-600 dark:text-[#7aa2f7] hover:underline cursor-pointer transition-colors">
                       {isUploadingThumb ? (
                         <>
                           <Loader2 className="w-3 h-3 animate-spin" />
@@ -485,17 +490,17 @@ export default function VideosTab({ videos = [], seriesList = [], posts = [], on
                       value={form.thumbnail_url}
                       onChange={(e) => setForm({ ...form, thumbnail_url: e.target.value })}
                       placeholder="https://... hoặc bấm nút tải ảnh bên trên"
-                      className="w-full text-xs p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      className="w-full text-xs p-2.5 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                     />
                     {form.thumbnail_url && (
-                      <div className="w-10 h-10 rounded-xl overflow-hidden bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 shrink-0">
+                      <div className="w-10 h-10 rounded overflow-hidden bg-zinc-100 dark:bg-[#1a1b26] border border-zinc-300 dark:border-[#292e42] shrink-0">
                         <img src={form.thumbnail_url} alt="Thumbnail preview" className="w-full h-full object-cover" />
                       </div>
                     )}
                   </div>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1">
+                  <label className="block text-xs font-semibold text-zinc-700 dark:text-[#828bb8] mb-1">
                     Thời lượng (VD: 15:30)
                   </label>
                   <input
@@ -503,7 +508,7 @@ export default function VideosTab({ videos = [], seriesList = [], posts = [], on
                     value={form.duration}
                     onChange={(e) => setForm({ ...form, duration: e.target.value })}
                     placeholder="12:45"
-                    className="w-full text-xs p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 font-mono text-center text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className="w-full text-xs p-2.5 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] font-mono text-center text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                   />
                 </div>
               </div>
@@ -511,32 +516,32 @@ export default function VideosTab({ videos = [], seriesList = [], posts = [], on
               {/* Status, Category & Series */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1">Trạng thái</label>
+                  <label className="block text-xs font-semibold text-zinc-700 dark:text-[#828bb8] mb-1">Trạng thái</label>
                   <select
                     value={form.status}
                     onChange={(e) => setForm({ ...form, status: e.target.value })}
-                    className="w-full text-xs p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 font-medium"
+                    className="w-full text-xs p-2.5 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] font-medium focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                   >
                     <option value="published">Công khai (Published)</option>
                     <option value="draft">Bản nháp (Draft)</option>
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1">Chuyên mục</label>
+                  <label className="block text-xs font-semibold text-zinc-700 dark:text-[#828bb8] mb-1">Chuyên mục</label>
                   <input
                     type="text"
                     value={form.category}
                     onChange={(e) => setForm({ ...form, category: e.target.value })}
                     placeholder="Lập trình, DevOps..."
-                    className="w-full text-xs p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100"
+                    className="w-full text-xs p-2.5 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1">Gán vào Series</label>
+                  <label className="block text-xs font-semibold text-zinc-700 dark:text-[#828bb8] mb-1">Gán vào Series</label>
                   <select
                     value={form.series_id || ''}
                     onChange={(e) => setForm({ ...form, series_id: e.target.value })}
-                    className="w-full text-xs p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 font-medium"
+                    className="w-full text-xs p-2.5 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] font-medium focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                   >
                     <option value="">-- Không gán Series --</option>
                     {seriesList.map((s) => (
@@ -550,33 +555,33 @@ export default function VideosTab({ videos = [], seriesList = [], posts = [], on
 
               {/* Description */}
               <div>
-                <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1">Mô tả video</label>
+                <label className="block text-xs font-semibold text-zinc-700 dark:text-[#828bb8] mb-1">Mô tả video</label>
                 <textarea
                   rows={3}
                   value={form.description}
                   onChange={(e) => setForm({ ...form, description: e.target.value })}
                   placeholder="Mô tả nội dung, công nghệ sử dụng trong video..."
-                  className="w-full text-xs p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100"
+                  className="w-full text-xs p-2.5 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                 />
               </div>
 
               {/* Chapters / Dấu mốc thời gian */}
-              <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-950/60 border border-zinc-200 dark:border-zinc-800 space-y-2">
+              <div className="p-4 rounded bg-zinc-50 dark:bg-[#1e202f] border border-zinc-300 dark:border-[#292e42] space-y-2">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300 flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5 text-indigo-500" />
+                  <label className="text-xs font-semibold text-zinc-800 dark:text-[#c0caf5] flex items-center gap-1.5">
+                    <Clock className="w-3.5 h-3.5 text-blue-600 dark:text-[#7aa2f7]" />
                     <span>Các mốc thời gian (Chapters)</span>
                   </label>
                   <button
                     type="button"
                     onClick={handleAddChapter}
-                    className="text-xs text-indigo-600 dark:text-indigo-400 font-semibold hover:underline"
+                    className="text-xs text-blue-600 dark:text-[#7aa2f7] font-semibold hover:underline"
                   >
                     + Thêm mốc
                   </button>
                 </div>
                 {form.chapters.length === 0 ? (
-                  <p className="text-[11px] text-zinc-400 italic">Chưa có mốc thời gian nào được tạo.</p>
+                  <p className="text-[11px] text-zinc-500 dark:text-[#828bb8] italic">Chưa có mốc thời gian nào được tạo.</p>
                 ) : (
                   <div className="space-y-2 max-h-36 overflow-y-auto">
                     {form.chapters.map((ch, idx) => (
@@ -586,19 +591,19 @@ export default function VideosTab({ videos = [], seriesList = [], posts = [], on
                           value={ch.time}
                           onChange={(e) => handleUpdateChapter(idx, 'time', e.target.value)}
                           placeholder="01:30"
-                          className="w-20 text-xs p-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 font-mono text-center"
+                          className="w-20 text-xs p-1.5 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] font-mono text-center focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                         />
                         <input
                           type="text"
                           value={ch.title}
                           onChange={(e) => handleUpdateChapter(idx, 'title', e.target.value)}
                           placeholder="Tiêu đề đoạn (vd: Giới thiệu architecture)..."
-                          className="flex-1 text-xs p-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900"
+                          className="flex-1 text-xs p-1.5 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                         />
                         <button
                           type="button"
                           onClick={() => handleRemoveChapter(idx)}
-                          className="p-1.5 text-zinc-400 hover:text-red-500"
+                          className="p-1.5 text-zinc-400 dark:text-[#828bb8] hover:text-red-600 dark:hover:text-[#f7768e]"
                         >
                           <X className="w-3.5 h-3.5" />
                         </button>
@@ -609,18 +614,18 @@ export default function VideosTab({ videos = [], seriesList = [], posts = [], on
               </div>
 
               {/* Submit Buttons */}
-              <div className="flex items-center justify-end gap-3 pt-3 border-t border-zinc-200 dark:border-zinc-800">
+              <div className="flex items-center justify-end gap-3 pt-3 border-t border-zinc-300 dark:border-[#292e42]">
                 <button
                   type="button"
                   onClick={handleCloseModal}
-                  className="px-4 py-2 rounded-xl border border-zinc-200 dark:border-zinc-800 text-xs font-semibold hover:bg-zinc-100 dark:hover:bg-zinc-800 transition"
+                  className="px-4 py-2 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-700 dark:text-[#c0caf5] text-xs font-semibold hover:bg-zinc-100 dark:hover:bg-[#1e202f] transition-colors"
                 >
                   Hủy bỏ
                 </button>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition disabled:opacity-50 flex items-center gap-1.5"
+                  className="px-5 py-2 rounded bg-blue-600 hover:bg-blue-700 dark:bg-[#7aa2f7] dark:hover:bg-[#7aa2f7]/90 text-white dark:text-[#1a1b26] text-xs font-bold transition-colors disabled:opacity-50 flex items-center gap-1.5"
                 >
                   {isSubmitting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                   <span>{editingVideo ? 'Cập Nhật Video' : 'Lưu Video Mới'}</span>
@@ -633,27 +638,27 @@ export default function VideosTab({ videos = [], seriesList = [], posts = [], on
 
       {/* Delete Confirmation Modal */}
       {deleteConfirmId && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
-          <div className="bg-white dark:bg-zinc-900 rounded-3xl border border-zinc-200 dark:border-zinc-800 p-6 max-w-sm w-full space-y-4 shadow-2xl">
-            <div className="flex items-center gap-3 text-rose-500">
-              <AlertCircle className="w-6 h-6 flex-shrink-0" />
-              <h4 className="text-base font-bold text-zinc-900 dark:text-zinc-100">Xác nhận xóa Video?</h4>
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 animate-fade-in">
+          <div className="bg-white dark:bg-[#24283b] rounded border border-zinc-300 dark:border-[#f7768e]/60 p-6 max-w-sm w-full space-y-4 font-mono">
+            <div className="flex items-center gap-3 text-red-600 dark:text-[#f7768e]">
+              <AlertCircle className="w-5 h-5 flex-shrink-0" />
+              <h4 className="text-sm font-bold text-zinc-900 dark:text-[#c0caf5]">Xác nhận xóa Video?</h4>
             </div>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400">
+            <p className="text-xs text-zinc-600 dark:text-[#828bb8]">
               Hành động này sẽ xóa video khỏi hệ thống vĩnh viễn và không thể hoàn tác.
             </p>
             <div className="flex items-center justify-end gap-2 pt-2">
               <button
                 type="button"
                 onClick={() => setDeleteConfirmId(null)}
-                className="px-4 py-2 rounded-xl text-xs font-medium text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                className="px-4 py-2 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-xs font-semibold text-zinc-700 dark:text-[#c0caf5] hover:bg-zinc-100 dark:hover:bg-[#1e202f]"
               >
                 Hủy
               </button>
               <button
                 type="button"
                 onClick={() => handleDelete(deleteConfirmId)}
-                className="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white shadow-md shadow-rose-600/20"
+                className="px-4 py-2 rounded text-xs font-bold bg-red-600 hover:bg-red-700 dark:bg-[#f7768e] dark:hover:bg-[#f7768e]/90 text-white dark:text-[#1a1b26]"
               >
                 Xóa vĩnh viễn
               </button>

@@ -157,26 +157,33 @@ export default function MyLibrary() {
 
   if (loading) {
     return (
-      <div className="py-24 text-center">
-        <div className="inline-block animate-spin w-9 h-9 border-4 border-indigo-600 border-t-transparent rounded-full mb-4"></div>
-        <p className="text-sm font-medium text-zinc-500">{t('loading')}</p>
+      <div className="py-24 text-center font-mono">
+        <div className="inline-block animate-spin w-8 h-8 border-2 border-blue-600 dark:border-[#7aa2f7] border-t-transparent rounded-full mb-4"></div>
+        <p className="text-xs font-medium text-zinc-500 dark:text-[#828bb8]">{t('loading')}</p>
       </div>
     );
   }
 
   return (
-    <div className="py-10 space-y-8 animate-fade-in min-h-[65vh]">
-      {/* 1. Page Header (Khớp 100% căn lề với Header & Footer) */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-zinc-200 dark:border-zinc-800/80 pb-6">
-        <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border border-indigo-100 dark:border-indigo-900/40 mb-3">
-            <BookOpen className="w-3.5 h-3.5" />
-            <span>{t('library.title')}</span>
+    <div className="py-10 space-y-8 animate-fade-in min-h-[65vh] font-mono">
+      {/* 1. Page Header */}
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-zinc-300 dark:border-[#292e42] pb-6">
+        <div className="space-y-2">
+          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-zinc-100 dark:bg-[#24283b] border border-zinc-300 dark:border-[#292e42] text-xs">
+            <span className="text-emerald-700 dark:text-[#9ece6a] font-bold">$</span>
+            <span className="text-blue-700 dark:text-[#7aa2f7] font-semibold">ls -la ~/library/</span>
+            <span className="text-zinc-500 dark:text-[#828bb8]">[{activeTab}]</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-100 [text-wrap:balance]">
+          <div className="pt-1">
+            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm text-[11px] font-bold bg-blue-50 dark:bg-[#7aa2f7]/15 text-blue-700 dark:text-[#7aa2f7] border border-blue-300 dark:border-[#7aa2f7]/40">
+              <BookOpen className="w-3 h-3" />
+              <span>[{t('library.title')}]</span>
+            </span>
+          </div>
+          <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-[#c0caf5] [text-wrap:balance]">
             {t('library.title')}
           </h1>
-          <p className="text-zinc-600 dark:text-zinc-400 text-sm sm:text-base mt-2 leading-relaxed">
+          <p className="text-zinc-600 dark:text-[#828bb8] text-xs sm:text-sm leading-relaxed">
             {t('library.subtitle')}
           </p>
         </div>
@@ -184,39 +191,39 @@ export default function MyLibrary() {
         {/* Search bar inside library */}
         {currentList.length > 0 && (
           <div className="relative w-full md:w-72">
-            <Search className="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-zinc-400 dark:text-[#828bb8] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={t('library.search_placeholder') || 'Tìm kiếm trong thư viện...'}
-              className="w-full pl-9 pr-4 py-2.5 text-xs sm:text-sm rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 shadow-sm transition"
+              className="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#24283b] text-zinc-900 dark:text-[#c0caf5] placeholder:text-zinc-400 dark:placeholder:text-[#828bb8]/70 focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7] transition-colors"
             />
           </div>
         )}
       </div>
 
       {/* 2. Tabs navigation & Clear button */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-200 dark:border-zinc-800/80 pb-px">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-300 dark:border-[#292e42] pb-px">
         <div className="flex items-center gap-2 sm:gap-4 overflow-x-auto [scrollbar-width:none]">
           {/* Tab 1: Reading History */}
           <button
             type="button"
             onClick={() => setActiveTab('history')}
-            className={`flex items-center gap-2 pb-3.5 px-1 text-sm font-semibold border-b-2 whitespace-nowrap transition-colors ${
+            className={`flex items-center gap-2 pb-3 px-1 text-xs sm:text-sm font-bold border-b-2 whitespace-nowrap transition-colors ${
               activeTab === 'history'
-                ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400'
-                : 'border-transparent text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200'
+                ? 'border-blue-600 dark:border-[#7aa2f7] text-blue-600 dark:text-[#7aa2f7]'
+                : 'border-transparent text-zinc-500 dark:text-[#828bb8] hover:text-zinc-900 dark:hover:text-[#c0caf5]'
             }`}
           >
             <History className="w-4 h-4" />
             <span>{t('library.reading_history')}</span>
-            <span className={`px-2 py-0.5 rounded-full text-xs font-bold font-mono ${
+            <span className={`px-1.5 py-0.5 rounded-sm text-[11px] font-bold border ${
               activeTab === 'history'
-                ? 'bg-indigo-100 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400'
-                : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400'
+                ? 'bg-blue-50 dark:bg-[#7aa2f7]/15 text-blue-700 dark:text-[#7aa2f7] border-blue-300 dark:border-[#7aa2f7]/40'
+                : 'bg-zinc-100 dark:bg-[#24283b] text-zinc-600 dark:text-[#828bb8] border-zinc-300 dark:border-[#292e42]'
             }`}>
-              {history.length}
+              [{history.length}]
             </span>
           </button>
 
@@ -224,20 +231,20 @@ export default function MyLibrary() {
           <button
             type="button"
             onClick={() => setActiveTab('likes')}
-            className={`flex items-center gap-2 pb-3.5 px-1 text-sm font-semibold border-b-2 whitespace-nowrap transition-colors ${
+            className={`flex items-center gap-2 pb-3 px-1 text-xs sm:text-sm font-bold border-b-2 whitespace-nowrap transition-colors ${
               activeTab === 'likes'
-                ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400'
-                : 'border-transparent text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200'
+                ? 'border-blue-600 dark:border-[#7aa2f7] text-blue-600 dark:text-[#7aa2f7]'
+                : 'border-transparent text-zinc-500 dark:text-[#828bb8] hover:text-zinc-900 dark:hover:text-[#c0caf5]'
             }`}
           >
-            <Heart className="w-4 h-4 text-rose-500" />
+            <Heart className="w-4 h-4 text-rose-600 dark:text-[#f7768e]" />
             <span>{t('library.liked_posts')}</span>
-            <span className={`px-2 py-0.5 rounded-full text-xs font-bold font-mono ${
+            <span className={`px-1.5 py-0.5 rounded-sm text-[11px] font-bold border ${
               activeTab === 'likes'
-                ? 'bg-indigo-100 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400'
-                : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400'
+                ? 'bg-blue-50 dark:bg-[#7aa2f7]/15 text-blue-700 dark:text-[#7aa2f7] border-blue-300 dark:border-[#7aa2f7]/40'
+                : 'bg-zinc-100 dark:bg-[#24283b] text-zinc-600 dark:text-[#828bb8] border-zinc-300 dark:border-[#292e42]'
             }`}>
-              {likes.length}
+              [{likes.length}]
             </span>
           </button>
 
@@ -245,30 +252,30 @@ export default function MyLibrary() {
           <button
             type="button"
             onClick={() => setActiveTab('bookmarks')}
-            className={`flex items-center gap-2 pb-3.5 px-1 text-sm font-semibold border-b-2 whitespace-nowrap transition-colors ${
+            className={`flex items-center gap-2 pb-3 px-1 text-xs sm:text-sm font-bold border-b-2 whitespace-nowrap transition-colors ${
               activeTab === 'bookmarks'
-                ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400'
-                : 'border-transparent text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200'
+                ? 'border-blue-600 dark:border-[#7aa2f7] text-blue-600 dark:text-[#7aa2f7]'
+                : 'border-transparent text-zinc-500 dark:text-[#828bb8] hover:text-zinc-900 dark:hover:text-[#c0caf5]'
             }`}
           >
-            <Bookmark className="w-4 h-4 text-amber-500" />
+            <Bookmark className="w-4 h-4 text-amber-600 dark:text-[#e0af68]" />
             <span>{t('library.saved_posts')}</span>
-            <span className={`px-2 py-0.5 rounded-full text-xs font-bold font-mono ${
+            <span className={`px-1.5 py-0.5 rounded-sm text-[11px] font-bold border ${
               activeTab === 'bookmarks'
-                ? 'bg-indigo-100 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400'
-                : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400'
+                ? 'bg-blue-50 dark:bg-[#7aa2f7]/15 text-blue-700 dark:text-[#7aa2f7] border-blue-300 dark:border-[#7aa2f7]/40'
+                : 'bg-zinc-100 dark:bg-[#24283b] text-zinc-600 dark:text-[#828bb8] border-zinc-300 dark:border-[#292e42]'
             }`}>
-              {bookmarks.length}
+              [{bookmarks.length}]
             </span>
           </button>
         </div>
 
-        {/* Nút Xóa toàn bộ lịch sử (Đặt ở vị trí an toàn, không bị dropdown che) */}
+        {/* Nút Xóa toàn bộ lịch sử */}
         {activeTab === 'history' && history.length > 0 && (
           <button
             type="button"
             onClick={handleClearHistory}
-            className="self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-red-200 dark:border-red-900/60 bg-red-50/50 dark:bg-red-950/20 text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-950/50 text-xs font-bold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 mb-2 sm:mb-0 shrink-0"
+            className="self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-rose-300 dark:border-[#f7768e]/40 bg-rose-50 dark:bg-[#f7768e]/15 text-rose-700 dark:text-[#f7768e] hover:border-rose-600 dark:hover:border-[#f7768e] text-xs font-bold transition-colors mb-2 sm:mb-1 shrink-0"
           >
             <Trash2 className="w-3.5 h-3.5" />
             <span>{t('library.clear_history')}</span>
@@ -276,22 +283,23 @@ export default function MyLibrary() {
         )}
       </div>
 
-      {/* 3. Danh sách bài viết phong phú (Thumbnail, Tags, Tương đối, Xóa lẻ) */}
+      {/* 3. Danh sách bài viết */}
       <div className="space-y-3">
         {filteredList.length === 0 ? (
           /* Trạng thái trống (Empty State) */
-          <div className="text-center py-20 px-4 border border-dashed border-zinc-200 dark:border-zinc-800 rounded-3xl bg-zinc-50/50 dark:bg-zinc-900/30 space-y-4">
-            {activeTab === 'history' && <History className="w-12 h-12 mx-auto text-zinc-400 stroke-1" />}
-            {activeTab === 'likes' && <Heart className="w-12 h-12 mx-auto text-rose-400 stroke-1" />}
-            {activeTab === 'bookmarks' && <Bookmark className="w-12 h-12 mx-auto text-amber-400 stroke-1" />}
+          <div className="text-center py-16 px-4 border border-dashed border-zinc-300 dark:border-[#292e42] rounded bg-white dark:bg-[#24283b] space-y-4">
+            {activeTab === 'history' && <History className="w-10 h-10 mx-auto text-zinc-400 dark:text-[#828bb8] stroke-1" />}
+            {activeTab === 'likes' && <Heart className="w-10 h-10 mx-auto text-rose-500 dark:text-[#f7768e] stroke-1" />}
+            {activeTab === 'bookmarks' && <Bookmark className="w-10 h-10 mx-auto text-amber-600 dark:text-[#e0af68] stroke-1" />}
 
             <div className="space-y-1">
-              <h3 className="text-base font-bold text-zinc-800 dark:text-zinc-200">
+              <h3 className="text-sm sm:text-base font-bold text-zinc-800 dark:text-[#c0caf5]">
+                <span className="text-amber-700 dark:text-[#e0af68] mr-1.5">[empty]</span>
                 {activeTab === 'history' && t('library.no_history')}
                 {activeTab === 'likes' && t('library.no_likes')}
                 {activeTab === 'bookmarks' && t('library.no_bookmarks')}
               </h3>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400 max-w-sm mx-auto">
+              <p className="text-xs text-zinc-500 dark:text-[#828bb8] max-w-sm mx-auto">
                 {searchQuery
                   ? 'Không tìm thấy bài viết nào phù hợp với từ khóa.'
                   : 'Hãy khám phá các bài viết chất lượng trong blog để làm giàu thư viện học tập của bạn.'}
@@ -300,9 +308,9 @@ export default function MyLibrary() {
 
             <Link
               to="/blog"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition shadow-md hover:shadow-lg"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded bg-blue-600 hover:bg-blue-700 dark:bg-[#7aa2f7] dark:hover:bg-[#7aa2f7]/90 text-white dark:text-[#1a1b26] text-xs font-bold transition-colors"
             >
-              <span>{t('library.explore_articles')}</span>
+              <span>$ {t('library.explore_articles')}</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -311,7 +319,6 @@ export default function MyLibrary() {
             const post = item.post;
             if (!post) return null;
 
-            // Date fallback: supports viewed_at, saved_at, liked_at, created_at safely
             const dateValue = item.viewed_at || item.saved_at || item.liked_at || item.created_at || post.created_at;
             const relativeTimeStr = formatRelativeTime(dateValue);
 
@@ -321,20 +328,20 @@ export default function MyLibrary() {
               <div
                 key={item.id}
                 onClick={() => navigate(`/blog/${post.slug}`)}
-                className="group relative cursor-pointer flex items-center justify-between gap-4 p-4 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-indigo-500/50 hover:shadow-md transition-all duration-200"
+                className="group relative cursor-pointer flex items-center justify-between gap-4 p-4 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#24283b] hover:border-blue-600 dark:hover:border-[#7aa2f7] transition-colors"
               >
                 {/* Trái: Thumbnail bài viết */}
                 <div className="flex items-center gap-4 min-w-0 flex-1">
-                  <div className="w-20 h-16 sm:w-28 sm:h-20 rounded-xl overflow-hidden bg-zinc-100 dark:bg-zinc-800 shrink-0 border border-zinc-100 dark:border-zinc-800 relative">
+                  <div className="w-20 h-16 sm:w-28 sm:h-20 rounded overflow-hidden bg-zinc-100 dark:bg-[#1a1b26] shrink-0 border border-zinc-300 dark:border-[#292e42] relative">
                     {post.cover_image || post.thumbnail ? (
                       <img
                         src={post.cover_image || post.thumbnail}
                         alt={post.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        className="w-full h-full object-cover group-hover:opacity-90 transition-opacity duration-300"
                         loading="lazy"
                       />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center bg-gradient-to-tr from-indigo-500/10 to-purple-500/20 text-indigo-500">
+                      <div className="w-full h-full flex items-center justify-center bg-zinc-100 dark:bg-[#1e202f] text-blue-600 dark:text-[#7aa2f7]">
                         <BookOpen className="w-6 h-6 stroke-1" />
                       </div>
                     )}
@@ -348,9 +355,9 @@ export default function MyLibrary() {
                         {tagsList.slice(0, 2).map((tg, idx) => (
                           <span
                             key={idx}
-                            className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800/80 text-zinc-600 dark:text-zinc-400 font-medium"
+                            className="text-[10px] px-1.5 py-0.5 rounded-sm bg-zinc-100 dark:bg-[#1a1b26] text-zinc-700 dark:text-[#bb9af7] border border-zinc-300 dark:border-[#292e42] font-medium"
                           >
-                            #{tg.trim()}
+                            [#{tg.trim()}]
                           </span>
                         ))}
                       </div>
@@ -359,26 +366,26 @@ export default function MyLibrary() {
                     {/* Title */}
                     <h3
                       title={post.title}
-                      className="font-bold text-sm sm:text-base text-zinc-900 dark:text-zinc-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors line-clamp-1 [text-wrap:balance]"
+                      className="font-bold text-sm sm:text-base text-zinc-900 dark:text-[#c0caf5] group-hover:text-blue-600 dark:group-hover:text-[#7aa2f7] transition-colors line-clamp-1 [text-wrap:balance]"
                     >
                       {post.title}
                     </h3>
 
                     {/* Metadata line: Relative time + reading time */}
-                    <div className="flex items-center gap-3 text-xs text-zinc-600 dark:text-zinc-400">
+                    <div className="flex items-center gap-2.5 text-[11px] sm:text-xs text-zinc-600 dark:text-[#828bb8] flex-wrap">
                       {relativeTimeStr && (
                         <span className="flex items-center gap-1 font-medium">
-                          <Clock className="w-3.5 h-3.5 text-zinc-400" />
+                          <Clock className="w-3.5 h-3.5 text-zinc-400 dark:text-[#828bb8]" />
                           <span>{relativeTimeStr}</span>
                         </span>
                       )}
-                      {relativeTimeStr && <span>•</span>}
+                      {relativeTimeStr && <span>|</span>}
                       <span>{post.reading_time || 1} {t('blog.reading_time')}</span>
                       {post.series?.title && (
                         <>
-                          <span className="hidden sm:inline">•</span>
-                          <span className="hidden sm:inline text-indigo-600 dark:text-indigo-400 font-medium truncate max-w-[150px]">
-                            {post.series.title}
+                          <span className="hidden sm:inline">|</span>
+                          <span className="hidden sm:inline text-blue-600 dark:text-[#7aa2f7] font-semibold truncate max-w-[160px]">
+                            [{post.series.title}]
                           </span>
                         </>
                       )}
@@ -387,13 +394,13 @@ export default function MyLibrary() {
                 </div>
 
                 {/* Phải: Các nút thao tác từng hàng */}
-                <div className="flex items-center gap-2 shrink-0">
+                <div className="flex items-center gap-1.5 shrink-0">
                   {/* Nút xóa lẻ trong History */}
                   {activeTab === 'history' && (
                     <button
                       type="button"
                       onClick={(e) => handleDeleteHistoryItem(e, post.id)}
-                      className="p-2 rounded-xl text-zinc-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/20 transition"
+                      className="p-2 rounded text-zinc-400 dark:text-[#828bb8] hover:text-rose-600 dark:hover:text-[#f7768e] border border-transparent hover:border-rose-300 dark:hover:border-[#f7768e]/40 transition-colors"
                       title={t('library.remove_history_item') || 'Xóa khỏi lịch sử'}
                     >
                       <Trash2 className="w-4 h-4" />
@@ -405,10 +412,10 @@ export default function MyLibrary() {
                     <button
                       type="button"
                       onClick={(e) => handleRemoveBookmark(e, post.id)}
-                      className="p-2 rounded-xl text-amber-500 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/20 transition"
+                      className="p-2 rounded text-amber-600 dark:text-[#e0af68] hover:text-rose-600 dark:hover:text-[#f7768e] border border-transparent hover:border-rose-300 dark:hover:border-[#f7768e]/40 transition-colors"
                       title={t('library.remove_bookmark') || 'Bỏ lưu bài viết'}
                     >
-                      <Bookmark className="w-4 h-4 fill-amber-500" />
+                      <Bookmark className="w-4 h-4 fill-current" />
                     </button>
                   )}
 
@@ -417,15 +424,15 @@ export default function MyLibrary() {
                     <button
                       type="button"
                       onClick={(e) => handleToggleLike(e, post.id)}
-                      className="p-2 rounded-xl text-rose-500 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/20 transition"
+                      className="p-2 rounded text-rose-600 dark:text-[#f7768e] hover:border-rose-300 dark:hover:border-[#f7768e]/40 border border-transparent transition-colors"
                       title="Bỏ thích bài viết"
                     >
-                      <Heart className="w-4 h-4 fill-rose-500" />
+                      <Heart className="w-4 h-4 fill-current" />
                     </button>
                   )}
 
                   {/* Nút sang bài viết */}
-                  <div className="p-2 rounded-xl text-zinc-400 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 group-hover:translate-x-1 transition-all">
+                  <div className="p-2 rounded text-zinc-400 dark:text-[#828bb8] group-hover:text-blue-600 dark:group-hover:text-[#7aa2f7] group-hover:translate-x-0.5 transition-all">
                     <ArrowRight className="w-4 h-4" />
                   </div>
                 </div>

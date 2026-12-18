@@ -412,36 +412,36 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
   }, [filteredSeries, currentPage, pageSize]);
 
   return (
-    <div className="space-y-4 animate-fade-in">
+    <div className="space-y-4 font-mono animate-fade-in">
       {/* Header & Controls Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-zinc-200 dark:border-zinc-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-zinc-300 dark:border-[#292e42]">
         <div>
-          <h2 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-            <Layers className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+          <h2 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-[#c0caf5] flex items-center gap-2">
+            <Layers className="w-4 h-4 text-blue-600 dark:text-[#7aa2f7]" />
             <span>Lộ Trình & Series</span>
-            <span className="text-xs px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 font-semibold">
-              {filteredSeries.length}
+            <span className="text-xs px-2 py-0.5 rounded-sm border border-zinc-300 dark:border-[#292e42] bg-zinc-100 dark:bg-[#1e202f] text-zinc-700 dark:text-[#7aa2f7] font-bold">
+              [{filteredSeries.length}]
             </span>
           </h2>
-          <p className="text-xs text-zinc-500 mt-0.5">
-            Nhấp trực tiếp vào series để mở popup quản lý nội dung & lộ trình học tập.
+          <p className="text-xs text-zinc-500 dark:text-[#828bb8] mt-0.5">
+            // Nhấp trực tiếp vào series để mở popup quản lý nội dung & lộ trình học tập.
           </p>
         </div>
 
         <div className="flex items-center gap-2">
           <div className="relative">
-            <Search className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-zinc-400 dark:text-[#828bb8] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchFilter}
               onChange={(e) => setSearchFilter(e.target.value)}
               placeholder="Tìm series, slug..."
-              className="text-xs pl-8 pr-7 py-1.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 w-48 sm:w-60"
+              className="text-xs pl-8 pr-7 py-1.5 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7] w-48 sm:w-60"
             />
             {searchFilter && (
               <button
                 onClick={() => setSearchFilter('')}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 dark:text-[#828bb8] hover:text-zinc-700 dark:hover:text-[#c0caf5]"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -450,7 +450,7 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
 
           <button
             onClick={handleCreateNewSeries}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-blue-600 hover:bg-blue-700 dark:bg-[#7aa2f7] dark:hover:bg-[#7aa2f7]/90 text-white dark:text-[#1a1b26] text-xs font-bold transition-colors"
           >
             <Plus className="w-4 h-4" />
             <span>Tạo mới</span>
@@ -459,46 +459,51 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
       </div>
 
       {/* Series Full-Width List */}
-      <div className="border border-zinc-200 dark:border-zinc-800 rounded-2xl bg-white dark:bg-zinc-900 overflow-hidden shadow-sm divide-y divide-zinc-100 dark:divide-zinc-800">
+      <div className="border border-zinc-300 dark:border-[#292e42] rounded bg-white dark:bg-[#24283b] overflow-hidden divide-y divide-zinc-200 dark:divide-[#292e42]">
+        <div className="px-4 py-2 bg-zinc-100 dark:bg-[#1e202f] text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-[#828bb8] flex items-center justify-between">
+          <span>$ ls -la series/</span>
+          <span>[{filteredSeries.length} records]</span>
+        </div>
+
         {filteredSeries.length === 0 ? (
-          <div className="p-12 text-center text-zinc-400 space-y-2">
-            <Layers className="w-10 h-10 mx-auto text-zinc-300 dark:text-zinc-700 stroke-1" />
-            <p className="text-sm font-medium">Chưa có Series nào phù hợp.</p>
+          <div className="p-12 text-center text-zinc-500 dark:text-[#828bb8] space-y-2">
+            <Layers className="w-10 h-10 mx-auto text-zinc-400 dark:text-[#828bb8] stroke-1" />
+            <p className="text-xs font-medium">[empty] Chưa có Series nào phù hợp.</p>
           </div>
         ) : (
           paginatedSeries.map((s) => (
             <div
               key={s.id}
               onClick={() => fetchSeriesDetail(s)}
-              className="p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 hover:bg-zinc-50 dark:hover:bg-zinc-800/40 cursor-pointer transition group"
+              className="p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 hover:bg-zinc-50 dark:hover:bg-[#1e202f]/70 cursor-pointer transition-colors group"
             >
               <div className="flex items-center gap-3.5 min-w-0 flex-1">
-                <div className="w-14 h-14 rounded-xl overflow-hidden bg-zinc-100 dark:bg-zinc-800 shrink-0 border border-zinc-200 dark:border-zinc-700 flex items-center justify-center">
+                <div className="w-14 h-14 rounded overflow-hidden bg-zinc-100 dark:bg-[#1a1b26] shrink-0 border border-zinc-300 dark:border-[#292e42] flex items-center justify-center">
                   {s.cover_image ? (
                     <img src={s.cover_image} alt="" className="w-full h-full object-cover" />
                   ) : (
-                    <Layers className="w-6 h-6 text-zinc-400" />
+                    <Layers className="w-6 h-6 text-zinc-400 dark:text-[#828bb8]" />
                   )}
                 </div>
 
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2 mb-1 flex-wrap">
-                    <span className={`inline-block w-2 h-2 rounded-full ${s.is_published ? 'bg-emerald-500' : 'bg-zinc-400'}`} />
-                    <h3 className="font-bold text-sm text-zinc-900 dark:text-zinc-100 truncate">
+                    <span className={`inline-block w-2 h-2 rounded-full ${s.is_published ? 'bg-emerald-600 dark:bg-[#9ece6a]' : 'bg-zinc-400 dark:bg-[#828bb8]'}`} />
+                    <h3 className="font-bold text-sm text-zinc-900 dark:text-[#c0caf5] truncate group-hover:text-blue-600 dark:group-hover:text-[#7aa2f7] transition-colors">
                       {s.title}
                     </h3>
-                    <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 capitalize">
+                    <span className="px-2 py-0.5 rounded-sm text-[10px] font-semibold bg-zinc-100 dark:bg-[#1a1b26] border border-zinc-300 dark:border-[#292e42] text-zinc-700 dark:text-[#828bb8] capitalize">
                       {s.level || 'beginner'}
                     </span>
-                    <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400">
+                    <span className="px-2 py-0.5 rounded-sm text-[10px] font-semibold bg-blue-50 dark:bg-[#7aa2f7]/15 text-blue-700 dark:text-[#7aa2f7] border border-blue-300 dark:border-[#7aa2f7]/40">
                       {s.status === 'completed' ? 'Hoàn thành' : s.status === 'upcoming' ? 'Sắp ra mắt' : 'Đang cập nhật'}
                     </span>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-500 font-medium">
-                    <span className="font-mono text-zinc-400">/{s.slug}</span>
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-500 dark:text-[#828bb8] font-medium">
+                    <span className="font-mono text-zinc-500 dark:text-[#828bb8]">/{s.slug}</span>
                     <span>•</span>
-                    <span className="text-indigo-600 dark:text-indigo-400 font-semibold">
+                    <span className="text-blue-600 dark:text-[#7aa2f7] font-semibold">
                       {s.total_items ?? (s.all_posts?.length || s.posts?.length || 0)} bài học
                     </span>
                     <span>•</span>
@@ -511,7 +516,7 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
                 <button
                   type="button"
                   onClick={() => fetchSeriesDetail(s)}
-                  className="px-3 py-1.5 rounded-lg text-xs font-semibold text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 transition flex items-center gap-1"
+                  className="px-2.5 py-1.5 rounded text-xs font-semibold text-blue-600 dark:text-[#7aa2f7] hover:bg-blue-50 dark:hover:bg-[#7aa2f7]/15 border border-blue-300 dark:border-[#7aa2f7]/40 transition-colors flex items-center gap-1"
                 >
                   <Edit3 className="w-3.5 h-3.5" />
                   <span>Sửa</span>
@@ -519,7 +524,7 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
                 <button
                   type="button"
                   onClick={(e) => handleDeleteSeries(s.id, s.title, e)}
-                  className="p-1.5 text-zinc-400 hover:text-red-500 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/20 transition border border-transparent hover:border-red-200 dark:hover:border-red-900/40"
+                  className="p-1.5 text-red-600 dark:text-[#f7768e] rounded hover:bg-red-50 dark:hover:bg-[#f7768e]/15 transition-colors border border-red-300 dark:border-[#f7768e]/40"
                   title="Xóa Series"
                 >
                   <Trash2 className="w-4 h-4" />
@@ -543,20 +548,20 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
 
       {/* POPUP MODAL FOR CREATE / EDIT SERIES */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-sm animate-fade-in">
-          <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden animate-scale-up">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/75 animate-fade-in">
+          <div className="bg-white dark:bg-[#24283b] border border-zinc-300 dark:border-[#7aa2f7]/60 rounded w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden animate-scale-up font-mono">
             {/* Modal Header */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-200 dark:border-zinc-800">
+            <div className="flex items-center justify-between px-5 py-3.5 border-b border-zinc-300 dark:border-[#292e42] bg-zinc-100 dark:bg-[#1e202f]">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+                <div className="w-8 h-8 rounded border border-blue-300 dark:border-[#7aa2f7]/40 bg-blue-50 dark:bg-[#7aa2f7]/15 flex items-center justify-center text-blue-600 dark:text-[#7aa2f7]">
                   <Layers className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-zinc-900 dark:text-zinc-100">
+                  <h3 className="text-sm sm:text-base font-bold text-zinc-900 dark:text-[#c0caf5]">
                     {editingSeriesId ? 'Chỉnh Sửa Series' : 'Tạo Series Mới'}
                   </h3>
-                  <p className="text-xs text-zinc-400">
-                    {editingSeriesId ? `Đang chỉnh sửa Series: ${seriesForm.title || editingSeriesId}` : 'Nhập thông tin chuỗi bài và xây dựng lộ trình học'}
+                  <p className="text-[11px] text-zinc-500 dark:text-[#828bb8]">
+                    {editingSeriesId ? `$ edit series --target="${seriesForm.title || editingSeriesId}"` : '$ new series --init'}
                   </p>
                 </div>
               </div>
@@ -564,21 +569,21 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="p-2 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800 transition"
+                className="p-1.5 text-zinc-500 dark:text-[#828bb8] hover:text-zinc-900 dark:hover:text-[#c0caf5] rounded border border-transparent hover:border-zinc-300 dark:hover:border-[#292e42] hover:bg-white dark:hover:bg-[#1a1b26] transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {/* Modal Sub-Header Tabs */}
-            <div className="flex items-center gap-4 px-6 pt-3 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/50">
+            <div className="flex items-center gap-4 px-5 pt-3 border-b border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26]">
               <button
                 type="button"
                 onClick={() => setActiveFormTab('info')}
-                className={`pb-3 text-xs font-bold border-b-2 transition flex items-center gap-1.5 ${
+                className={`pb-2.5 text-xs font-bold border-b-2 transition-colors flex items-center gap-1.5 ${
                   activeFormTab === 'info'
-                    ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400'
-                    : 'border-transparent text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200'
+                    ? 'border-blue-600 dark:border-[#7aa2f7] text-blue-600 dark:text-[#7aa2f7]'
+                    : 'border-transparent text-zinc-500 dark:text-[#828bb8] hover:text-zinc-900 dark:hover:text-[#c0caf5]'
                 }`}
               >
                 <Layers className="w-3.5 h-3.5" />
@@ -589,10 +594,10 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
                 <button
                   type="button"
                   onClick={() => setActiveFormTab('curriculum')}
-                  className={`pb-3 text-xs font-bold border-b-2 transition flex items-center gap-1.5 ${
+                  className={`pb-2.5 text-xs font-bold border-b-2 transition-colors flex items-center gap-1.5 ${
                     activeFormTab === 'curriculum'
-                      ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400'
-                      : 'border-transparent text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200'
+                      ? 'border-blue-600 dark:border-[#7aa2f7] text-blue-600 dark:text-[#7aa2f7]'
+                      : 'border-transparent text-zinc-500 dark:text-[#828bb8] hover:text-zinc-900 dark:hover:text-[#c0caf5]'
                   }`}
                 >
                   <BookOpen className="w-3.5 h-3.5" />
@@ -602,12 +607,12 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
             </div>
 
             {/* Modal Content */}
-            <div className="overflow-y-auto flex-1 p-6">
+            <div className="overflow-y-auto flex-1 p-5 sm:p-6">
               {/* TAB 1: FORM THÔNG TIN SERIES */}
               {activeFormTab === 'info' && (
                 <form onSubmit={handleSaveSeries} className="space-y-4">
                   <div>
-                    <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                    <label className="block text-xs font-semibold text-zinc-700 dark:text-[#828bb8] mb-1">
                       Tên Series (Lộ trình học) *
                     </label>
                     <input
@@ -616,12 +621,12 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
                       value={seriesForm.title}
                       onChange={(e) => handleTitleChange(e.target.value)}
                       placeholder="VD: Lộ trình Xây dựng Web Python Flask từ A-Z"
-                      className="w-full text-xs p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      className="w-full text-xs p-2.5 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                    <label className="block text-xs font-semibold text-zinc-700 dark:text-[#828bb8] mb-1">
                       Đường dẫn Slug (URL)
                     </label>
                     <input
@@ -630,10 +635,10 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
                       value={seriesForm.slug}
                       onChange={(e) => setSeriesForm({ ...seriesForm, slug: e.target.value })}
                       placeholder="xay-dung-web-flask-tu-a-z"
-                      className="w-full text-xs p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 font-mono text-zinc-800 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      className="w-full text-xs p-2.5 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] font-mono text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                     />
                     {editingSeriesId && (
-                      <p className="text-[11px] text-amber-600 dark:text-amber-400 mt-1 flex items-center gap-1 font-medium">
+                      <p className="text-[11px] text-amber-700 dark:text-[#e0af68] mt-1 flex items-center gap-1 font-medium">
                         <AlertTriangle className="w-3 h-3 shrink-0" />
                         <span>Đổi slug có thể làm hỏng các liên kết bài viết cũ.</span>
                       </p>
@@ -643,69 +648,71 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
                   {/* Level & Status */}
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                      <label className="block text-xs font-semibold text-zinc-700 dark:text-[#828bb8] mb-1">
                         Mức độ
                       </label>
                       <div className="relative">
                         <select
                           value={seriesForm.level}
                           onChange={(e) => setSeriesForm({ ...seriesForm, level: e.target.value })}
-                          className="w-full appearance-none text-xs p-2.5 pr-8 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer"
+                          className="w-full appearance-none text-xs p-2.5 pr-8 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7] cursor-pointer"
                         >
                           <option value="beginner">Cơ bản</option>
                           <option value="intermediate">Trung cấp</option>
                           <option value="advanced">Chuyên sâu</option>
                         </select>
-                        <ChevronDown className="w-3.5 h-3.5 text-zinc-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                        <ChevronDown className="w-3.5 h-3.5 text-zinc-400 dark:text-[#828bb8] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                      <label className="block text-xs font-semibold text-zinc-700 dark:text-[#828bb8] mb-1">
                         Trạng thái
                       </label>
                       <div className="relative">
                         <select
                           value={seriesForm.status}
                           onChange={(e) => setSeriesForm({ ...seriesForm, status: e.target.value })}
-                          className="w-full appearance-none text-xs p-2.5 pr-8 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer"
+                          className="w-full appearance-none text-xs p-2.5 pr-8 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7] cursor-pointer"
                         >
                           <option value="updating">Đang cập nhật</option>
                           <option value="completed">Đã hoàn thành</option>
                           <option value="upcoming">Sắp ra mắt</option>
                         </select>
-                        <ChevronDown className="w-3.5 h-3.5 text-zinc-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                        <ChevronDown className="w-3.5 h-3.5 text-zinc-400 dark:text-[#828bb8] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                       </div>
                     </div>
                   </div>
 
                   {/* Public switch */}
-                  <div className="flex items-center justify-between p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200 dark:border-zinc-800">
+                  <div className="flex items-center justify-between p-3.5 rounded bg-zinc-50 dark:bg-[#1e202f] border border-zinc-300 dark:border-[#292e42]">
                     <div>
-                      <span className="text-xs font-bold text-zinc-800 dark:text-zinc-200 block">
+                      <span className="text-xs font-bold text-zinc-900 dark:text-[#c0caf5] block">
                         Hiển thị công khai
                       </span>
-                      <span className="text-[11px] text-zinc-500 block mt-0.5">
+                      <span className="text-[11px] text-zinc-500 dark:text-[#828bb8] block mt-0.5">
                         {seriesForm.is_published ? 'Hiển thị cho độc giả xem trên trang Series' : 'Tạm ẩn Series khỏi trang công khai'}
                       </span>
                     </div>
                     <button
                       type="button"
                       onClick={() => setSeriesForm({ ...seriesForm, is_published: !seriesForm.is_published })}
-                      className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500 ${
-                        seriesForm.is_published ? 'bg-indigo-600' : 'bg-zinc-300 dark:bg-zinc-700'
+                      className={`relative inline-flex h-5 w-9 items-center rounded-sm border transition-colors focus:outline-none ${
+                        seriesForm.is_published
+                          ? 'bg-blue-600 border-blue-600 dark:bg-[#7aa2f7] dark:border-[#7aa2f7]'
+                          : 'bg-zinc-300 border-zinc-400 dark:bg-[#1a1b26] dark:border-[#292e42]'
                       }`}
                     >
                       <span
-                        className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white transition-transform ${
-                          seriesForm.is_published ? 'translate-x-4' : 'translate-x-1'
+                        className={`inline-block h-3.5 w-3.5 transform rounded-sm bg-white dark:bg-[#1a1b26] transition-transform ${
+                          seriesForm.is_published ? 'translate-x-4' : 'translate-x-0.5'
                         }`}
                       />
                     </button>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                    <label className="block text-xs font-semibold text-zinc-700 dark:text-[#828bb8] mb-1">
                       Mô tả lộ trình học tập
                     </label>
                     <textarea
@@ -713,18 +720,18 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
                       value={seriesForm.description}
                       onChange={(e) => setSeriesForm({ ...seriesForm, description: e.target.value })}
                       placeholder="Chuỗi bài viết hướng dẫn..."
-                      className="w-full text-xs p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      className="w-full text-xs p-2.5 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                     />
                   </div>
 
                   {/* Cover image (compact 16:9) */}
                   <div>
                     <div className="flex items-center justify-between mb-1">
-                      <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                      <label className="text-xs font-semibold text-zinc-700 dark:text-[#828bb8]">
                         Ảnh bìa Series (16:9)
                       </label>
                       {seriesForm.cover_image && (
-                        <label className="text-xs text-indigo-600 dark:text-indigo-400 font-semibold cursor-pointer hover:underline">
+                        <label className="text-xs text-blue-600 dark:text-[#7aa2f7] font-semibold cursor-pointer hover:underline">
                           Đổi ảnh
                           <input type="file" accept="image/*" onChange={handleUploadCover} className="hidden" />
                         </label>
@@ -732,17 +739,17 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
                     </div>
 
                     {seriesForm.cover_image ? (
-                      <div className="relative group rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-700 aspect-video max-h-48 bg-zinc-100 dark:bg-zinc-800 shadow-sm">
+                      <div className="relative group rounded overflow-hidden border border-zinc-300 dark:border-[#292e42] aspect-video max-h-48 bg-zinc-100 dark:bg-[#1a1b26]">
                         <img src={seriesForm.cover_image} alt="Cover" className="w-full h-full object-cover" />
-                        <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
-                          <label className="cursor-pointer px-3 py-1.5 rounded-lg bg-white/95 hover:bg-white text-zinc-900 text-xs font-bold shadow-md transition">
+                        <div className="absolute inset-0 bg-black/65 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+                          <label className="cursor-pointer px-3 py-1.5 rounded bg-white hover:bg-zinc-100 text-zinc-900 text-xs font-bold border border-zinc-300 transition-colors">
                             Đổi ảnh
                             <input type="file" accept="image/*" onChange={handleUploadCover} className="hidden" />
                           </label>
                           <button
                             type="button"
                             onClick={() => setSeriesForm({ ...seriesForm, cover_image: '' })}
-                            className="px-3 py-1.5 rounded-lg bg-red-600/90 hover:bg-red-600 text-white text-xs font-bold shadow-md transition flex items-center gap-1"
+                            className="px-3 py-1.5 rounded bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition-colors flex items-center gap-1"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                             <span>Xóa</span>
@@ -750,9 +757,9 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
                         </div>
                       </div>
                     ) : (
-                      <label className="border-2 border-dashed border-zinc-200 dark:border-zinc-800 hover:border-indigo-500 dark:hover:border-indigo-400 rounded-xl p-4 flex flex-col items-center justify-center gap-1.5 cursor-pointer transition">
-                        <Upload className="w-5 h-5 text-zinc-400" />
-                        <span className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                      <label className="border border-dashed border-zinc-300 dark:border-[#292e42] hover:border-blue-600 dark:hover:border-[#7aa2f7] rounded p-4 flex flex-col items-center justify-center gap-1.5 cursor-pointer bg-zinc-50 dark:bg-[#1a1b26] transition-colors">
+                        <Upload className="w-5 h-5 text-zinc-400 dark:text-[#828bb8]" />
+                        <span className="text-xs font-semibold text-zinc-700 dark:text-[#c0caf5]">
                           {isUploading ? 'Đang tải lên...' : 'Chọn hoặc kéo thả ảnh bìa'}
                         </span>
                         <input type="file" accept="image/*" onChange={handleUploadCover} className="hidden" disabled={isUploading} />
@@ -761,18 +768,18 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
                   </div>
 
                   {/* Action Footer */}
-                  <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-end gap-2">
+                  <div className="pt-3 border-t border-zinc-300 dark:border-[#292e42] flex items-center justify-end gap-2">
                     <button
                       type="button"
                       onClick={() => setIsModalOpen(false)}
-                      className="px-4 py-2 rounded-xl border border-zinc-200 dark:border-zinc-800 text-xs font-semibold text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition"
+                      className="px-4 py-2 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-xs font-semibold text-zinc-700 dark:text-[#c0caf5] hover:bg-zinc-100 dark:hover:bg-[#1e202f] transition-colors"
                     >
                       Hủy bỏ
                     </button>
                     <button
                       type="submit"
                       disabled={isSaving}
-                      className="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-md transition disabled:opacity-50"
+                      className="px-5 py-2 rounded bg-blue-600 hover:bg-blue-700 dark:bg-[#7aa2f7] dark:hover:bg-[#7aa2f7]/90 text-white dark:text-[#1a1b26] text-xs font-bold transition-colors disabled:opacity-50"
                     >
                       {isSaving ? 'Đang lưu...' : editingSeriesId ? 'Lưu Thông Tin Series' : 'Tạo Series Mới'}
                     </button>
@@ -784,22 +791,22 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
               {editingSeriesId && activeFormTab === 'curriculum' && (
                 <div className="space-y-6">
                   {/* Box Thêm bài học mới */}
-                  <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-200 dark:border-zinc-800 space-y-3">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider flex items-center gap-1.5">
-                        <Plus className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                  <div className="p-4 rounded bg-zinc-50 dark:bg-[#1e202f] border border-zinc-300 dark:border-[#292e42] space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-xs font-bold text-zinc-900 dark:text-[#c0caf5] uppercase tracking-wider flex items-center gap-1.5">
+                        <Plus className="w-4 h-4 text-blue-600 dark:text-[#7aa2f7]" />
                         <span>Thêm mục vào lộ trình</span>
                       </span>
 
                       {/* Switcher: Bài viết | Video | Dự kiến */}
-                      <div className="inline-flex rounded-lg p-0.5 bg-zinc-200 dark:bg-zinc-700/60 text-[11px] font-semibold">
+                      <div className="inline-flex rounded border border-zinc-300 dark:border-[#292e42] p-0.5 bg-zinc-200/70 dark:bg-[#1a1b26] text-[11px] font-semibold">
                         <button
                           type="button"
                           onClick={() => setItemTypeTab('post')}
-                          className={`px-2.5 py-1 rounded-md transition flex items-center gap-1 ${
+                          className={`px-2.5 py-1 rounded-sm transition-colors flex items-center gap-1 ${
                             itemTypeTab === 'post'
-                              ? 'bg-white dark:bg-zinc-900 text-indigo-600 dark:text-indigo-400 shadow-xs'
-                              : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
+                              ? 'bg-white dark:bg-[#24283b] text-blue-600 dark:text-[#7aa2f7] border border-zinc-300 dark:border-[#292e42]'
+                              : 'text-zinc-600 dark:text-[#828bb8] hover:text-zinc-900 dark:hover:text-[#c0caf5]'
                           }`}
                         >
                           <FileText className="w-3 h-3" />
@@ -809,10 +816,10 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
                         <button
                           type="button"
                           onClick={() => setItemTypeTab('video')}
-                          className={`px-2.5 py-1 rounded-md transition flex items-center gap-1 ${
+                          className={`px-2.5 py-1 rounded-sm transition-colors flex items-center gap-1 ${
                             itemTypeTab === 'video'
-                              ? 'bg-white dark:bg-zinc-900 text-indigo-600 dark:text-indigo-400 shadow-xs'
-                              : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
+                              ? 'bg-white dark:bg-[#24283b] text-blue-600 dark:text-[#7aa2f7] border border-zinc-300 dark:border-[#292e42]'
+                              : 'text-zinc-600 dark:text-[#828bb8] hover:text-zinc-900 dark:hover:text-[#c0caf5]'
                           }`}
                         >
                           <VideoIcon className="w-3 h-3" />
@@ -822,10 +829,10 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
                         <button
                           type="button"
                           onClick={() => setItemTypeTab('placeholder')}
-                          className={`px-2.5 py-1 rounded-md transition flex items-center gap-1 ${
+                          className={`px-2.5 py-1 rounded-sm transition-colors flex items-center gap-1 ${
                             itemTypeTab === 'placeholder'
-                              ? 'bg-white dark:bg-zinc-900 text-amber-600 dark:text-amber-400 shadow-xs'
-                              : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
+                              ? 'bg-white dark:bg-[#24283b] text-amber-700 dark:text-[#e0af68] border border-zinc-300 dark:border-[#292e42]'
+                              : 'text-zinc-600 dark:text-[#828bb8] hover:text-zinc-900 dark:hover:text-[#c0caf5]'
                           }`}
                         >
                           <Lock className="w-3 h-3" />
@@ -836,7 +843,7 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
 
                     {/* Tùy chọn Tên phần / Section Header */}
                     <div>
-                      <label className="block text-[11px] font-semibold text-zinc-600 dark:text-zinc-400 mb-1">
+                      <label className="block text-[11px] font-semibold text-zinc-700 dark:text-[#828bb8] mb-1">
                         Thuộc phần (Tùy chọn)
                       </label>
                       <input
@@ -844,7 +851,7 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
                         value={sectionTitleInput}
                         onChange={(e) => setSectionTitleInput(e.target.value)}
                         placeholder="VD: Phần 1: Nền tảng & Cấu trúc cơ bản"
-                        className="w-full text-xs p-2 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                        className="w-full text-xs p-2 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                       />
                     </div>
 
@@ -852,20 +859,20 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
                     {itemTypeTab === 'post' && (
                       <div className="space-y-2">
                         <div className="relative">
-                          <Search className="w-3.5 h-3.5 text-zinc-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+                          <Search className="w-3.5 h-3.5 text-zinc-400 dark:text-[#828bb8] absolute left-2.5 top-1/2 -translate-y-1/2" />
                           <input
                             type="text"
                             value={itemSearchQuery}
                             onChange={(e) => setItemSearchQuery(e.target.value)}
                             placeholder="Lọc bài viết chưa gán..."
-                            className="w-full text-xs pl-8 pr-3 py-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            className="w-full text-xs pl-8 pr-3 py-1.5 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                           />
                         </div>
 
                         <select
                           value={selectedPostId}
                           onChange={(e) => setSelectedPostId(e.target.value)}
-                          className="w-full text-xs p-2 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                          className="w-full text-xs p-2 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                         >
                           <option value="">-- Chọn bài viết ({filteredAvailablePosts.length} khả dụng) --</option>
                           {filteredAvailablePosts.map(p => (
@@ -880,20 +887,20 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
                     {itemTypeTab === 'video' && (
                       <div className="space-y-2">
                         <div className="relative">
-                          <Search className="w-3.5 h-3.5 text-zinc-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+                          <Search className="w-3.5 h-3.5 text-zinc-400 dark:text-[#828bb8] absolute left-2.5 top-1/2 -translate-y-1/2" />
                           <input
                             type="text"
                             value={itemSearchQuery}
                             onChange={(e) => setItemSearchQuery(e.target.value)}
                             placeholder="Lọc video chưa gán..."
-                            className="w-full text-xs pl-8 pr-3 py-1.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            className="w-full text-xs pl-8 pr-3 py-1.5 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                           />
                         </div>
 
                         <select
                           value={selectedVideoId}
                           onChange={(e) => setSelectedVideoId(e.target.value)}
-                          className="w-full text-xs p-2 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                          className="w-full text-xs p-2 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                         >
                           <option value="">-- Chọn Video ({filteredAvailableVideos.length} khả dụng) --</option>
                           {filteredAvailableVideos.map(v => (
@@ -913,7 +920,7 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
                             value={placeholderData.title}
                             onChange={(e) => setPlaceholderData({ ...placeholderData, title: e.target.value })}
                             placeholder="Tiêu đề bài học dự kiến *"
-                            className="w-full text-xs p-2 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            className="w-full text-xs p-2 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                           />
                         </div>
 
@@ -923,14 +930,14 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
                             value={placeholderData.duration}
                             onChange={(e) => setPlaceholderData({ ...placeholderData, duration: e.target.value })}
                             placeholder="Thời lượng (VD: 15 phút)"
-                            className="text-xs p-2 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            className="text-xs p-2 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                           />
                           <input
                             type="text"
                             value={placeholderData.note}
                             onChange={(e) => setPlaceholderData({ ...placeholderData, note: e.target.value })}
                             placeholder="Ghi chú (VD: Sắp ra mắt)"
-                            className="text-xs p-2 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            className="text-xs p-2 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                           />
                         </div>
                       </div>
@@ -940,7 +947,7 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
                       type="button"
                       disabled={isSubmittingItem}
                       onClick={handleAddItem}
-                      className="w-full py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition disabled:opacity-50"
+                      className="w-full py-2 rounded bg-blue-600 hover:bg-blue-700 dark:bg-[#7aa2f7] dark:hover:bg-[#7aa2f7]/90 text-white dark:text-[#1a1b26] text-xs font-bold transition-colors disabled:opacity-50"
                     >
                       {isSubmittingItem ? 'Đang thêm...' : '+ Thêm mục vào lộ trình'}
                     </button>
@@ -948,19 +955,19 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
 
                   {/* Danh sách các bài học hiện tại trong Series */}
                   <div className="space-y-2">
-                    <div className="flex items-center justify-between pb-2 border-b border-zinc-200 dark:border-zinc-800">
-                      <span className="text-xs font-bold text-zinc-900 dark:text-zinc-100">
+                    <div className="flex items-center justify-between pb-2 border-b border-zinc-300 dark:border-[#292e42]">
+                      <span className="text-xs font-bold text-zinc-900 dark:text-[#c0caf5]">
                         Nội dung lộ trình ({currentItems.length} mục)
                       </span>
-                      <span className="text-[11px] text-zinc-400">
+                      <span className="text-[11px] text-zinc-500 dark:text-[#828bb8]">
                         Dùng nút mũi tên để đổi thứ tự
                       </span>
                     </div>
 
                     {currentItems.length === 0 ? (
-                      <div className="p-8 text-center border border-dashed border-zinc-200 dark:border-zinc-800 rounded-xl">
-                        <BookOpen className="w-8 h-8 mx-auto text-zinc-400 stroke-1 mb-1" />
-                        <p className="text-xs text-zinc-500">Chưa có bài học nào trong lộ trình này.</p>
+                      <div className="p-8 text-center border border-dashed border-zinc-300 dark:border-[#292e42] rounded bg-zinc-50 dark:bg-[#1a1b26]">
+                        <BookOpen className="w-8 h-8 mx-auto text-zinc-400 dark:text-[#828bb8] stroke-1 mb-1" />
+                        <p className="text-xs text-zinc-500 dark:text-[#828bb8]">Chưa có bài học nào trong lộ trình này.</p>
                       </div>
                     ) : (
                       <div className="space-y-2 max-h-[350px] overflow-y-auto pr-1">
@@ -972,7 +979,7 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
                           return (
                             <div
                               key={item.id || idx}
-                              className="p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 flex items-center justify-between gap-3 text-xs"
+                              className="p-2.5 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] flex items-center justify-between gap-3 text-xs"
                             >
                               <div className="flex items-center gap-2.5 min-w-0 flex-1">
                                 {/* Up / Down Controls */}
@@ -981,7 +988,7 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
                                     type="button"
                                     disabled={idx === 0}
                                     onClick={() => handleMoveItem(idx, -1)}
-                                    className="p-0.5 text-zinc-400 hover:text-indigo-600 disabled:opacity-20 rounded hover:bg-zinc-200 dark:hover:bg-zinc-700 transition"
+                                    className="p-0.5 text-zinc-400 dark:text-[#828bb8] hover:text-blue-600 dark:hover:text-[#7aa2f7] disabled:opacity-20 rounded-sm hover:bg-zinc-200 dark:hover:bg-[#24283b] transition-colors"
                                     title="Di chuyển lên trên"
                                   >
                                     <ChevronUp className="w-3.5 h-3.5" />
@@ -990,7 +997,7 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
                                     type="button"
                                     disabled={idx === arr.length - 1}
                                     onClick={() => handleMoveItem(idx, 1)}
-                                    className="p-0.5 text-zinc-400 hover:text-indigo-600 disabled:opacity-20 rounded hover:bg-zinc-200 dark:hover:bg-zinc-700 transition"
+                                    className="p-0.5 text-zinc-400 dark:text-[#828bb8] hover:text-blue-600 dark:hover:text-[#7aa2f7] disabled:opacity-20 rounded-sm hover:bg-zinc-200 dark:hover:bg-[#24283b] transition-colors"
                                     title="Di chuyển xuống dưới"
                                   >
                                     <ChevronDown className="w-3.5 h-3.5" />
@@ -998,17 +1005,17 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
                                 </div>
 
                                 {/* Số thứ tự bước */}
-                                <span className="w-6 h-6 rounded-lg bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-400 font-mono font-bold text-[11px] flex items-center justify-center shrink-0">
+                                <span className="w-6 h-6 rounded-sm bg-white dark:bg-[#24283b] border border-zinc-300 dark:border-[#292e42] text-zinc-700 dark:text-[#c0caf5] font-mono font-bold text-[11px] flex items-center justify-center shrink-0">
                                   {idx + 1}
                                 </span>
 
                                 {/* Icon Type */}
-                                <span className={`p-1.5 rounded-lg shrink-0 ${
+                                <span className={`p-1.5 rounded-sm border shrink-0 ${
                                   isPost
-                                    ? 'bg-blue-500/10 text-blue-500'
+                                    ? 'bg-blue-50 text-blue-600 border-blue-300 dark:bg-[#7aa2f7]/15 dark:text-[#7aa2f7] dark:border-[#7aa2f7]/40'
                                     : isVideo
-                                    ? 'bg-rose-500/10 text-rose-500'
-                                    : 'bg-amber-500/10 text-amber-500'
+                                    ? 'bg-rose-50 text-rose-600 border-rose-300 dark:bg-[#f7768e]/15 dark:text-[#f7768e] dark:border-[#f7768e]/40'
+                                    : 'bg-amber-50 text-amber-700 border-amber-300 dark:bg-[#e0af68]/15 dark:text-[#e0af68] dark:border-[#e0af68]/40'
                                 }`}>
                                   {isPost && <FileText className="w-3.5 h-3.5" />}
                                   {isVideo && <VideoIcon className="w-3.5 h-3.5" />}
@@ -1018,14 +1025,14 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
                                 {/* Nội dung item */}
                                 <div className="min-w-0 flex-1">
                                   {item.section_title && (
-                                    <span className="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 block uppercase truncate">
+                                    <span className="text-[10px] font-bold text-blue-600 dark:text-[#7aa2f7] block uppercase truncate">
                                       {item.section_title}
                                     </span>
                                   )}
-                                  <p className="font-semibold text-zinc-900 dark:text-zinc-100 truncate">
+                                  <p className="font-semibold text-zinc-900 dark:text-[#c0caf5] truncate">
                                     {item.title}
                                   </p>
-                                  <p className="text-[11px] text-zinc-400 truncate mt-0.5">
+                                  <p className="text-[11px] text-zinc-500 dark:text-[#828bb8] truncate mt-0.5">
                                     <span className="capitalize">{item.item_type}</span> • {item.duration || 'N/A'}
                                     {item.note && ` • ${item.note}`}
                                   </p>
@@ -1036,7 +1043,7 @@ export default function SeriesTab({ allPosts = [], allVideos = [], onSeriesUpdat
                               <button
                                 type="button"
                                 onClick={() => handleRemoveItem(item.id, item.title)}
-                                className="px-2 py-1 text-zinc-400 hover:text-rose-500 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/20 text-[11px] font-semibold transition shrink-0"
+                                className="px-2 py-1 text-red-600 dark:text-[#f7768e] rounded-sm border border-red-300 dark:border-[#f7768e]/40 hover:bg-red-50 dark:hover:bg-[#f7768e]/15 text-[11px] font-semibold transition-colors shrink-0"
                                 title="Gỡ khỏi chuỗi bài học"
                               >
                                 Gỡ

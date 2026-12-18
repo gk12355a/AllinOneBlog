@@ -200,7 +200,7 @@ export default function AdminDashboard() {
           label: t('admin.tab_messages') || 'Tin nhắn liên hệ', 
           icon: Mail, 
           badge: unreadMessagesCount > 0 ? unreadMessagesCount : null,
-          badgeColor: 'bg-amber-500 text-white'
+          badgeColor: 'bg-amber-100 text-amber-800 border border-amber-300 dark:bg-[#e0af68]/15 dark:text-[#e0af68] dark:border-[#e0af68]/40'
         }
       ]
     },
@@ -214,7 +214,7 @@ export default function AdminDashboard() {
           label: t('admin.tab_users') || 'Quản lý Người dùng', 
           icon: Users,
           badge: lockedUsersCount > 0 ? `${lockedUsersCount} khóa` : null,
-          badgeColor: 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20'
+          badgeColor: 'bg-rose-100 text-rose-700 border border-rose-300 dark:bg-[#f7768e]/15 dark:text-[#f7768e] dark:border-[#f7768e]/40'
         },
         { key: 'audit-logs', label: t('admin.tab_audit_logs') || 'Nhật ký hoạt động', icon: History },
         { key: 'mcp-tokens', label: 'MCP & API Tokens', icon: Cpu }
@@ -229,67 +229,68 @@ export default function AdminDashboard() {
 
   if (loading) {
     return (
-      <div className="max-w-6xl mx-auto px-4 py-20 text-center">
-        <div className="inline-block animate-spin w-8 h-8 border-4 border-indigo-600 border-t-transparent rounded-full mb-4"></div>
-        <p className="text-zinc-500">{t('loading') || 'Đang tải dữ liệu...'}</p>
+      <div className="max-w-6xl mx-auto px-4 py-20 text-center font-mono">
+        <div className="inline-block animate-spin w-7 h-7 border-2 border-blue-600 dark:border-[#7aa2f7] border-t-transparent rounded-full mb-4"></div>
+        <p className="text-xs text-zinc-600 dark:text-[#828bb8]">$ adminctl --init :: {t('loading') || 'Đang tải dữ liệu...'}</p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] flex flex-col md:flex-row bg-zinc-50 dark:bg-zinc-950">
+    <div className="min-h-[calc(100vh-3.5rem)] flex flex-col md:flex-row bg-zinc-50 dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] font-mono">
       
       {/* Mobile Drawer Backdrop */}
       {isMobileOpen && (
         <div 
           onClick={() => setIsMobileOpen(false)}
-          className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm md:hidden animate-fade-in"
+          className="fixed inset-0 z-40 bg-black/70 md:hidden animate-fade-in"
         />
       )}
 
-      {/* Sidebar Navigation */}
+      {/* TUI Sidebar Navigation */}
       <aside className={`
-        fixed md:sticky top-16 z-40 h-[calc(100vh-4rem)] bg-white dark:bg-zinc-900/90 border-r border-zinc-200 dark:border-zinc-800/80 transition-all duration-300 flex flex-col
+        fixed md:sticky top-14 z-40 h-[calc(100vh-3.5rem)] bg-white dark:bg-[#24283b] border-r border-zinc-300 dark:border-[#292e42] transition-all duration-200 flex flex-col font-mono
         ${isMobileOpen ? 'translate-x-0 w-64' : '-translate-x-full md:translate-x-0'}
-        ${isCollapsed ? 'md:w-18' : 'md:w-64'}
+        ${isCollapsed ? 'md:w-16' : 'md:w-64'}
       `}>
         {/* Sidebar Header & Collapse Toggle */}
-        <div className="p-3 border-b border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between">
+        <div className="p-2.5 border-b border-zinc-300 dark:border-[#292e42] bg-zinc-100 dark:bg-[#1e202f] flex items-center justify-between">
           {!isCollapsed ? (
-            <span className="text-xs font-bold uppercase tracking-wider text-zinc-400 px-2 truncate">
-              {lang === 'vi' ? 'Menu Quản Trị' : 'Admin Navigation'}
+            <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-700 dark:text-[#c0caf5] px-1.5 truncate flex items-center gap-1.5">
+              <span className="text-emerald-700 dark:text-[#9ece6a]">$</span>
+              <span>{lang === 'vi' ? 'adminctl // menu' : 'adminctl // nav'}</span>
             </span>
           ) : (
             <div className="w-full flex justify-center">
-              <span className="w-2 h-2 rounded-full bg-indigo-600" />
+              <span className="w-2 h-2 rounded-full bg-emerald-600 dark:bg-[#9ece6a]" />
             </div>
           )}
           
           <button
             type="button"
             onClick={() => setIsCollapsed(!isCollapsed)}
-            className="hidden md:flex p-1.5 rounded-lg text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition"
+            className="hidden md:flex p-1 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-600 dark:text-[#828bb8] hover:text-zinc-900 dark:hover:text-[#c0caf5] hover:border-blue-600 dark:hover:border-[#7aa2f7] transition-colors"
             title={isCollapsed ? 'Mở rộng menu' : 'Thu gọn menu'}
           >
-            {isCollapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
+            {isCollapsed ? <ChevronRight className="w-3.5 h-3.5" /> : <ChevronLeft className="w-3.5 h-3.5" />}
           </button>
 
           <button
             type="button"
             onClick={() => setIsMobileOpen(false)}
-            className="md:hidden p-1.5 rounded-lg text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200"
+            className="md:hidden p-1 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-600 dark:text-[#828bb8] hover:text-zinc-900 dark:hover:text-[#c0caf5]"
           >
-            <X className="w-4 h-4" />
+            <X className="w-3.5 h-3.5" />
           </button>
         </div>
 
         {/* Scrollable Navigation Groups */}
-        <nav className="flex-1 overflow-y-auto p-3 space-y-6 [scrollbar-width:thin]">
+        <nav className="flex-1 overflow-y-auto p-2.5 space-y-5 [scrollbar-width:thin]">
           {NAV_GROUPS.map((grp) => (
             <div key={grp.groupKey} className="space-y-1">
               {!isCollapsed && (
-                <div className="px-2.5 mb-1.5 text-[10px] font-bold tracking-wider text-zinc-400 dark:text-zinc-500 uppercase">
-                  {lang === 'vi' ? grp.groupLabelVi : grp.groupLabelEn}
+                <div className="px-2 mb-1 text-[10px] font-bold tracking-widest text-zinc-500 dark:text-[#828bb8] uppercase">
+                  // {lang === 'vi' ? grp.groupLabelVi : grp.groupLabelEn}
                 </div>
               )}
 
@@ -302,27 +303,27 @@ export default function AdminDashboard() {
                     key={item.key}
                     type="button"
                     onClick={() => handleSelectTab(item.key)}
-                    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium transition-all group ${
+                    className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded text-xs transition-colors group border ${
                       isActive
-                        ? 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 font-semibold shadow-xs border border-indigo-200 dark:border-indigo-800/40'
-                        : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100/80 dark:hover:bg-zinc-800/50'
+                        ? 'bg-blue-50 dark:bg-[#1e202f] text-blue-700 dark:text-[#7aa2f7] font-bold border-blue-600/50 dark:border-[#7aa2f7]/60 border-l-2 border-l-blue-600 dark:border-l-[#7aa2f7]'
+                        : 'border-transparent text-zinc-700 dark:text-[#c0caf5] hover:bg-zinc-100 dark:hover:bg-[#1e202f] hover:border-zinc-300 dark:hover:border-[#292e42] font-medium'
                     } ${isCollapsed ? 'justify-center px-0' : ''}`}
                     title={isCollapsed ? item.label : undefined}
                   >
                     <Icon className={`w-4 h-4 flex-shrink-0 ${
-                      isActive ? 'text-indigo-600 dark:text-indigo-400' : 'text-zinc-400 group-hover:text-zinc-600 dark:group-hover:text-zinc-300'
+                      isActive ? 'text-blue-600 dark:text-[#7aa2f7]' : 'text-zinc-500 dark:text-[#828bb8] group-hover:text-zinc-900 dark:group-hover:text-[#c0caf5]'
                     }`} />
                     
                     {!isCollapsed && (
                       <>
                         <span className="truncate flex-1 text-left">{item.label}</span>
                         {item.badge ? (
-                          <span className={`px-1.5 py-0.2 rounded-full text-[10px] font-bold ${item.badgeColor || 'bg-indigo-100 text-indigo-700'}`}>
+                          <span className={`px-1.5 py-0.5 rounded-sm text-[10px] font-bold ${item.badgeColor || 'bg-blue-100 text-blue-700 dark:bg-[#7aa2f7]/15 dark:text-[#7aa2f7]'}`}>
                             {item.badge}
                           </span>
                         ) : item.count !== undefined ? (
-                          <span className="text-[11px] text-zinc-400 font-mono">
-                            {item.count}
+                          <span className="text-[11px] text-zinc-500 dark:text-[#828bb8] font-mono">
+                            [{item.count}]
                           </span>
                         ) : null}
                       </>
@@ -338,24 +339,29 @@ export default function AdminDashboard() {
       {/* Main Workspace Content Area */}
       <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8">
         {/* Top Action Bar (Mobile Menu Trigger + Refresh Data) */}
-        <div className="flex items-center justify-between pb-4 mb-6 border-b border-zinc-200 dark:border-zinc-800 gap-4">
-          <div className="flex items-center gap-3">
+        <div className="flex items-center justify-between pb-4 mb-6 border-b border-zinc-300 dark:border-[#292e42] gap-4">
+          <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setIsMobileOpen(true)}
-              className="md:hidden p-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300"
+              className="md:hidden p-2 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#24283b] text-zinc-700 dark:text-[#c0caf5] hover:border-blue-600 dark:hover:border-[#7aa2f7]"
               title="Mở menu"
             >
               <Menu className="w-4 h-4" />
             </button>
-            <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-100 truncate">
-              {NAV_GROUPS.flatMap(g => g.items).find(i => i.key === activeTab)?.label || t('admin.dashboard_title')}
-            </h1>
+            <div className="min-w-0">
+              <div className="text-[11px] font-bold text-emerald-700 dark:text-[#9ece6a] truncate">
+                $ adminctl --tab={activeTab}
+              </div>
+              <h1 className="text-lg sm:text-xl font-bold tracking-tight text-zinc-900 dark:text-[#c0caf5] truncate">
+                {NAV_GROUPS.flatMap(g => g.items).find(i => i.key === activeTab)?.label || t('admin.dashboard_title')}
+              </h1>
+            </div>
           </div>
 
           <button
             onClick={() => fetchAdminData(false)}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-semibold rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition shadow-xs"
+            className="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-semibold rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#24283b] text-zinc-800 dark:text-[#c0caf5] hover:border-blue-600 dark:hover:border-[#7aa2f7] hover:text-blue-600 dark:hover:text-[#7aa2f7] transition-colors shrink-0"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">{t('admin.refresh_data')}</span>

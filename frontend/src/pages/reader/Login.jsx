@@ -63,124 +63,139 @@ export default function Login() {
   };
 
   return (
-    <div className="max-w-md mx-auto px-4 py-20">
-      <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-8 shadow-sm">
-        <div className="text-center mb-8">
-          <div className="w-12 h-12 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 rounded-xl flex items-center justify-center mx-auto mb-3">
-            {isRegister ? <UserPlus className="w-6 h-6" /> : <LogIn className="w-6 h-6" />}
+    <div className="max-w-md mx-auto px-2 sm:px-4 py-16 font-mono">
+      <div className="bg-white dark:bg-[#24283b] border border-zinc-300 dark:border-[#292e42] rounded overflow-hidden">
+        {/* Terminal Title Bar */}
+        <div className="px-4 py-2.5 bg-zinc-100 dark:bg-[#1e202f] border-b border-zinc-300 dark:border-[#292e42] flex items-center justify-between text-xs">
+          <div className="flex items-center gap-2">
+            <span className="w-2.5 h-2.5 rounded-full bg-rose-500 dark:bg-[#f7768e]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-amber-500 dark:bg-[#e0af68]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 dark:bg-[#9ece6a]" />
+            <span className="ml-1 font-bold text-blue-700 dark:text-[#7aa2f7]">
+              {isRegister ? '$ ssh register' : '$ ssh login'}
+            </span>
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 capitalize">
-            {isRegister ? (lang === 'vi' ? 'Đăng ký' : 'Sign Up') : (lang === 'vi' ? 'Đăng nhập' : 'Sign In')}
-          </h1>
-          <p className="text-xs text-zinc-500 mt-1">
-            {isRegister 
-              ? (lang === 'vi' ? 'Gia nhập cộng đồng lập trình & công nghệ' : 'Join our dev community') 
-              : (lang === 'vi' ? 'Đăng nhập để xem thư viện cá nhân & quản trị' : 'Sign in to access your library & admin features')}
-          </p>
+          <span className="text-[11px] text-zinc-500 dark:text-[#828bb8]">[auth]</span>
         </div>
 
-        {error && (
-          <div className="mb-6 p-3 rounded-lg bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900/40 text-red-600 dark:text-red-400 text-xs flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 shrink-0" />
-            <span>{error}</span>
-          </div>
-        )}
-
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
-              {lang === 'vi' ? 'Tên đăng nhập hoặc Email' : 'Username or Email'}
-            </label>
-            <div className="relative">
-              <User className="w-4 h-4 text-zinc-400 absolute left-3 top-3" />
-              <input
-                type="text"
-                required
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                placeholder={lang === 'vi' ? 'Nhập username hoặc email...' : 'e.g. johndoe'}
-                className="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-zinc-200 dark:border-zinc-800 bg-transparent text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-              />
+        <div className="p-6 sm:p-8">
+          <div className="text-center mb-7">
+            <div className="w-12 h-12 bg-blue-50 dark:bg-[#1a1b26] text-blue-600 dark:text-[#7aa2f7] border border-blue-300 dark:border-[#7aa2f7]/40 rounded flex items-center justify-center mx-auto mb-3">
+              {isRegister ? <UserPlus className="w-5 h-5" /> : <LogIn className="w-5 h-5" />}
             </div>
+            <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-[#c0caf5] capitalize">
+              {isRegister ? (lang === 'vi' ? 'Đăng ký' : 'Sign Up') : (lang === 'vi' ? 'Đăng nhập' : 'Sign In')}
+            </h1>
+            <p className="text-xs text-zinc-500 dark:text-[#828bb8] mt-1">
+              {isRegister
+                ? (lang === 'vi' ? 'Gia nhập cộng đồng lập trình & công nghệ' : 'Join our dev community')
+                : (lang === 'vi' ? 'Đăng nhập để xem thư viện cá nhân & quản trị' : 'Sign in to access your library & admin features')}
+            </p>
           </div>
 
-          {isRegister && (
+          {error && (
+            <div className="mb-5 p-3 rounded bg-rose-50 dark:bg-[#f7768e]/15 border border-rose-300 dark:border-[#f7768e]/40 text-rose-700 dark:text-[#f7768e] text-xs flex items-center gap-2 font-medium">
+              <AlertCircle className="w-4 h-4 shrink-0" />
+              <span>{error}</span>
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
-                Email
+              <label className="block text-xs font-bold text-zinc-700 dark:text-[#c0caf5] mb-1">
+                {lang === 'vi' ? 'Tên đăng nhập hoặc Email' : 'Username or Email'}
               </label>
               <div className="relative">
-                <Mail className="w-4 h-4 text-zinc-400 absolute left-3 top-3" />
+                <User className="w-4 h-4 text-zinc-400 dark:text-[#828bb8] absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
-                  type="email"
+                  type="text"
                   required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="name@example.com"
-                  className="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-zinc-200 dark:border-zinc-800 bg-transparent text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  placeholder={lang === 'vi' ? 'Nhập username hoặc email...' : 'e.g. johndoe'}
+                  className="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] placeholder:text-zinc-400 dark:placeholder:text-[#828bb8]/70 focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                 />
               </div>
             </div>
-          )}
 
-          <div>
-            <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
-              {lang === 'vi' ? 'Mật khẩu' : 'Password'}
-            </label>
-            <div className="relative">
-              <Lock className="w-4 h-4 text-zinc-400 absolute left-3 top-3" />
-              <input
-                type={showPassword ? 'text' : 'password'}
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
-                className="w-full pl-9 pr-10 py-2 text-sm rounded-lg border border-zinc-200 dark:border-zinc-800 bg-transparent text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-2.5 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 transition"
-                title={showPassword ? (lang === 'vi' ? 'Ẩn mật khẩu' : 'Hide password') : (lang === 'vi' ? 'Hiện mật khẩu' : 'Show password')}
-              >
-                {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-              </button>
+            {isRegister && (
+              <div>
+                <label className="block text-xs font-bold text-zinc-700 dark:text-[#c0caf5] mb-1">
+                  Email
+                </label>
+                <div className="relative">
+                  <Mail className="w-4 h-4 text-zinc-400 dark:text-[#828bb8] absolute left-3 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="name@example.com"
+                    className="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] placeholder:text-zinc-400 dark:placeholder:text-[#828bb8]/70 focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
+                  />
+                </div>
+              </div>
+            )}
+
+            <div>
+              <label className="block text-xs font-bold text-zinc-700 dark:text-[#c0caf5] mb-1">
+                {lang === 'vi' ? 'Mật khẩu' : 'Password'}
+              </label>
+              <div className="relative">
+                <Lock className="w-4 h-4 text-zinc-400 dark:text-[#828bb8] absolute left-3 top-1/2 -translate-y-1/2" />
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••"
+                  className="w-full pl-9 pr-10 py-2 text-xs sm:text-sm rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] placeholder:text-zinc-400 dark:placeholder:text-[#828bb8]/70 focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 dark:text-[#828bb8] hover:text-zinc-700 dark:hover:text-[#c0caf5] transition-colors"
+                  title={showPassword ? (lang === 'vi' ? 'Ẩn mật khẩu' : 'Hide password') : (lang === 'vi' ? 'Hiện mật khẩu' : 'Show password')}
+                >
+                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
+              </div>
             </div>
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full py-2.5 px-4 rounded bg-blue-600 hover:bg-blue-700 dark:bg-[#7aa2f7] dark:hover:bg-[#7aa2f7]/90 text-white dark:text-[#1a1b26] text-xs sm:text-sm font-bold transition-colors disabled:opacity-50 mt-2"
+            >
+              {loading ? (lang === 'vi' ? 'Đang xử lý...' : t('loading')) : (isRegister ? (lang === 'vi' ? 'Đăng ký tài khoản' : t('register')) : (lang === 'vi' ? 'Đăng nhập' : t('login')))}
+            </button>
+          </form>
+
+          <div className="mt-6 pt-5 border-t border-dashed border-zinc-300 dark:border-[#292e42] text-center text-xs text-zinc-500 dark:text-[#828bb8]">
+            {isRegister ? (
+              <p>
+                {lang === 'vi' ? 'Đã có tài khoản? ' : 'Already have an account? '}
+                <button
+                  type="button"
+                  onClick={() => { setIsRegister(false); setError(''); }}
+                  className="text-blue-600 dark:text-[#7aa2f7] font-bold hover:underline"
+                >
+                  {lang === 'vi' ? 'Đăng nhập ngay' : 'Sign in'}
+                </button>
+              </p>
+            ) : (
+              <p>
+                {lang === 'vi' ? 'Chưa có tài khoản? ' : "Don't have an account? "}
+                <button
+                  type="button"
+                  onClick={() => { setIsRegister(true); setError(''); }}
+                  className="text-blue-600 dark:text-[#7aa2f7] font-bold hover:underline"
+                >
+                  {lang === 'vi' ? 'Đăng ký tài khoản' : 'Sign up'}
+                </button>
+              </p>
+            )}
           </div>
-
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full py-2.5 px-4 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition disabled:opacity-50 mt-2 shadow-xs"
-          >
-            {loading ? (lang === 'vi' ? 'Đang xử lý...' : t('loading')) : (isRegister ? (lang === 'vi' ? 'Đăng ký tài khoản' : t('register')) : (lang === 'vi' ? 'Đăng nhập' : t('login')))}
-          </button>
-        </form>
-
-        <div className="mt-6 pt-6 border-t border-zinc-100 dark:border-zinc-800/80 text-center text-xs text-zinc-500">
-          {isRegister ? (
-            <p>
-              {lang === 'vi' ? 'Đã có tài khoản? ' : 'Already have an account? '}
-              <button
-                type="button"
-                onClick={() => { setIsRegister(false); setError(''); }}
-                className="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline"
-              >
-                {lang === 'vi' ? 'Đăng nhập ngay' : 'Sign in'}
-              </button>
-            </p>
-          ) : (
-            <p>
-              {lang === 'vi' ? 'Chưa có tài khoản? ' : "Don't have an account? "}
-              <button
-                type="button"
-                onClick={() => { setIsRegister(true); setError(''); }}
-                className="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline"
-              >
-                {lang === 'vi' ? 'Đăng ký tài khoản' : 'Sign up'}
-              </button>
-            </p>
-          )}
         </div>
       </div>
     </div>

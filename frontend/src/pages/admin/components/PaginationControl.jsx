@@ -31,26 +31,26 @@ export default function PaginationControl({
   if (totalItems === 0) return null;
 
   return (
-    <div className={`p-3.5 border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-800/30 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-600 dark:text-zinc-400 rounded-b-2xl ${className}`}>
+    <div className={`p-3 border-t border-zinc-300 dark:border-[#292e42] bg-zinc-100/80 dark:bg-[#1e202f] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-zinc-600 dark:text-[#828bb8] rounded-b ${className}`}>
       {/* Thống kê và chọn số dòng */}
       <div className="flex flex-wrap items-center gap-3">
         <span>
           {lang === 'vi' ? 'Hiển thị' : 'Showing'}{' '}
-          <strong className="text-zinc-900 dark:text-zinc-100">{startIndex}</strong> -{' '}
-          <strong className="text-zinc-900 dark:text-zinc-100">{endIndex}</strong> /{' '}
-          <strong className="text-zinc-900 dark:text-zinc-100">{totalItems}</strong>{' '}
+          <strong className="text-zinc-900 dark:text-[#c0caf5]">{startIndex}</strong> -{' '}
+          <strong className="text-zinc-900 dark:text-[#c0caf5]">{endIndex}</strong> /{' '}
+          <strong className="text-zinc-900 dark:text-[#c0caf5]">{totalItems}</strong>{' '}
           {lang === 'vi' ? itemLabel : itemLabelEn}
         </span>
 
         {/* Dropdown tùy chọn số dòng/trang */}
-        <div className="flex items-center gap-1.5 ml-2 pl-3 border-l border-zinc-200 dark:border-zinc-700">
-          <span className="text-[11px] text-zinc-400">{lang === 'vi' ? 'Số dòng:' : 'Rows:'}</span>
+        <div className="flex items-center gap-1.5 ml-2 pl-3 border-l border-zinc-300 dark:border-[#292e42]">
+          <span className="text-[11px] text-zinc-500 dark:text-[#828bb8]">{lang === 'vi' ? 'Số dòng:' : 'Rows:'}</span>
           <select
             value={pageSize}
             onChange={(e) => {
               if (onPageSizeChange) onPageSizeChange(Number(e.target.value));
             }}
-            className="px-2 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-1 focus:ring-indigo-500 cursor-pointer shadow-2xs"
+            className="px-2 py-1 rounded text-xs font-semibold bg-white dark:bg-[#1a1b26] border border-zinc-300 dark:border-[#292e42] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7] cursor-pointer"
           >
             {pageSizeOptions.map((opt) => (
               <option key={opt} value={opt}>
@@ -67,7 +67,7 @@ export default function PaginationControl({
           type="button"
           onClick={() => onPageChange && onPageChange(1)}
           disabled={validCurrentPage <= 1}
-          className="p-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 disabled:opacity-40 hover:bg-zinc-100 dark:hover:bg-zinc-700 transition"
+          className="p-1.5 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-700 dark:text-[#c0caf5] disabled:opacity-40 hover:border-blue-600 dark:hover:border-[#7aa2f7] hover:text-blue-600 dark:hover:text-[#7aa2f7] transition-colors"
           title={lang === 'vi' ? 'Trang đầu tiên' : 'First page'}
         >
           <ChevronsLeft className="w-3.5 h-3.5" />
@@ -77,7 +77,7 @@ export default function PaginationControl({
           type="button"
           onClick={() => onPageChange && onPageChange(Math.max(validCurrentPage - 1, 1))}
           disabled={validCurrentPage <= 1}
-          className="p-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 disabled:opacity-40 hover:bg-zinc-100 dark:hover:bg-zinc-700 transition"
+          className="p-1.5 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-700 dark:text-[#c0caf5] disabled:opacity-40 hover:border-blue-600 dark:hover:border-[#7aa2f7] hover:text-blue-600 dark:hover:text-[#7aa2f7] transition-colors"
           title={lang === 'vi' ? 'Trang trước' : 'Previous page'}
         >
           <ChevronLeft className="w-3.5 h-3.5" />
@@ -91,14 +91,14 @@ export default function PaginationControl({
               const showEllipsis = idx > 0 && p - arr[idx - 1] > 1;
               return (
                 <React.Fragment key={p}>
-                  {showEllipsis && <span className="px-1 text-zinc-400">...</span>}
+                  {showEllipsis && <span className="px-1 text-zinc-400 dark:text-[#828bb8]">...</span>}
                   <button
                     type="button"
                     onClick={() => onPageChange && onPageChange(p)}
-                    className={`min-w-[28px] h-7 px-2 rounded-lg font-semibold text-xs transition ${
+                    className={`min-w-[28px] h-7 px-2 rounded font-semibold text-xs transition-colors border ${
                       validCurrentPage === p
-                        ? 'bg-indigo-600 text-white shadow-xs'
-                        : 'border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-700'
+                        ? 'bg-blue-600 text-white border-blue-600 dark:bg-[#7aa2f7] dark:text-[#1a1b26] dark:border-[#7aa2f7] font-bold'
+                        : 'border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-700 dark:text-[#c0caf5] hover:border-blue-600 dark:hover:border-[#7aa2f7]'
                     }`}
                   >
                     {p}
@@ -112,7 +112,7 @@ export default function PaginationControl({
           type="button"
           onClick={() => onPageChange && onPageChange(Math.min(validCurrentPage + 1, totalPages))}
           disabled={validCurrentPage >= totalPages}
-          className="p-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 disabled:opacity-40 hover:bg-zinc-100 dark:hover:bg-zinc-700 transition"
+          className="p-1.5 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-700 dark:text-[#c0caf5] disabled:opacity-40 hover:border-blue-600 dark:hover:border-[#7aa2f7] hover:text-blue-600 dark:hover:text-[#7aa2f7] transition-colors"
           title={lang === 'vi' ? 'Trang kế tiếp' : 'Next page'}
         >
           <ChevronRight className="w-3.5 h-3.5" />
@@ -122,7 +122,7 @@ export default function PaginationControl({
           type="button"
           onClick={() => onPageChange && onPageChange(totalPages)}
           disabled={validCurrentPage >= totalPages}
-          className="p-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 disabled:opacity-40 hover:bg-zinc-100 dark:hover:bg-zinc-700 transition"
+          className="p-1.5 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-700 dark:text-[#c0caf5] disabled:opacity-40 hover:border-blue-600 dark:hover:border-[#7aa2f7] hover:text-blue-600 dark:hover:text-[#7aa2f7] transition-colors"
           title={lang === 'vi' ? 'Trang cuối cùng' : 'Last page'}
         >
           <ChevronsRight className="w-3.5 h-3.5" />

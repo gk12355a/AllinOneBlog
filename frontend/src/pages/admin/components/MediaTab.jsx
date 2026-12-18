@@ -74,37 +74,37 @@ export default function MediaTab({ mediaList = [], onMediaUpdated }) {
   }, [filteredMedia, currentPage, pageSize]);
 
   return (
-    <div className="space-y-6 animate-fade-in">
+    <div className="space-y-6 font-mono animate-fade-in">
       {/* Upload Box & Search Controls */}
-      <div className="p-6 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl shadow-sm space-y-4">
+      <div className="p-5 sm:p-6 bg-white dark:bg-[#24283b] border border-zinc-300 dark:border-[#292e42] rounded space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h3 className="text-base font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-              <ImageIcon className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+            <h3 className="text-base font-bold text-zinc-900 dark:text-[#c0caf5] flex items-center gap-2">
+              <ImageIcon className="w-4 h-4 text-blue-600 dark:text-[#7aa2f7]" />
               <span>{t('admin.upload_title') || 'Quản Lý Hình Ảnh & Watermark'}</span>
-              <span className="text-xs px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 font-semibold">
-                {filteredMedia.length}
+              <span className="text-xs px-2 py-0.5 rounded-sm border border-zinc-300 dark:border-[#292e42] bg-zinc-100 dark:bg-[#1e202f] text-zinc-700 dark:text-[#7aa2f7] font-bold">
+                [{filteredMedia.length}]
               </span>
             </h3>
-            <p className="text-xs text-zinc-500 mt-0.5">
-              Tải ảnh lên thư viện, đóng dấu bản quyền tự động và nhấp vào ảnh để xem chi tiết.
+            <p className="text-xs text-zinc-500 dark:text-[#828bb8] mt-0.5">
+              // Tải ảnh lên thư viện, đóng dấu bản quyền tự động và nhấp vào ảnh để xem chi tiết.
             </p>
           </div>
 
           {/* Search Input */}
           <div className="relative">
-            <Search className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-zinc-400 dark:text-[#828bb8] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Tìm theo tên file ảnh..."
-              className="text-xs pl-8 pr-7 py-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-zinc-800 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 w-56 sm:w-64"
+              className="text-xs pl-8 pr-7 py-2 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7] w-56 sm:w-64"
             />
             {searchTerm && (
               <button
                 onClick={() => setSearchTerm('')}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 dark:text-[#828bb8] hover:text-zinc-700 dark:hover:text-[#c0caf5]"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -113,17 +113,17 @@ export default function MediaTab({ mediaList = [], onMediaUpdated }) {
         </div>
 
         {/* Upload Form */}
-        <form onSubmit={handleUploadMedia} className="flex flex-col sm:flex-row items-center gap-3 pt-3 border-t border-zinc-100 dark:border-zinc-800">
+        <form onSubmit={handleUploadMedia} className="flex flex-col sm:flex-row items-center gap-3 pt-3 border-t border-zinc-200 dark:border-[#292e42]">
           <input
             type="file"
             accept="image/*"
             onChange={(e) => setUploadFile(e.target.files[0])}
-            className="text-xs file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-zinc-100 dark:file:bg-zinc-800 file:text-zinc-700 dark:file:text-zinc-300 hover:file:bg-zinc-200 cursor-pointer w-full sm:w-auto"
+            className="text-xs text-zinc-700 dark:text-[#828bb8] file:mr-3 file:py-2 file:px-4 file:rounded file:border file:border-zinc-300 dark:file:border-[#292e42] file:text-xs file:font-semibold file:bg-zinc-100 dark:file:bg-[#1e202f] file:text-zinc-800 dark:file:text-[#c0caf5] hover:file:border-blue-600 dark:hover:file:border-[#7aa2f7] cursor-pointer w-full sm:w-auto"
           />
           <button
             type="submit"
             disabled={!uploadFile || uploading}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold disabled:opacity-50 shadow-sm transition"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2 rounded bg-blue-600 hover:bg-blue-700 dark:bg-[#7aa2f7] dark:hover:bg-[#7aa2f7]/90 text-white dark:text-[#1a1b26] text-xs font-bold disabled:opacity-50 transition-colors"
           >
             <Upload className="w-3.5 h-3.5" />
             {uploading ? t('admin.uploading') || 'Đang tải...' : t('admin.upload_btn') || 'Tải ảnh lên'}
@@ -133,9 +133,9 @@ export default function MediaTab({ mediaList = [], onMediaUpdated }) {
 
       {/* Media Grid */}
       {filteredMedia.length === 0 ? (
-        <div className="p-16 text-center border border-dashed border-zinc-200 dark:border-zinc-800 rounded-3xl bg-white dark:bg-zinc-900/40 text-zinc-400">
+        <div className="p-16 text-center border border-dashed border-zinc-300 dark:border-[#292e42] rounded bg-white dark:bg-[#24283b] text-zinc-500 dark:text-[#828bb8]">
           <ImageIcon className="w-10 h-10 mx-auto stroke-1 mb-2" />
-          <p className="text-xs font-medium">Không tìm thấy hình ảnh nào phù hợp.</p>
+          <p className="text-xs font-medium">[empty] Không tìm thấy hình ảnh nào phù hợp.</p>
         </div>
       ) : (
         <div className="space-y-4">
@@ -146,27 +146,27 @@ export default function MediaTab({ mediaList = [], onMediaUpdated }) {
                 <div
                   key={m.id}
                   onClick={() => setPreviewMedia(m)}
-                  className="group relative rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-xs hover:shadow-md hover:border-indigo-500/50 cursor-pointer transition flex flex-col"
+                  className="group relative rounded overflow-hidden border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#24283b] hover:border-blue-600 dark:hover:border-[#7aa2f7] cursor-pointer transition-colors flex flex-col"
                 >
-                  <div className="relative w-full h-36 bg-zinc-100 dark:bg-zinc-950 overflow-hidden">
+                  <div className="relative w-full h-36 bg-zinc-100 dark:bg-[#1a1b26] overflow-hidden border-b border-zinc-200 dark:border-[#292e42]">
                     <img
                       src={displayUrl}
                       alt={m.filename}
-                      className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                      className="w-full h-full object-cover"
                     />
-                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+                    <div className="absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
                       <button
                         type="button"
                         onClick={(e) => handleCopyUrl(displayUrl, e)}
                         title="Copy URL ảnh"
-                        className="p-1.5 rounded-lg bg-white/90 text-zinc-800 hover:bg-white shadow transition"
+                        className="p-1.5 rounded bg-white text-zinc-900 hover:bg-zinc-100 border border-zinc-300 transition-colors"
                       >
-                        {copiedUrl === displayUrl ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                        {copiedUrl === displayUrl ? <Check className="w-3.5 h-3.5 text-emerald-700" /> : <Copy className="w-3.5 h-3.5" />}
                       </button>
                       <button
                         type="button"
                         onClick={(e) => handleDeleteMedia(m.id, e)}
-                        className="p-1.5 rounded-lg bg-red-600 text-white hover:bg-red-700 shadow transition"
+                        className="p-1.5 rounded bg-red-600 text-white hover:bg-red-700 transition-colors"
                         title="Xóa ảnh"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -175,12 +175,12 @@ export default function MediaTab({ mediaList = [], onMediaUpdated }) {
                   </div>
 
                   <div className="p-3">
-                    <p className="text-xs font-semibold truncate text-zinc-800 dark:text-zinc-200" title={m.filename}>
+                    <p className="text-xs font-semibold truncate text-zinc-900 dark:text-[#c0caf5]" title={m.filename}>
                       {m.filename}
                     </p>
-                    <div className="flex items-center justify-between text-[10px] text-zinc-400 mt-1">
+                    <div className="flex items-center justify-between text-[10px] text-zinc-500 dark:text-[#828bb8] mt-1">
                       <span>{m.file_size ? `${(m.file_size / 1024).toFixed(1)} KB` : 'Ảnh'}</span>
-                      <span className="text-indigo-600 dark:text-indigo-400 font-medium">Bấm xem</span>
+                      <span className="text-blue-600 dark:text-[#7aa2f7] font-semibold">Bấm xem</span>
                     </div>
                   </div>
                 </div>
@@ -189,7 +189,7 @@ export default function MediaTab({ mediaList = [], onMediaUpdated }) {
           </div>
 
           {/* Thanh Điều Hướng Phân Trang */}
-          <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden shadow-xs">
+          <div className="rounded border border-zinc-300 dark:border-[#292e42] overflow-hidden">
             <PaginationControl
               currentPage={currentPage}
               pageSize={pageSize}
@@ -205,49 +205,49 @@ export default function MediaTab({ mediaList = [], onMediaUpdated }) {
 
       {/* POPUP MODAL PREVIEW MEDIA */}
       {previewMedia && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fade-in">
-          <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl shadow-2xl max-w-2xl w-full overflow-hidden animate-scale-up">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-200 dark:border-zinc-800">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 animate-fade-in">
+          <div className="bg-white dark:bg-[#24283b] border border-zinc-300 dark:border-[#7aa2f7]/60 rounded max-w-2xl w-full overflow-hidden animate-scale-up font-mono">
+            <div className="flex items-center justify-between px-5 py-3.5 border-b border-zinc-300 dark:border-[#292e42] bg-zinc-100 dark:bg-[#1e202f]">
               <div className="min-w-0 flex-1 pr-4">
-                <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-100 truncate">
+                <h3 className="text-sm font-bold text-zinc-900 dark:text-[#c0caf5] truncate">
                   {previewMedia.filename}
                 </h3>
-                <p className="text-[11px] text-zinc-400 mt-0.5">
+                <p className="text-[11px] text-zinc-500 dark:text-[#828bb8] mt-0.5">
                   Kích thước: {previewMedia.file_size ? `${(previewMedia.file_size / 1024).toFixed(1)} KB` : 'N/A'}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setPreviewMedia(null)}
-                className="p-1.5 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800 transition"
+                className="p-1.5 text-zinc-500 dark:text-[#828bb8] hover:text-zinc-900 dark:hover:text-[#c0caf5] rounded border border-transparent hover:border-zinc-300 dark:hover:border-[#292e42] hover:bg-white dark:hover:bg-[#1a1b26] transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="p-6 space-y-4">
-              <div className="max-h-[50vh] flex items-center justify-center bg-zinc-950 rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 p-2">
+            <div className="p-5 sm:p-6 space-y-4">
+              <div className="max-h-[50vh] flex items-center justify-center bg-zinc-950 dark:bg-[#1a1b26] rounded overflow-hidden border border-zinc-300 dark:border-[#292e42] p-2">
                 <img
                   src={previewMedia.watermark_url || previewMedia.file_url || previewMedia.url}
                   alt={previewMedia.filename}
-                  className="max-h-[46vh] w-auto object-contain rounded-xl"
+                  className="max-h-[46vh] w-auto object-contain rounded-sm"
                 />
               </div>
 
               {/* URL field with copy */}
               <div>
-                <label className="block text-[11px] font-semibold text-zinc-500 mb-1">Đường dẫn tệp (URL):</label>
+                <label className="block text-[11px] font-semibold text-zinc-600 dark:text-[#828bb8] mb-1">Đường dẫn tệp (URL):</label>
                 <div className="flex items-center gap-2">
                   <input
                     type="text"
                     readOnly
                     value={previewMedia.watermark_url || previewMedia.file_url || previewMedia.url}
-                    className="w-full text-xs font-mono p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-zinc-800 dark:text-zinc-200"
+                    className="w-full text-xs font-mono p-2.5 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5]"
                   />
                   <button
                     type="button"
                     onClick={(e) => handleCopyUrl(previewMedia.watermark_url || previewMedia.file_url || previewMedia.url, e)}
-                    className="px-3.5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1.5 shrink-0 shadow-sm transition"
+                    className="px-3.5 py-2.5 rounded bg-blue-600 hover:bg-blue-700 dark:bg-[#7aa2f7] dark:hover:bg-[#7aa2f7]/90 text-white dark:text-[#1a1b26] text-xs font-bold flex items-center gap-1.5 shrink-0 transition-colors"
                   >
                     {copiedUrl ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                     <span>{copiedUrl ? 'Đã sao chép' : 'Sao chép'}</span>
@@ -255,11 +255,11 @@ export default function MediaTab({ mediaList = [], onMediaUpdated }) {
                 </div>
               </div>
 
-              <div className="flex items-center justify-between pt-3 border-t border-zinc-100 dark:border-zinc-800">
+              <div className="flex items-center justify-between pt-3 border-t border-zinc-300 dark:border-[#292e42]">
                 <button
                   type="button"
                   onClick={() => handleDeleteMedia(previewMedia.id)}
-                  className="px-4 py-2 rounded-xl border border-red-200 dark:border-red-900/50 hover:bg-red-50 dark:hover:bg-red-950/20 text-red-600 text-xs font-semibold transition flex items-center gap-1.5"
+                  className="px-4 py-2 rounded border border-red-300 dark:border-[#f7768e]/40 hover:bg-red-50 dark:hover:bg-[#f7768e]/15 text-red-600 dark:text-[#f7768e] text-xs font-semibold transition-colors flex items-center gap-1.5"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                   <span>Xóa ảnh này</span>
@@ -267,7 +267,7 @@ export default function MediaTab({ mediaList = [], onMediaUpdated }) {
                 <button
                   type="button"
                   onClick={() => setPreviewMedia(null)}
-                  className="px-4 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 text-xs font-semibold transition"
+                  className="px-4 py-2 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-100 dark:bg-[#1e202f] hover:bg-zinc-200 dark:hover:bg-[#292e42] text-zinc-800 dark:text-[#c0caf5] text-xs font-semibold transition-colors"
                 >
                   Đóng
                 </button>

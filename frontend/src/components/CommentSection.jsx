@@ -281,50 +281,56 @@ export default function CommentSection({ slug }) {
   const totalCommentsCount = comments.reduce((acc, c) => acc + 1 + (c.replies?.length || 0), 0);
 
   return (
-    <div className="pt-10 border-t border-zinc-200 dark:border-zinc-800 space-y-6">
+    <div className="pt-10 border-t border-zinc-300 dark:border-[#292e42] space-y-6 font-mono">
       {/* Title */}
-      <div className="flex items-center justify-between">
-        <h3 className="text-xl font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-          <MessageSquare className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+      <div className="flex items-center justify-between gap-2 flex-wrap">
+        <h3 className="text-lg font-bold text-zinc-900 dark:text-[#c0caf5] flex items-center gap-2">
+          <MessageSquare className="w-5 h-5 text-blue-600 dark:text-[#7aa2f7]" />
           <span>Bình luận ({totalCommentsCount})</span>
         </h3>
+        <span className="px-2 py-0.5 rounded-sm bg-zinc-100 dark:bg-[#1e202f] border border-zinc-300 dark:border-[#292e42] text-[11px] text-zinc-600 dark:text-[#828bb8]">
+          [thread:{totalCommentsCount}]
+        </span>
       </div>
 
       {/* Editor */}
       {user ? (
-        <form onSubmit={handlePostComment} className="border border-zinc-200 dark:border-zinc-800 rounded-2xl bg-white dark:bg-zinc-900 shadow-sm overflow-hidden space-y-0">
+        <form onSubmit={handlePostComment} className="border border-zinc-300 dark:border-[#292e42] rounded bg-white dark:bg-[#24283b] overflow-hidden space-y-0">
           {/* Editor Header: Tabs + Formatting Toolbar */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between p-2.5 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-950/40 gap-2">
-            <div className="flex items-center rounded-xl bg-zinc-200/80 dark:bg-zinc-800/80 p-0.5 text-xs font-semibold">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between px-3 py-2 border-b border-zinc-300 dark:border-[#292e42] bg-zinc-100 dark:bg-[#1e202f] gap-2">
+            <div className="inline-flex items-center rounded-sm border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] divide-x divide-zinc-300 dark:divide-[#292e42] text-xs font-semibold self-start sm:self-auto">
               <button
                 type="button"
                 onClick={() => setActiveTab('write')}
-                className={`px-3 py-1 rounded-lg transition ${activeTab === 'write' ? 'bg-white dark:bg-zinc-900 text-indigo-600 dark:text-indigo-400 shadow-sm' : 'text-zinc-600 dark:text-zinc-400'}`}
+                title="Soạn thảo"
+                className={`px-2.5 py-1 transition-colors ${activeTab === 'write' ? 'bg-blue-600 text-white dark:bg-[#7aa2f7] dark:text-[#1a1b26] font-bold' : 'text-zinc-600 dark:text-[#828bb8] hover:text-zinc-900 dark:hover:text-[#c0caf5]'}`}
               >
-                Soạn thảo
+                [write]
               </button>
               <button
                 type="button"
                 onClick={() => setActiveTab('preview')}
-                className={`px-3 py-1 rounded-lg transition ${activeTab === 'preview' ? 'bg-white dark:bg-zinc-900 text-indigo-600 dark:text-indigo-400 shadow-sm' : 'text-zinc-600 dark:text-zinc-400'}`}
+                title="Xem trước"
+                className={`px-2.5 py-1 transition-colors ${activeTab === 'preview' ? 'bg-blue-600 text-white dark:bg-[#7aa2f7] dark:text-[#1a1b26] font-bold' : 'text-zinc-600 dark:text-[#828bb8] hover:text-zinc-900 dark:hover:text-[#c0caf5]'}`}
               >
-                Xem trước
+                [preview]
               </button>
               <button
                 type="button"
                 onClick={() => setActiveTab('split')}
-                className={`hidden md:inline-block px-3 py-1 rounded-lg transition ${activeTab === 'split' ? 'bg-white dark:bg-zinc-900 text-indigo-600 dark:text-indigo-400 shadow-sm' : 'text-zinc-600 dark:text-zinc-400'}`}
+                title="Chia đôi"
+                className={`hidden md:inline-block px-2.5 py-1 transition-colors ${activeTab === 'split' ? 'bg-blue-600 text-white dark:bg-[#7aa2f7] dark:text-[#1a1b26] font-bold' : 'text-zinc-600 dark:text-[#828bb8] hover:text-zinc-900 dark:hover:text-[#c0caf5]'}`}
               >
-                Chia đôi
+                [split]
               </button>
             </div>
 
             {/* Toolbar */}
-            <div className="flex items-center gap-1 text-zinc-600 dark:text-zinc-400 overflow-x-auto">
+            <div className="flex items-center gap-1 text-zinc-600 dark:text-[#828bb8] overflow-x-auto">
               <button
                 type="button"
                 onClick={() => applyFormat('bold')}
-                className="p-1.5 hover:bg-zinc-200/80 dark:hover:bg-zinc-800 rounded-lg text-xs hover:text-indigo-600 transition"
+                className="p-1.5 border border-transparent hover:border-zinc-300 dark:hover:border-[#292e42] hover:bg-white dark:hover:bg-[#1a1b26] rounded-sm text-xs hover:text-blue-600 dark:hover:text-[#7aa2f7] transition-colors"
                 title="In đậm"
               >
                 <Bold className="w-4 h-4" />
@@ -332,7 +338,7 @@ export default function CommentSection({ slug }) {
               <button
                 type="button"
                 onClick={() => applyFormat('italic')}
-                className="p-1.5 hover:bg-zinc-200/80 dark:hover:bg-zinc-800 rounded-lg text-xs hover:text-indigo-600 transition"
+                className="p-1.5 border border-transparent hover:border-zinc-300 dark:hover:border-[#292e42] hover:bg-white dark:hover:bg-[#1a1b26] rounded-sm text-xs hover:text-blue-600 dark:hover:text-[#7aa2f7] transition-colors"
                 title="In nghiêng"
               >
                 <Italic className="w-4 h-4" />
@@ -340,7 +346,7 @@ export default function CommentSection({ slug }) {
               <button
                 type="button"
                 onClick={() => applyFormat('code')}
-                className="p-1.5 hover:bg-zinc-200/80 dark:hover:bg-zinc-800 rounded-lg text-xs hover:text-indigo-600 transition"
+                className="p-1.5 border border-transparent hover:border-zinc-300 dark:hover:border-[#292e42] hover:bg-white dark:hover:bg-[#1a1b26] rounded-sm text-xs hover:text-blue-600 dark:hover:text-[#7aa2f7] transition-colors"
                 title="Mã nguồn (Code)"
               >
                 <Code className="w-4 h-4" />
@@ -348,7 +354,7 @@ export default function CommentSection({ slug }) {
               <button
                 type="button"
                 onClick={() => applyFormat('quote')}
-                className="p-1.5 hover:bg-zinc-200/80 dark:hover:bg-zinc-800 rounded-lg text-xs hover:text-indigo-600 transition"
+                className="p-1.5 border border-transparent hover:border-zinc-300 dark:hover:border-[#292e42] hover:bg-white dark:hover:bg-[#1a1b26] rounded-sm text-xs hover:text-blue-600 dark:hover:text-[#7aa2f7] transition-colors"
                 title="Trích dẫn"
               >
                 <Quote className="w-4 h-4" />
@@ -356,7 +362,7 @@ export default function CommentSection({ slug }) {
               <button
                 type="button"
                 onClick={() => applyFormat('link')}
-                className="p-1.5 hover:bg-zinc-200/80 dark:hover:bg-zinc-800 rounded-lg text-xs hover:text-indigo-600 transition"
+                className="p-1.5 border border-transparent hover:border-zinc-300 dark:hover:border-[#292e42] hover:bg-white dark:hover:bg-[#1a1b26] rounded-sm text-xs hover:text-blue-600 dark:hover:text-[#7aa2f7] transition-colors"
                 title="Chèn liên kết"
               >
                 <LinkIcon className="w-4 h-4" />
@@ -365,10 +371,10 @@ export default function CommentSection({ slug }) {
                 type="button"
                 disabled={isUploadingImage}
                 onClick={() => fileInputRef.current?.click()}
-                className="p-1.5 hover:bg-zinc-200/80 dark:hover:bg-zinc-800 rounded-lg text-xs transition flex items-center gap-1 font-medium text-indigo-600 dark:text-indigo-400"
+                className="px-2 py-1 border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] hover:border-blue-600 dark:hover:border-[#7aa2f7] rounded-sm text-xs transition-colors flex items-center gap-1 font-semibold text-blue-600 dark:text-[#7aa2f7]"
                 title="Tải ảnh lên Cloudinary"
               >
-                {isUploadingImage ? <Loader2 className="w-4 h-4 animate-spin" /> : <ImageIcon className="w-4 h-4" />}
+                {isUploadingImage ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <ImageIcon className="w-3.5 h-3.5" />}
                 <span className="text-[11px] hidden sm:inline">{isUploadingImage ? 'Đang tải...' : 'Tải ảnh'}</span>
               </button>
               <input
@@ -381,7 +387,7 @@ export default function CommentSection({ slug }) {
               <button
                 type="button"
                 onClick={() => applyFormat('list')}
-                className="p-1.5 hover:bg-zinc-200/80 dark:hover:bg-zinc-800 rounded-lg text-xs hover:text-indigo-600 transition"
+                className="p-1.5 border border-transparent hover:border-zinc-300 dark:hover:border-[#292e42] hover:bg-white dark:hover:bg-[#1a1b26] rounded-sm text-xs hover:text-blue-600 dark:hover:text-[#7aa2f7] transition-colors"
                 title="Danh sách gạch đầu dòng"
               >
                 <List className="w-4 h-4" />
@@ -390,7 +396,7 @@ export default function CommentSection({ slug }) {
           </div>
 
           {/* Body */}
-          <div className="p-3">
+          <div className="p-3 bg-white dark:bg-[#1a1b26]">
             {activeTab === 'write' && (
               <textarea
                 ref={textareaRef}
@@ -398,16 +404,16 @@ export default function CommentSection({ slug }) {
                 value={content}
                 onChange={(e) => setContent(e.target.value)}
                 placeholder={`Chia sẻ suy nghĩ của bạn với tư cách @${user.username}...`}
-                className="w-full bg-transparent text-sm text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 outline-none resize-y min-h-[90px] leading-relaxed p-1"
+                className="w-full bg-transparent text-xs sm:text-sm text-zinc-900 dark:text-[#c0caf5] placeholder-zinc-500 dark:placeholder-[#828bb8] outline-none resize-y min-h-[90px] leading-relaxed p-1 font-mono"
               />
             )}
 
             {activeTab === 'preview' && (
-              <div className="p-4 min-h-[90px] rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200/60 dark:border-zinc-800 prose dark:prose-invert max-w-none text-xs sm:text-sm text-zinc-800 dark:text-zinc-200">
+              <div className="p-3.5 min-h-[90px] rounded bg-zinc-50 dark:bg-[#1e202f] border border-zinc-300 dark:border-[#292e42] prose dark:prose-invert max-w-none text-xs sm:text-sm text-zinc-800 dark:text-[#c0caf5]">
                 {content.trim() ? (
                   <div dangerouslySetInnerHTML={{ __html: renderMarkdown(content) }} />
                 ) : (
-                  <p className="text-zinc-400 italic">Chưa có nội dung để hiển thị xem trước...</p>
+                  <p className="text-zinc-500 dark:text-[#828bb8] italic">Chưa có nội dung để hiển thị xem trước...</p>
                 )}
               </div>
             )}
@@ -420,13 +426,13 @@ export default function CommentSection({ slug }) {
                   value={content}
                   onChange={(e) => setContent(e.target.value)}
                   placeholder="Soạn thảo bên trái..."
-                  className="w-full bg-transparent text-sm text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 outline-none resize-y min-h-[90px] leading-relaxed p-2 border border-zinc-200/60 dark:border-zinc-800 rounded-xl"
+                  className="w-full bg-zinc-50 dark:bg-[#1e202f] text-xs sm:text-sm text-zinc-900 dark:text-[#c0caf5] placeholder-zinc-500 dark:placeholder-[#828bb8] outline-none resize-y min-h-[90px] leading-relaxed p-2.5 border border-zinc-300 dark:border-[#292e42] focus:border-blue-600 dark:focus:border-[#7aa2f7] rounded font-mono"
                 />
-                <div className="p-3 min-h-[90px] rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200/60 dark:border-zinc-800 prose dark:prose-invert max-w-none text-xs text-zinc-800 dark:text-zinc-200 overflow-y-auto max-h-[160px]">
+                <div className="p-3 min-h-[90px] rounded bg-zinc-50 dark:bg-[#1e202f] border border-zinc-300 dark:border-[#292e42] prose dark:prose-invert max-w-none text-xs text-zinc-800 dark:text-[#c0caf5] overflow-y-auto max-h-[160px]">
                   {content.trim() ? (
                     <div dangerouslySetInnerHTML={{ __html: renderMarkdown(content) }} />
                   ) : (
-                    <p className="text-zinc-400 italic">Live preview...</p>
+                    <p className="text-zinc-500 dark:text-[#828bb8] italic">Live preview...</p>
                   )}
                 </div>
               </div>
@@ -434,12 +440,12 @@ export default function CommentSection({ slug }) {
           </div>
 
           {/* Action Footer */}
-          <div className="flex items-center justify-between px-3 py-2.5 bg-zinc-50/50 dark:bg-zinc-950/20 border-t border-zinc-100 dark:border-zinc-800/80">
-            <span className="text-[11px] text-zinc-400">Ảnh tải lên tự động lưu trữ an toàn trên Cloudinary CDN.</span>
+          <div className="flex items-center justify-between px-3 py-2.5 bg-zinc-100 dark:bg-[#1e202f] border-t border-zinc-300 dark:border-[#292e42] gap-2 flex-wrap">
+            <span className="text-[11px] text-zinc-600 dark:text-[#828bb8]">Ảnh tải lên tự động lưu trữ an toàn trên Cloudinary CDN.</span>
             <button
               type="submit"
               disabled={!content.trim() || isSubmitting}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs transition disabled:opacity-50 shadow-md shadow-indigo-500/20"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-blue-600 hover:bg-blue-700 text-white dark:bg-[#7aa2f7] dark:text-[#1a1b26] dark:hover:opacity-90 font-bold text-xs transition-colors disabled:opacity-50"
             >
               <Send className="w-3.5 h-3.5" />
               <span>{isSubmitting ? 'Đang gửi...' : 'Gửi bình luận'}</span>
@@ -447,11 +453,11 @@ export default function CommentSection({ slug }) {
           </div>
         </form>
       ) : (
-        <div className="p-6 rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-800 text-center bg-zinc-50 dark:bg-zinc-900/40">
-          <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-3">Vui lòng đăng nhập để tham gia thảo luận cùng cộng đồng.</p>
+        <div className="p-6 rounded border border-dashed border-zinc-300 dark:border-[#292e42] text-center bg-zinc-50 dark:bg-[#24283b]">
+          <p className="text-xs sm:text-sm text-zinc-600 dark:text-[#828bb8] mb-3">Vui lòng đăng nhập để tham gia thảo luận cùng cộng đồng.</p>
           <Link
             to={`/login?redirect=/blog/${slug}`}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-md transition"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded bg-blue-600 hover:bg-blue-700 text-white dark:bg-[#7aa2f7] dark:text-[#1a1b26] dark:hover:opacity-90 text-xs font-bold transition-colors"
           >
             Đăng nhập để bình luận
           </Link>
@@ -461,9 +467,11 @@ export default function CommentSection({ slug }) {
       {/* Comment List */}
       <div className="space-y-4 pt-2">
         {isLoading ? (
-          <div className="py-8 text-center text-sm text-zinc-400 animate-pulse">Đang tải bình luận...</div>
+          <div className="py-8 text-center text-xs text-zinc-500 dark:text-[#828bb8] animate-pulse">Đang tải bình luận...</div>
         ) : comments.length === 0 ? (
-          <div className="py-8 text-center text-sm text-zinc-400">Chưa có bình luận nào. Hãy là người đầu tiên chia sẻ cảm nghĩ!</div>
+          <div className="py-8 text-center text-xs text-zinc-500 dark:text-[#828bb8] border border-dashed border-zinc-300 dark:border-[#292e42] rounded bg-zinc-50 dark:bg-[#24283b]">
+            Chưa có bình luận nào. Hãy là người đầu tiên chia sẻ cảm nghĩ!
+          </div>
         ) : (
           comments.map((comment) => {
             const isAuthor = user && (user.id === comment.user_id || user.username === comment.author?.username);
@@ -474,25 +482,25 @@ export default function CommentSection({ slug }) {
             return (
               <div key={comment.id} className="space-y-3">
                 {/* Bình luận gốc */}
-                <div className="p-4 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 shadow-sm space-y-2 transition hover:border-zinc-300 dark:hover:border-zinc-700">
+                <div className="rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#24283b] overflow-hidden transition-colors hover:border-blue-500/60 dark:hover:border-[#7aa2f7]/60">
                   {/* Header */}
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2.5">
-                      <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-indigo-600 to-purple-600 text-white font-bold text-xs flex items-center justify-center uppercase shadow-sm">
+                  <div className="flex items-center justify-between px-3.5 py-2 bg-zinc-100 dark:bg-[#1e202f] border-b border-zinc-200 dark:border-[#292e42]">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <div className="w-7 h-7 rounded-sm bg-blue-600 dark:bg-[#7aa2f7] text-white dark:text-[#1a1b26] font-bold text-xs flex items-center justify-center uppercase shrink-0">
                         {comment.author?.username?.charAt(0) || 'U'}
                       </div>
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <span className="font-semibold text-xs text-zinc-900 dark:text-zinc-100">
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <span className="font-bold text-xs text-zinc-900 dark:text-[#c0caf5]">
                             {comment.author?.username || 'Thành viên'}
                           </span>
                           {comment.author?.role === 'admin' && (
-                            <span className="px-1.5 py-0.2 rounded text-[10px] font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-400">
+                            <span className="px-1.5 py-0.2 rounded-sm text-[10px] font-bold bg-emerald-100 text-emerald-700 border border-emerald-300 dark:bg-[#9ece6a]/15 dark:text-[#9ece6a] dark:border-[#9ece6a]/40">
                               ADMIN
                             </span>
                           )}
                         </div>
-                        <span className="text-[10px] text-zinc-400">
+                        <span className="text-[10px] text-zinc-500 dark:text-[#828bb8] block">
                           {new Date(comment.created_at).toLocaleString()}
                           {comment.updated_at && comment.updated_at !== comment.created_at && ' (đã chỉnh sửa)'}
                         </span>
@@ -501,14 +509,14 @@ export default function CommentSection({ slug }) {
 
                     {/* Actions: Edit / Delete */}
                     {canModify && (
-                      <div className="flex items-center gap-1">
+                      <div className="flex items-center gap-1 shrink-0">
                         {isAuthor && editingId !== comment.id && (
                           <button
                             onClick={() => {
                               setEditingId(comment.id);
                               setEditContent(comment.content);
                             }}
-                            className="p-1.5 text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 transition"
+                            className="p-1.5 text-zinc-500 dark:text-[#828bb8] hover:text-blue-600 dark:hover:text-[#7aa2f7] rounded-sm hover:bg-white dark:hover:bg-[#1a1b26] border border-transparent hover:border-zinc-300 dark:hover:border-[#292e42] transition-colors"
                             title="Chỉnh sửa bình luận"
                           >
                             <Edit2 className="w-3.5 h-3.5" />
@@ -516,7 +524,7 @@ export default function CommentSection({ slug }) {
                         )}
                         <button
                           onClick={() => handleDeleteComment(comment.id)}
-                          className="p-1.5 text-zinc-400 hover:text-red-500 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/20 transition"
+                          className="p-1.5 text-zinc-500 dark:text-[#828bb8] hover:text-rose-600 dark:hover:text-[#f7768e] rounded-sm hover:bg-rose-50 dark:hover:bg-[#f7768e]/10 border border-transparent hover:border-rose-300 dark:hover:border-[#f7768e]/40 transition-colors"
                           title="Xóa bình luận"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -526,70 +534,72 @@ export default function CommentSection({ slug }) {
                   </div>
 
                   {/* Body */}
-                  {editingId === comment.id ? (
-                    <div className="space-y-2 pt-2">
-                      <textarea
-                        rows={2}
-                        value={editContent}
-                        onChange={(e) => setEditContent(e.target.value)}
-                        className="w-full text-xs p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-transparent text-zinc-900 dark:text-zinc-100 outline-none focus:ring-1 focus:ring-indigo-500"
-                      />
-                      <div className="flex gap-2 justify-end">
-                        <button
-                          onClick={() => { setEditingId(null); setEditContent(''); }}
-                          className="px-2.5 py-1 rounded-lg text-xs font-medium border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400"
-                        >
-                          Hủy
-                        </button>
-                        <button
-                          onClick={() => handleEditSubmit(comment.id)}
-                          className="px-3 py-1 rounded-lg text-xs font-semibold bg-indigo-600 text-white"
-                        >
-                          Lưu
-                        </button>
+                  <div className="p-3.5 space-y-2">
+                    {editingId === comment.id ? (
+                      <div className="space-y-2">
+                        <textarea
+                          rows={2}
+                          value={editContent}
+                          onChange={(e) => setEditContent(e.target.value)}
+                          className="w-full text-xs p-2.5 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7] font-mono"
+                        />
+                        <div className="flex gap-2 justify-end">
+                          <button
+                            onClick={() => { setEditingId(null); setEditContent(''); }}
+                            className="px-2.5 py-1 rounded-sm text-xs font-medium border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-600 dark:text-[#828bb8] hover:text-zinc-900 dark:hover:text-[#c0caf5]"
+                          >
+                            Hủy
+                          </button>
+                          <button
+                            onClick={() => handleEditSubmit(comment.id)}
+                            className="px-3 py-1 rounded-sm text-xs font-bold bg-blue-600 dark:bg-[#7aa2f7] text-white dark:text-[#1a1b26] hover:opacity-90"
+                          >
+                            Lưu
+                          </button>
+                        </div>
                       </div>
-                    </div>
-                  ) : (
-                    <div
-                      className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed pt-1 prose dark:prose-invert max-w-none"
-                      dangerouslySetInnerHTML={{ __html: renderMarkdown(comment.content) }}
-                    />
-                  )}
+                    ) : (
+                      <div
+                        className="text-xs sm:text-sm text-zinc-800 dark:text-[#c0caf5] leading-relaxed prose dark:prose-invert max-w-none"
+                        dangerouslySetInnerHTML={{ __html: renderMarkdown(comment.content) }}
+                      />
+                    )}
 
-                  {/* Footer Action: Reply Button (Like Facebook) */}
-                  <div className="pt-2 flex items-center gap-4 text-xs font-semibold">
-                    <button
-                      onClick={() => {
-                        if (!user) {
-                          alert('Vui lòng đăng nhập để trả lời bình luận.');
-                          return;
-                        }
-                        if (isReplyingThis) {
-                          setReplyingTo(null);
-                        } else {
-                          setReplyingTo({ commentId: comment.id, username: comment.author?.username });
-                          setReplyContent(`@${comment.author?.username} `);
-                        }
-                      }}
-                      className="inline-flex items-center gap-1 text-zinc-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition"
-                    >
-                      <Reply className="w-3.5 h-3.5" />
-                      <span>{isReplyingThis ? 'Hủy trả lời' : 'Trả lời'}</span>
-                    </button>
+                    {/* Footer Action: Reply Button (Like Facebook) */}
+                    <div className="pt-2 border-t border-dashed border-zinc-200 dark:border-[#292e42] flex items-center gap-4 text-xs font-semibold">
+                      <button
+                        onClick={() => {
+                          if (!user) {
+                            alert('Vui lòng đăng nhập để trả lời bình luận.');
+                            return;
+                          }
+                          if (isReplyingThis) {
+                            setReplyingTo(null);
+                          } else {
+                            setReplyingTo({ commentId: comment.id, username: comment.author?.username });
+                            setReplyContent(`@${comment.author?.username} `);
+                          }
+                        }}
+                        className="inline-flex items-center gap-1 text-zinc-600 dark:text-[#828bb8] hover:text-blue-600 dark:hover:text-[#7aa2f7] transition-colors"
+                      >
+                        <Reply className="w-3.5 h-3.5" />
+                        <span>{isReplyingThis ? 'Hủy trả lời' : 'Trả lời'}</span>
+                      </button>
+                    </div>
                   </div>
                 </div>
 
                 {/* Khung nhập Trả lời (Reply Input Box) */}
                 {isReplyingThis && (
-                  <div className="ml-6 sm:ml-10 p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-900/80 border border-indigo-200 dark:border-indigo-950/60 space-y-2 animate-fade-in">
-                    <div className="flex items-center justify-between text-xs text-indigo-600 dark:text-indigo-400">
-                      <span className="flex items-center gap-1 font-medium">
+                  <div className="ml-5 sm:ml-9 p-3 rounded bg-zinc-50 dark:bg-[#1e202f] border border-blue-500/60 dark:border-[#7aa2f7]/60 space-y-2 animate-fade-in">
+                    <div className="flex items-center justify-between text-xs text-blue-600 dark:text-[#7aa2f7]">
+                      <span className="flex items-center gap-1 font-bold">
                         <CornerDownRight className="w-3.5 h-3.5" />
                         Đang trả lời @{replyingTo.username}
                       </span>
                       <button
                         onClick={() => setReplyingTo(null)}
-                        className="text-zinc-400 hover:text-zinc-600 text-[11px]"
+                        className="text-zinc-500 dark:text-[#828bb8] hover:text-zinc-900 dark:hover:text-[#c0caf5] text-[11px]"
                       >
                         Đóng
                       </button>
@@ -599,19 +609,19 @@ export default function CommentSection({ slug }) {
                       value={replyContent}
                       onChange={(e) => setReplyContent(e.target.value)}
                       placeholder={`Viết câu trả lời...`}
-                      className="w-full text-xs p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 outline-none focus:ring-1 focus:ring-indigo-500"
+                      className="w-full text-xs p-2.5 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] placeholder-zinc-500 dark:placeholder-[#828bb8] outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7] font-mono"
                     />
                     <div className="flex justify-end gap-2">
                       <button
                         onClick={() => setReplyingTo(null)}
-                        className="px-2.5 py-1 text-xs rounded-lg text-zinc-500 hover:bg-zinc-200 dark:hover:bg-zinc-800"
+                        className="px-2.5 py-1 text-xs rounded-sm border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-600 dark:text-[#828bb8] hover:text-zinc-900 dark:hover:text-[#c0caf5]"
                       >
                         Hủy
                       </button>
                       <button
                         onClick={() => handleReplySubmit(comment.id)}
                         disabled={!replyContent.trim() || isReplyingSubmitting}
-                        className="inline-flex items-center gap-1 px-3 py-1 text-xs font-semibold rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white disabled:opacity-50 transition"
+                        className="inline-flex items-center gap-1 px-3 py-1 text-xs font-bold rounded-sm bg-blue-600 hover:bg-blue-700 text-white dark:bg-[#7aa2f7] dark:text-[#1a1b26] dark:hover:opacity-90 disabled:opacity-50 transition-colors"
                       >
                         <Send className="w-3 h-3" />
                         <span>{isReplyingSubmitting ? 'Đang gửi...' : 'Trả lời'}</span>
@@ -622,7 +632,7 @@ export default function CommentSection({ slug }) {
 
                 {/* Danh sách các câu trả lời lồng nhau (Nested Replies) */}
                 {comment.replies && comment.replies.length > 0 && (
-                  <div className="ml-6 sm:ml-10 space-y-2 border-l-2 border-zinc-200 dark:border-zinc-800 pl-3 sm:pl-4">
+                  <div className="ml-5 sm:ml-9 space-y-2 border-l-2 border-zinc-300 dark:border-[#292e42] pl-3 sm:pl-4">
                     {comment.replies.map((reply) => {
                       const isReplyAuthor = user && (user.id === reply.user_id || user.username === reply.author?.username);
                       const canModifyReply = isReplyAuthor || (user && user.role === 'admin');
@@ -630,35 +640,35 @@ export default function CommentSection({ slug }) {
                       return (
                         <div
                           key={reply.id}
-                          className="p-3 rounded-xl bg-zinc-50/70 dark:bg-zinc-900/40 border border-zinc-200/60 dark:border-zinc-800/60 space-y-1.5"
+                          className="rounded bg-zinc-50 dark:bg-[#1e202f] border border-zinc-300 dark:border-[#292e42] overflow-hidden"
                         >
-                          <div className="flex items-center justify-between">
-                            <div className="flex items-center gap-2">
-                              <div className="w-6 h-6 rounded-full bg-gradient-to-tr from-purple-600 to-indigo-600 text-white font-bold text-[10px] flex items-center justify-center uppercase shadow-sm">
+                          <div className="flex items-center justify-between px-3 py-1.5 bg-zinc-100 dark:bg-[#24283b] border-b border-zinc-200 dark:border-[#292e42]">
+                            <div className="flex items-center gap-2 min-w-0 flex-wrap">
+                              <div className="w-5 h-5 rounded-sm bg-purple-700 dark:bg-[#bb9af7] text-white dark:text-[#1a1b26] font-bold text-[10px] flex items-center justify-center uppercase shrink-0">
                                 {reply.author?.username?.charAt(0) || 'U'}
                               </div>
-                              <span className="font-semibold text-xs text-zinc-900 dark:text-zinc-100">
+                              <span className="font-bold text-xs text-zinc-900 dark:text-[#c0caf5]">
                                 {reply.author?.username || 'Thành viên'}
                               </span>
                               {reply.author?.role === 'admin' && (
-                                <span className="px-1 py-0.1 rounded text-[9px] font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-400">
+                                <span className="px-1 py-0.1 rounded-sm text-[9px] font-bold bg-emerald-100 text-emerald-700 border border-emerald-300 dark:bg-[#9ece6a]/15 dark:text-[#9ece6a] dark:border-[#9ece6a]/40">
                                   ADMIN
                                 </span>
                               )}
-                              <span className="text-[10px] text-zinc-400">
+                              <span className="text-[10px] text-zinc-500 dark:text-[#828bb8]">
                                 {new Date(reply.created_at).toLocaleString()}
                               </span>
                             </div>
 
                             {canModifyReply && (
-                              <div className="flex items-center gap-1">
+                              <div className="flex items-center gap-1 shrink-0">
                                 {isReplyAuthor && editingId !== reply.id && (
                                   <button
                                     onClick={() => {
                                       setEditingId(reply.id);
                                       setEditContent(reply.content);
                                     }}
-                                    className="p-1 text-zinc-400 hover:text-indigo-600 rounded"
+                                    className="p-1 text-zinc-500 dark:text-[#828bb8] hover:text-blue-600 dark:hover:text-[#7aa2f7] rounded-sm"
                                     title="Sửa"
                                   >
                                     <Edit2 className="w-3 h-3" />
@@ -666,7 +676,7 @@ export default function CommentSection({ slug }) {
                                 )}
                                 <button
                                   onClick={() => handleDeleteComment(reply.id, true, comment.id)}
-                                  className="p-1 text-zinc-400 hover:text-red-500 rounded"
+                                  className="p-1 text-zinc-500 dark:text-[#828bb8] hover:text-rose-600 dark:hover:text-[#f7768e] rounded-sm"
                                   title="Xóa"
                                 >
                                   <Trash2 className="w-3 h-3" />
@@ -675,35 +685,37 @@ export default function CommentSection({ slug }) {
                             )}
                           </div>
 
-                          {editingId === reply.id ? (
-                            <div className="space-y-1.5 pt-1">
-                              <textarea
-                                rows={2}
-                                value={editContent}
-                                onChange={(e) => setEditContent(e.target.value)}
-                                className="w-full text-xs p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-transparent text-zinc-900 dark:text-zinc-100"
-                              />
-                              <div className="flex gap-1.5 justify-end">
-                                <button
-                                  onClick={() => { setEditingId(null); setEditContent(''); }}
-                                  className="px-2 py-0.5 text-xs text-zinc-500"
-                                >
-                                  Hủy
-                                </button>
-                                <button
-                                  onClick={() => handleEditSubmit(reply.id, true, comment.id)}
-                                  className="px-2.5 py-0.5 text-xs font-semibold bg-indigo-600 text-white rounded"
-                                >
-                                  Lưu
-                                </button>
+                          <div className="p-3">
+                            {editingId === reply.id ? (
+                              <div className="space-y-1.5">
+                                <textarea
+                                  rows={2}
+                                  value={editContent}
+                                  onChange={(e) => setEditContent(e.target.value)}
+                                  className="w-full text-xs p-2 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7] font-mono"
+                                />
+                                <div className="flex gap-1.5 justify-end">
+                                  <button
+                                    onClick={() => { setEditingId(null); setEditContent(''); }}
+                                    className="px-2 py-0.5 text-xs rounded-sm border border-zinc-300 dark:border-[#292e42] text-zinc-600 dark:text-[#828bb8]"
+                                  >
+                                    Hủy
+                                  </button>
+                                  <button
+                                    onClick={() => handleEditSubmit(reply.id, true, comment.id)}
+                                    className="px-2.5 py-0.5 text-xs font-bold bg-blue-600 dark:bg-[#7aa2f7] text-white dark:text-[#1a1b26] rounded-sm"
+                                  >
+                                    Lưu
+                                  </button>
+                                </div>
                               </div>
-                            </div>
-                          ) : (
-                            <div
-                              className="text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed prose dark:prose-invert max-w-none"
-                              dangerouslySetInnerHTML={{ __html: renderMarkdown(reply.content) }}
-                            />
-                          )}
+                            ) : (
+                              <div
+                                className="text-xs text-zinc-800 dark:text-[#c0caf5] leading-relaxed prose dark:prose-invert max-w-none"
+                                dangerouslySetInnerHTML={{ __html: renderMarkdown(reply.content) }}
+                              />
+                            )}
+                          </div>
                         </div>
                       );
                     })}

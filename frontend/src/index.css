@@ -2,25 +2,54 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme {
+  --font-sans: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
 @layer base {
   :root {
     --color-scheme: light;
     color-scheme: light;
-    background-color: #fafafa;
-    color: #18181b;
+    --t-bg: #f6f5f0;
+    --t-surface: #eceae2;
+    --t-surface-alt: #e3e0d6;
+    --t-border: #cfcbbd;
+    --t-text: #1e2028;
+    --t-muted: #565b6e;
+    --t-accent: #2e59d9;
+    --t-green: #2d7a3e;
+    --t-amber: #a86408;
+    --t-red: #c92a49;
+    --t-purple: #6e42c1;
+    background-color: var(--t-bg);
+    color: var(--t-text);
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   }
-  
+
   html.dark {
     --color-scheme: dark;
     color-scheme: dark;
-    background-color: #09090b;
-    color: #f4f4f5;
+    --t-bg: #1a1b26;
+    --t-surface: #24283b;
+    --t-surface-alt: #1e202f;
+    --t-border: #292e42;
+    --t-text: #c0caf5;
+    --t-muted: #828bb8;
+    --t-accent: #7aa2f7;
+    --t-green: #9ece6a;
+    --t-amber: #e0af68;
+    --t-red: #f7768e;
+    --t-purple: #bb9af7;
+    background-color: var(--t-bg);
+    color: var(--t-text);
   }
 
   body {
-    background-color: inherit;
-    color: inherit;
-    transition: background-color 0.25s ease, color 0.25s ease;
+    background-color: var(--t-bg);
+    color: var(--t-text);
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    transition: background-color 0.15s steps(3), color 0.15s steps(3);
   }
 
   /* Global reading font size variables controlled by data-reading-size */
@@ -42,107 +71,176 @@
     line-height: var(--reading-line-height, 1.75);
   }
 
-  /* Custom smooth dark scrollbar */
+  /* Custom terminal scrollbar */
   ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
   }
 
   ::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  html.dark ::-webkit-scrollbar-track {
-    background: #09090b;
+    background: var(--t-bg);
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #cbd5e1;
-    border-radius: 9999px;
-  }
-
-  html.dark ::-webkit-scrollbar-thumb {
-    background: #27272a;
+    background: var(--t-border);
+    border-radius: 2px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #94a3b8;
-  }
-
-  html.dark ::-webkit-scrollbar-thumb:hover {
-    background: #3f3f46;
+    background: var(--t-muted);
   }
 }
 
-/* Định nghĩa rõ ràng các lớp font để đảm bảo hiển thị đúng */
+/* Terminal / Developer Aesthetic Primitives */
+.terminal-shell {
+  background-color: var(--t-bg);
+  color: var(--t-text);
+}
+
+.terminal-surface {
+  background-color: var(--t-surface);
+  border-color: var(--t-border);
+}
+
+.terminal-window {
+  background-color: var(--t-surface);
+  border: 1px solid var(--t-border);
+  border-radius: 4px;
+}
+
+.terminal-window-bar {
+  background-color: var(--t-surface-alt);
+  border-bottom: 1px solid var(--t-border);
+}
+
+.terminal-badge {
+  border: 1px solid var(--t-border);
+  border-radius: 2px;
+  font-family: "JetBrains Mono", monospace;
+}
+
+@keyframes term-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.terminal-cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  vertical-align: -0.15em;
+  background-color: var(--t-accent);
+  animation: term-blink 1.1s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .terminal-cursor,
+  .animate-pulse {
+    animation: none !important;
+  }
+}
+
+/* Crisp Terminal Surface Overrides for Tokyo Night (dark) & Paper Terminal (light) */
+html.dark .terminal-root .bg-zinc-950,
+html.dark .terminal-root.bg-zinc-950 {
+  background-color: #1a1b26;
+}
+html.dark .terminal-root .bg-zinc-900,
+html.dark .terminal-root .dark\:bg-zinc-900 {
+  background-color: #24283b;
+}
+html.dark .terminal-root .bg-zinc-950\/80,
+html.dark .terminal-root .dark\:bg-zinc-950\/80 {
+  background-color: rgba(26, 27, 38, 0.94);
+}
+html.dark .terminal-root .border-zinc-800,
+html.dark .terminal-root .dark\:border-zinc-800,
+html.dark .terminal-root .border-zinc-800\/80,
+html.dark .terminal-root .dark\:border-zinc-800\/80 {
+  border-color: #292e42;
+}
+html.dark .terminal-root .text-zinc-100,
+html.dark .terminal-root .dark\:text-zinc-100 {
+  color: #c0caf5;
+}
+html.dark .terminal-root .text-zinc-400,
+html.dark .terminal-root .dark\:text-zinc-400,
+html.dark .terminal-root .text-zinc-500,
+html.dark .terminal-root .dark\:text-zinc-500 {
+  color: #828bb8;
+}
+
+html:not(.dark) .terminal-root .bg-zinc-50,
+html:not(.dark) .terminal-root.bg-zinc-50 {
+  background-color: #f6f5f0;
+}
+html:not(.dark) .terminal-root .bg-white {
+  background-color: #faf9f5;
+}
+html:not(.dark) .terminal-root .border-zinc-200 {
+  border-color: #cfcbbd;
+}
+
+/* Enforce disciplined sharp terminal geometry on cards/buttons/inputs inside terminal-root */
+.terminal-root .rounded-3xl,
+.terminal-root .rounded-2xl,
+.terminal-root .rounded-xl {
+  border-radius: 4px;
+}
+.terminal-root .rounded-lg {
+  border-radius: 3px;
+}
+.terminal-root .shadow-2xl,
+.terminal-root .shadow-xl,
+.terminal-root .shadow-lg {
+  box-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.28);
+}
+
+/* Reading font options (used in BlogDetail) */
 .font-reading-serif {
   font-family: Merriweather, Georgia, Cambria, "Times New Roman", Times, serif !important;
 }
 
 .font-reading-sans {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
 }
 
 .font-reading-mono {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace !important;
-}
-
-/* Dark mode glowing card effect */
-.dark-glow {
-  box-shadow: 0 0 40px -10px rgba(99, 102, 241, 0.12);
-}
-
-.dark-border-glow {
-  border-color: rgba(99, 102, 241, 0.2);
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace !important;
 }
 
 /* Markdown Content Typography */
 .markdown-content {
-  line-height: 1.8;
+  line-height: 1.75;
 }
 
 .markdown-content h1 {
-  font-size: 2rem;
+  font-size: 1.75rem;
   font-weight: 800;
   margin-top: 2rem;
   margin-bottom: 1rem;
   line-height: 1.25;
-  color: #18181b;
-  letter-spacing: -0.025em;
-}
-
-.dark .markdown-content h1 {
-  color: #f4f4f5;
-}
-
-.markdown-content h2 {
-  font-size: 1.5rem;
-  font-weight: 700;
-  margin-top: 2rem;
-  margin-bottom: 0.75rem;
-  padding-bottom: 0.5rem;
-  line-height: 1.35;
-  color: #18181b;
-  border-bottom: 1px solid #e4e4e7;
+  color: var(--t-text);
   letter-spacing: -0.02em;
 }
 
-.dark .markdown-content h2 {
-  color: #f4f4f5;
-  border-bottom-color: #27272a;
+.markdown-content h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.45rem;
+  line-height: 1.35;
+  color: var(--t-text);
+  border-bottom: 1px dashed var(--t-border);
 }
 
 .markdown-content h3 {
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   font-weight: 600;
   margin-top: 1.5rem;
   margin-bottom: 0.5rem;
-  line-height: 1.4;
-  color: #18181b;
-}
-
-.dark .markdown-content h3 {
-  color: #f4f4f5;
+  color: var(--t-accent);
 }
 
 .markdown-content h4,
@@ -151,18 +249,12 @@
   font-weight: 600;
   margin-top: 1.25rem;
   margin-bottom: 0.5rem;
-  color: #18181b;
-}
-
-.dark .markdown-content h4,
-.dark .markdown-content h5,
-.dark .markdown-content h6 {
-  color: #f4f4f5;
+  color: var(--t-text);
 }
 
 .markdown-content p {
-  margin-top: 1rem;
-  margin-bottom: 1rem;
+  margin-top: 0.9rem;
+  margin-bottom: 0.9rem;
 }
 
 .markdown-content ul {
@@ -194,129 +286,89 @@
 .markdown-content strong,
 .markdown-content b {
   font-weight: 700;
-  color: #09090b;
-}
-
-.dark .markdown-content strong,
-.dark .markdown-content b {
-  color: #fafafa;
+  color: var(--t-text);
 }
 
 .markdown-content a {
-  color: #4f46e5;
+  color: var(--t-accent);
   text-decoration: underline;
   text-underline-offset: 4px;
   font-weight: 500;
-  transition: color 0.15s ease;
 }
 
 .markdown-content a:hover {
-  color: #4338ca;
-}
-
-.dark .markdown-content a {
-  color: #818cf8;
-}
-
-.dark .markdown-content a:hover {
-  color: #a5b4fc;
+  background-color: var(--t-accent);
+  color: var(--t-bg);
+  text-decoration: none;
 }
 
 .markdown-content blockquote {
-  border-left: 4px solid #6366f1;
-  padding-left: 1rem;
-  padding-top: 0.25rem;
-  padding-bottom: 0.25rem;
-  margin-top: 1.25rem;
-  margin-bottom: 1.25rem;
+  border-left: 3px solid var(--t-accent);
+  padding: 0.45rem 1rem;
+  margin: 1.25rem 0;
   font-style: italic;
-  color: #52525b;
-  background-color: #fafafa;
-  border-radius: 0 0.75rem 0.75rem 0;
-}
-
-.dark .markdown-content blockquote {
-  color: #a1a1aa;
-  background-color: rgba(39, 39, 42, 0.4);
+  color: var(--t-muted);
+  background-color: var(--t-surface);
+  border-radius: 0 3px 3px 0;
 }
 
 .markdown-content code:not(pre code) {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.875em;
-  background-color: #f4f4f5;
-  color: #4f46e5;
-  padding: 0.15rem 0.35rem;
-  border-radius: 0.375rem;
-  border: 1px solid #e4e4e7;
-}
-
-.dark .markdown-content code:not(pre code) {
-  background-color: #27272a;
-  color: #a5b4fc;
-  border-color: #3f3f46;
+  background-color: var(--t-surface);
+  color: var(--t-amber);
+  padding: 0.12rem 0.35rem;
+  border-radius: 2px;
+  border: 1px solid var(--t-border);
 }
 
 .markdown-content pre {
-  background-color: #09090b;
-  color: #f4f4f5;
-  padding: 1.25rem;
-  border-radius: 1rem;
+  background-color: #16161e;
+  color: #c0caf5;
+  padding: 1.15rem;
+  border-radius: 4px;
   overflow-x: auto;
-  margin-top: 1.5rem;
-  margin-bottom: 1.5rem;
-  border: 1px solid #27272a;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  margin: 1.25rem 0;
+  border: 1px solid var(--t-border);
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.875rem;
-  line-height: 1.7;
+  line-height: 1.65;
 }
 
 .markdown-content hr {
-  margin-top: 2rem;
-  margin-bottom: 2rem;
+  margin: 1.75rem 0;
   border: 0;
-  border-top: 1px solid #e4e4e7;
-}
-
-.dark .markdown-content hr {
-  border-top-color: #27272a;
+  border-top: 1px dashed var(--t-border);
 }
 
 .markdown-content table {
   width: 100%;
   border-collapse: collapse;
-  margin-top: 1.5rem;
-  margin-bottom: 1.5rem;
+  margin: 1.25rem 0;
   font-size: 0.875rem;
+  overflow-x: auto;
+  display: block;
 }
 
 .markdown-content th,
 .markdown-content td {
-  padding: 0.75rem 1rem;
-  border: 1px solid #e4e4e7;
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid var(--t-border);
   text-align: left;
 }
 
-.dark .markdown-content th,
-.dark .markdown-content td {
-  border-color: #27272a;
-}
-
 .markdown-content th {
-  background-color: #f4f4f5;
+  background-color: var(--t-surface);
+  color: var(--t-accent);
   font-weight: 700;
 }
 
-.dark .markdown-content th {
-  background-color: #18181b;
-}
-
 .markdown-content img {
-  border-radius: 1rem;
+  border-radius: 4px;
+  border: 1px solid var(--t-border);
   max-width: 100%;
   height: auto;
-  margin-top: 1.5rem;
-  margin-bottom: 1.5rem;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  margin: 1.25rem 0;
 }
 
 /* Notion TaskList (To-do) styling */
@@ -339,7 +391,7 @@ ul[data-type="taskList"] li > label {
 }
 
 ul[data-type="taskList"] li > label input[type="checkbox"] {
-  accent-color: #6366f1;
+  accent-color: var(--t-accent);
   width: 1rem;
   height: 1rem;
   cursor: pointer;
@@ -354,31 +406,29 @@ ul[data-type="taskList"] li[data-checked="true"] > div {
   opacity: 0.6;
 }
 
-/* Notion Editor & Markdown Preview Typography (H1-H3, Code Block, Quote, Lists) */
+/* Notion Editor & Markdown Preview Typography */
 .ProseMirror h1,
 .notion-preview h1 {
-  font-size: 1.875rem;
-  line-height: 2.25rem;
+  font-size: 1.65rem;
+  line-height: 2.1rem;
   font-weight: 800;
-  letter-spacing: -0.025em;
   margin-top: 1.25rem;
   margin-bottom: 0.5rem;
 }
 
 .ProseMirror h2,
 .notion-preview h2 {
-  font-size: 1.5rem;
-  line-height: 2rem;
+  font-size: 1.35rem;
+  line-height: 1.85rem;
   font-weight: 700;
-  letter-spacing: -0.02em;
   margin-top: 1rem;
   margin-bottom: 0.4rem;
 }
 
 .ProseMirror h3,
 .notion-preview h3 {
-  font-size: 1.25rem;
-  line-height: 1.75rem;
+  font-size: 1.15rem;
+  line-height: 1.6rem;
   font-weight: 600;
   margin-top: 0.85rem;
   margin-bottom: 0.35rem;
@@ -386,31 +436,24 @@ ul[data-type="taskList"] li[data-checked="true"] > div {
 
 .ProseMirror pre,
 .notion-preview pre {
-  background-color: #f4f4f5;
-  color: #18181b;
-  border: 1px solid #e4e4e7;
-  border-radius: 0.75rem;
+  background-color: var(--t-surface-alt);
+  color: var(--t-text);
+  border: 1px solid var(--t-border);
+  border-radius: 4px;
   padding: 0.875rem 1rem;
   margin: 0.75rem 0;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
   font-size: 0.875rem;
   overflow-x: auto;
 }
 
-.dark .ProseMirror pre,
-.dark .notion-preview pre {
-  background-color: #18181b;
-  color: #f4f4f5;
-  border-color: #27272a;
-}
-
 .ProseMirror code,
 .notion-preview code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
   font-size: 0.875em;
-  background-color: rgba(135, 131, 120, 0.15);
+  background-color: rgba(122, 162, 247, 0.14);
   padding: 0.15em 0.35em;
-  border-radius: 0.25rem;
+  border-radius: 2px;
 }
 
 .ProseMirror pre code,
@@ -423,18 +466,12 @@ ul[data-type="taskList"] li[data-checked="true"] > div {
 
 .ProseMirror blockquote,
 .notion-preview blockquote {
-  border-left: 3px solid #6366f1;
+  border-left: 3px solid var(--t-accent);
   padding: 0.5rem 1rem;
   margin: 0.75rem 0;
-  background-color: rgba(99, 102, 241, 0.06);
-  border-radius: 0 0.5rem 0.5rem 0;
-  color: #52525b;
-}
-
-.dark .ProseMirror blockquote,
-.dark .notion-preview blockquote {
-  color: #a1a1aa;
-  background-color: rgba(99, 102, 241, 0.1);
+  background-color: var(--t-surface);
+  border-radius: 0 3px 3px 0;
+  color: var(--t-muted);
 }
 
 .ProseMirror ul:not([data-type="taskList"]),
@@ -454,11 +491,6 @@ ul[data-type="taskList"] li[data-checked="true"] > div {
 .ProseMirror hr,
 .notion-preview hr {
   border: none;
-  border-top: 1px solid #e4e4e7;
+  border-top: 1px dashed var(--t-border);
   margin: 1rem 0;
-}
-
-.dark .ProseMirror hr,
-.dark .notion-preview hr {
-  border-top-color: #27272a;
 }

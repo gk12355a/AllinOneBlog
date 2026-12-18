@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Volume2, VolumeX, Play, Pause, RotateCcw } from 'lucide-react';
+import { Volume2, Play, Pause, RotateCcw } from 'lucide-react';
 
 export default function AudioPlayer({ textContent, title }) {
   const [isPlaying, setIsPlaying] = useState(false);
@@ -59,23 +59,33 @@ export default function AudioPlayer({ textContent, title }) {
   };
 
   return (
-    <div className="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-blue-50/60 dark:bg-blue-950/30 border border-blue-200/60 dark:border-blue-900/40 text-blue-900 dark:text-blue-200 text-sm my-4">
-      <Volume2 className="w-5 h-5 text-blue-600 dark:text-blue-400 shrink-0" />
-      <span className="font-medium text-xs sm:text-sm truncate flex-1">
-        Nghe đọc bài viết bằng Audio
-      </span>
+    <div className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded bg-zinc-50 dark:bg-[#24283b] border border-zinc-300 dark:border-[#292e42] text-zinc-900 dark:text-[#c0caf5] text-xs font-mono my-4">
+      <div className="flex items-center gap-2.5 min-w-0 flex-1">
+        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-white dark:bg-[#1e202f] border border-zinc-300 dark:border-[#292e42] text-blue-600 dark:text-[#7aa2f7] font-bold shrink-0">
+          <Volume2 className="w-3.5 h-3.5 shrink-0" />
+          <span>[🔊 audio-tts]</span>
+        </span>
+        <span className="font-medium text-xs text-zinc-700 dark:text-[#828bb8] truncate">
+          Nghe đọc bài viết bằng Audio
+        </span>
+      </div>
       <div className="flex items-center gap-1.5 shrink-0">
         <button
           onClick={togglePlay}
-          className="p-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors flex items-center gap-1 text-xs font-semibold px-2.5"
+          className={`px-2.5 py-1 rounded border transition-colors flex items-center gap-1.5 text-xs font-bold ${
+            isPlaying
+              ? 'bg-amber-600 border-amber-600 text-white dark:bg-[#e0af68] dark:border-[#e0af68] dark:text-[#1a1b26]'
+              : 'bg-blue-600 border-blue-600 text-white dark:bg-[#7aa2f7] dark:border-[#7aa2f7] dark:text-[#1a1b26] hover:opacity-90'
+          }`}
+          title={isPlaying ? 'Tạm dừng' : 'Nghe ngay'}
         >
           {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-          <span>{isPlaying ? 'Tạm dừng' : 'Nghe ngay'}</span>
+          <span>{isPlaying ? '[⏸ pause] Tạm dừng' : '[▶ play] Nghe ngay'}</span>
         </button>
         {isPlaying && (
           <button
             onClick={restartAudio}
-            className="p-1.5 text-blue-600 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-900/50 rounded-lg transition-colors"
+            className="p-1.5 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-700 dark:text-[#c0caf5] hover:border-blue-600 dark:hover:border-[#7aa2f7] hover:text-blue-600 dark:hover:text-[#7aa2f7] transition-colors"
             title="Nghe lại từ đầu"
           >
             <RotateCcw className="w-3.5 h-3.5" />

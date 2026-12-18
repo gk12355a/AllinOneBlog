@@ -294,33 +294,33 @@ export default function AlbumsTab({ albums = [], onAlbumsUpdated }) {
   };
 
   return (
-    <div className="space-y-4 animate-fade-in">
+    <div className="space-y-4 font-mono animate-fade-in">
       {/* Header & Filter Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-zinc-200 dark:border-zinc-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-zinc-300 dark:border-[#292e42]">
         <div className="flex items-center gap-2">
-          <Camera className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
-          <h2 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
+          <Camera className="w-4 h-4 text-blue-600 dark:text-[#7aa2f7]" />
+          <h2 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-[#c0caf5] flex items-center gap-2">
             <span>Quản Lý Album Nhiếp Ảnh</span>
-            <span className="text-xs px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 font-semibold">
-              {filteredAlbums.length}
+            <span className="text-xs px-2 py-0.5 rounded-sm border border-zinc-300 dark:border-[#292e42] bg-zinc-100 dark:bg-[#1e202f] text-zinc-700 dark:text-[#7aa2f7] font-bold">
+              [{filteredAlbums.length}]
             </span>
           </h2>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           <div className="relative">
-            <Search className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-zinc-400 dark:text-[#828bb8] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchFilter}
               onChange={(e) => setSearchFilter(e.target.value)}
               placeholder="Tìm album theo tên, slug..."
-              className="text-xs pl-8 pr-7 py-1.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 w-48 sm:w-60"
+              className="text-xs pl-8 pr-7 py-1.5 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7] w-48 sm:w-60"
             />
             {searchFilter && (
               <button
                 onClick={() => setSearchFilter('')}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 dark:text-[#828bb8] hover:text-zinc-700 dark:hover:text-[#c0caf5]"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -329,7 +329,7 @@ export default function AlbumsTab({ albums = [], onAlbumsUpdated }) {
 
           <button
             onClick={handleCreateNew}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-blue-600 hover:bg-blue-700 dark:bg-[#7aa2f7] dark:hover:bg-[#7aa2f7]/90 text-white dark:text-[#1a1b26] text-xs font-bold transition-colors"
           >
             <Plus className="w-4 h-4" />
             <span>Tạo Album</span>
@@ -338,41 +338,46 @@ export default function AlbumsTab({ albums = [], onAlbumsUpdated }) {
       </div>
 
       {/* Albums Full-Width List */}
-      <div className="bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-sm overflow-hidden divide-y divide-zinc-100 dark:divide-zinc-800">
+      <div className="bg-white dark:bg-[#24283b] rounded border border-zinc-300 dark:border-[#292e42] overflow-hidden divide-y divide-zinc-200 dark:divide-[#292e42]">
+        <div className="px-4 py-2 bg-zinc-100 dark:bg-[#1e202f] text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-[#828bb8] flex items-center justify-between">
+          <span>$ ls -la albums/</span>
+          <span>[{filteredAlbums.length} records]</span>
+        </div>
+
         {filteredAlbums.length === 0 ? (
-          <div className="p-12 text-center text-zinc-400">
+          <div className="p-12 text-center text-zinc-500 dark:text-[#828bb8]">
             <Camera className="w-10 h-10 mx-auto stroke-1 mb-2" />
-            <p className="text-xs">Chưa có album nào phù hợp.</p>
+            <p className="text-xs">[empty] Chưa có album nào phù hợp.</p>
           </div>
         ) : (
           paginatedAlbums.map((alb) => (
             <div
               key={alb.id}
               onClick={() => fetchAlbumDetail(alb)}
-              className="p-4 rounded-2xl transition-all duration-200 flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between cursor-pointer hover:bg-zinc-50 dark:hover:bg-zinc-800/40 group"
+              className="p-4 transition-colors flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between cursor-pointer hover:bg-zinc-50 dark:hover:bg-[#1e202f]/70 group"
             >
               <div className="flex items-center gap-3.5 min-w-0 flex-1">
                 {/* Cover Thumbnail */}
                 {alb.cover_image ? (
-                  <div className="w-20 h-14 rounded-xl overflow-hidden shrink-0 border border-zinc-200 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800">
-                    <img src={alb.cover_image} alt={alb.title} className="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                  <div className="w-20 h-14 rounded overflow-hidden shrink-0 border border-zinc-300 dark:border-[#292e42] bg-zinc-100 dark:bg-[#1a1b26]">
+                    <img src={alb.cover_image} alt={alb.title} className="w-full h-full object-cover" />
                   </div>
                 ) : (
-                  <div className="w-20 h-14 rounded-xl shrink-0 border border-dashed border-zinc-200 dark:border-zinc-700 flex items-center justify-center bg-zinc-50 dark:bg-zinc-800/50 text-zinc-400">
+                  <div className="w-20 h-14 rounded shrink-0 border border-dashed border-zinc-300 dark:border-[#292e42] flex items-center justify-center bg-zinc-50 dark:bg-[#1a1b26] text-zinc-400 dark:text-[#828bb8]">
                     <ImageIcon className="w-6 h-6 stroke-1" />
                   </div>
                 )}
 
                 <div className="min-w-0 flex-1">
-                  <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-100 truncate group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition">
+                  <h3 className="text-sm font-bold text-zinc-900 dark:text-[#c0caf5] truncate group-hover:text-blue-600 dark:group-hover:text-[#7aa2f7] transition-colors">
                     {alb.title}
                   </h3>
-                  <p className="text-[11px] font-mono text-zinc-400 truncate mt-0.5">
+                  <p className="text-[11px] font-mono text-zinc-500 dark:text-[#828bb8] truncate mt-0.5">
                     /album/{alb.slug}
                   </p>
 
-                  <div className="flex items-center gap-3 mt-1.5 text-[11px] text-zinc-500 dark:text-zinc-400">
-                    <span className="flex items-center gap-1 font-semibold text-indigo-600 dark:text-indigo-400">
+                  <div className="flex items-center gap-3 mt-1.5 text-[11px] text-zinc-500 dark:text-[#828bb8]">
+                    <span className="flex items-center gap-1 font-semibold text-blue-600 dark:text-[#7aa2f7]">
                       <ImageIcon className="w-3.5 h-3.5" />
                       {alb.photo_count || alb.photos?.length || 0} ảnh
                     </span>
@@ -391,14 +396,14 @@ export default function AlbumsTab({ albums = [], onAlbumsUpdated }) {
                   href={`/album/${alb.slug}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-300 transition"
+                  className="p-1.5 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] hover:border-blue-600 dark:hover:border-[#7aa2f7] text-zinc-700 dark:text-[#c0caf5] transition-colors"
                   title="Xem trang album công khai"
                 >
                   <ExternalLink className="w-4 h-4" />
                 </a>
                 <button
                   onClick={() => fetchAlbumDetail(alb)}
-                  className="px-3 py-1.5 rounded-lg text-xs font-semibold text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 transition flex items-center gap-1"
+                  className="px-2.5 py-1.5 rounded text-xs font-semibold text-blue-600 dark:text-[#7aa2f7] hover:bg-blue-50 dark:hover:bg-[#7aa2f7]/15 border border-blue-300 dark:border-[#7aa2f7]/40 transition-colors flex items-center gap-1"
                   title="Chỉnh sửa & quản lý ảnh"
                 >
                   <Edit3 className="w-3.5 h-3.5" />
@@ -406,7 +411,7 @@ export default function AlbumsTab({ albums = [], onAlbumsUpdated }) {
                 </button>
                 <button
                   onClick={(e) => handleDeleteAlbum(alb.id, alb.title, e)}
-                  className="p-2 rounded-lg border border-red-200 dark:border-red-900/50 hover:bg-red-50 dark:hover:bg-red-950/20 text-red-600 transition"
+                  className="p-1.5 rounded border border-red-300 dark:border-[#f7768e]/40 hover:bg-red-50 dark:hover:bg-[#f7768e]/15 text-red-600 dark:text-[#f7768e] transition-colors"
                   title="Xóa album"
                 >
                   <Trash2 className="w-4 h-4" />
@@ -430,42 +435,42 @@ export default function AlbumsTab({ albums = [], onAlbumsUpdated }) {
 
       {/* POPUP MODAL TẠO & CHỈNH SỬA ALBUM + QUẢN LÝ ẢNH */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-sm animate-fade-in">
-          <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden animate-scale-up">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/75 animate-fade-in">
+          <div className="bg-white dark:bg-[#24283b] border border-zinc-300 dark:border-[#7aa2f7]/60 rounded w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden animate-scale-up font-mono">
             {/* Header */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-200 dark:border-zinc-800">
+            <div className="flex items-center justify-between px-5 py-3.5 border-b border-zinc-300 dark:border-[#292e42] bg-zinc-100 dark:bg-[#1e202f]">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+                <div className="w-8 h-8 rounded border border-blue-300 dark:border-[#7aa2f7]/40 bg-blue-50 dark:bg-[#7aa2f7]/15 flex items-center justify-center text-blue-600 dark:text-[#7aa2f7]">
                   <Camera className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-zinc-900 dark:text-zinc-100">
+                  <h3 className="text-sm sm:text-base font-bold text-zinc-900 dark:text-[#c0caf5]">
                     {selectedAlbumId ? 'Chỉnh Sửa Album & Quản Lý Ảnh' : 'Tạo Album Nhiếp Ảnh Mới'}
                   </h3>
-                  <p className="text-xs text-zinc-400">
-                    {selectedAlbumId ? `Đang quản lý Album: ${albumForm.title}` : 'Nhập thông tin cơ bản để khởi tạo album'}
+                  <p className="text-[11px] text-zinc-500 dark:text-[#828bb8]">
+                    {selectedAlbumId ? `$ edit album --target="${albumForm.title}"` : '$ new album --init'}
                   </p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={handleCloseModal}
-                className="p-1.5 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800 transition"
+                className="p-1.5 text-zinc-500 dark:text-[#828bb8] hover:text-zinc-900 dark:hover:text-[#c0caf5] rounded border border-transparent hover:border-zinc-300 dark:hover:border-[#292e42] hover:bg-white dark:hover:bg-[#1a1b26] transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {/* Modal Body */}
-            <div className="flex-1 overflow-y-auto p-6 space-y-6">
+            <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-6">
               {/* Form Thông tin Album */}
-              <form onSubmit={handleSaveAlbum} className="space-y-4 p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-950/60 border border-zinc-200 dark:border-zinc-800">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+              <form onSubmit={handleSaveAlbum} className="space-y-4 p-4 rounded bg-zinc-50 dark:bg-[#1e202f] border border-zinc-300 dark:border-[#292e42]">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-[#7aa2f7]">
                   1. Thông tin cơ bản
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1">
+                    <label className="block text-xs font-semibold text-zinc-700 dark:text-[#828bb8] mb-1">
                       Tiêu đề Album *
                     </label>
                     <input
@@ -474,11 +479,11 @@ export default function AlbumsTab({ albums = [], onAlbumsUpdated }) {
                       value={albumForm.title}
                       onChange={(e) => handleTitleChange(e.target.value)}
                       placeholder="VD: Hội thảo Công nghệ & Đời sống 2026"
-                      className="w-full text-xs p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100"
+                      className="w-full text-xs p-2.5 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1">
+                    <label className="block text-xs font-semibold text-zinc-700 dark:text-[#828bb8] mb-1">
                       Đường dẫn Slug (URL)
                     </label>
                     <input
@@ -487,13 +492,13 @@ export default function AlbumsTab({ albums = [], onAlbumsUpdated }) {
                       value={albumForm.slug}
                       onChange={(e) => setAlbumForm({ ...albumForm, slug: e.target.value })}
                       placeholder="khoanh-khac-hoi-thao-2026"
-                      className="w-full text-xs p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 font-mono text-zinc-900 dark:text-zinc-100"
+                      className="w-full text-xs p-2.5 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] font-mono text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1">
+                  <label className="block text-xs font-semibold text-zinc-700 dark:text-[#828bb8] mb-1">
                     Mô tả Album
                   </label>
                   <textarea
@@ -501,36 +506,36 @@ export default function AlbumsTab({ albums = [], onAlbumsUpdated }) {
                     value={albumForm.description}
                     onChange={(e) => setAlbumForm({ ...albumForm, description: e.target.value })}
                     placeholder="Mô tả sự kiện, địa điểm hoặc chủ đề của album..."
-                    className="w-full text-xs p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100"
+                    className="w-full text-xs p-2.5 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                   />
                 </div>
 
                 {/* Ảnh bìa */}
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1.5">
+                  <label className="block text-xs font-semibold text-zinc-700 dark:text-[#828bb8] mb-1.5">
                     Ảnh bìa đại diện
                   </label>
                   {albumForm.cover_image ? (
-                    <div className="relative rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-900 h-32 flex items-center justify-center group">
+                    <div className="relative rounded overflow-hidden border border-zinc-300 dark:border-[#292e42] bg-zinc-100 dark:bg-[#1a1b26] h-32 flex items-center justify-center group">
                       <img src={albumForm.cover_image} alt="" className="w-full h-full object-cover" />
-                      <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
-                        <label className="px-3 py-1.5 rounded-lg bg-white/90 hover:bg-white text-zinc-900 text-xs font-semibold cursor-pointer shadow transition">
+                      <div className="absolute inset-0 bg-black/65 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+                        <label className="px-3 py-1.5 rounded bg-white hover:bg-zinc-100 text-zinc-900 text-xs font-semibold cursor-pointer border border-zinc-300 transition-colors">
                           Đổi ảnh
                           <input type="file" accept="image/*" onChange={handleUploadCover} className="hidden" />
                         </label>
                         <button
                           type="button"
                           onClick={() => setAlbumForm({ ...albumForm, cover_image: '' })}
-                          className="px-3 py-1.5 rounded-lg bg-red-600 text-white text-xs font-semibold hover:bg-red-700 shadow transition"
+                          className="px-3 py-1.5 rounded bg-red-600 text-white text-xs font-semibold hover:bg-red-700 transition-colors"
                         >
                           Xóa
                         </button>
                       </div>
                     </div>
                   ) : (
-                    <label className="flex items-center justify-center gap-2 h-20 border-2 border-dashed border-zinc-300 dark:border-zinc-700 rounded-xl cursor-pointer hover:border-indigo-500 bg-white dark:bg-zinc-900 transition">
-                      <Upload className="w-4 h-4 text-zinc-400" />
-                      <span className="text-xs text-zinc-500 font-semibold">Tải ảnh bìa lên</span>
+                    <label className="flex items-center justify-center gap-2 h-20 border border-dashed border-zinc-300 dark:border-[#292e42] rounded cursor-pointer hover:border-blue-600 dark:hover:border-[#7aa2f7] bg-white dark:bg-[#1a1b26] transition-colors">
+                      <Upload className="w-4 h-4 text-zinc-400 dark:text-[#828bb8]" />
+                      <span className="text-xs text-zinc-600 dark:text-[#c0caf5] font-semibold">Tải ảnh bìa lên</span>
                       <input type="file" accept="image/*" onChange={handleUploadCover} className="hidden" />
                     </label>
                   )}
@@ -540,7 +545,7 @@ export default function AlbumsTab({ albums = [], onAlbumsUpdated }) {
                   <button
                     type="submit"
                     disabled={isSaving}
-                    className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition disabled:opacity-50 flex items-center gap-1.5 shadow-sm"
+                    className="px-4 py-2 rounded bg-blue-600 hover:bg-blue-700 dark:bg-[#7aa2f7] dark:hover:bg-[#7aa2f7]/90 text-white dark:text-[#1a1b26] text-xs font-bold transition-colors disabled:opacity-50 flex items-center gap-1.5"
                   >
                     {isSaving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                     <span>{selectedAlbumId ? 'Lưu Thông Tin Album' : 'Tạo Album Bước 1'}</span>
@@ -550,22 +555,22 @@ export default function AlbumsTab({ albums = [], onAlbumsUpdated }) {
 
               {/* 2. Quản lý Ảnh trong Album (chỉ hiển thị khi album đã tồn tại) */}
               {selectedAlbumId && (
-                <div className="space-y-4 p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-950/60 border border-zinc-200 dark:border-zinc-800">
+                <div className="space-y-4 p-4 rounded bg-zinc-50 dark:bg-[#1e202f] border border-zinc-300 dark:border-[#292e42]">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-[#7aa2f7]">
                       2. Thư viện ảnh trong Album ({(selectedAlbumDetail?.photos || []).length} ảnh)
                     </h4>
-                    <div className="flex items-center gap-3">
-                      <label className="inline-flex items-center gap-1.5 text-xs text-zinc-600 dark:text-zinc-400 cursor-pointer">
+                    <div className="flex flex-wrap items-center gap-3">
+                      <label className="inline-flex items-center gap-1.5 text-xs text-zinc-700 dark:text-[#c0caf5] cursor-pointer">
                         <input
                           type="checkbox"
                           checked={applyWatermark}
                           onChange={(e) => setApplyWatermark(e.target.checked)}
-                          className="rounded text-indigo-600"
+                          className="rounded-sm text-blue-600 dark:accent-[#7aa2f7]"
                         />
                         <span>Đóng dấu Watermark tự động</span>
                       </label>
-                      <label className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold cursor-pointer shadow-sm transition">
+                      <label className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-blue-600 hover:bg-blue-700 dark:bg-[#7aa2f7] dark:hover:bg-[#7aa2f7]/90 text-white dark:text-[#1a1b26] text-xs font-bold cursor-pointer transition-colors">
                         <Plus className="w-3.5 h-3.5" />
                         <span>Thêm ảnh vào Album</span>
                         <input type="file" multiple accept="image/*" onChange={handleSelectPhotos} className="hidden" />
@@ -575,35 +580,35 @@ export default function AlbumsTab({ albums = [], onAlbumsUpdated }) {
 
                   {/* Hàng đợi tải ảnh lên */}
                   {uploadQueue.length > 0 && (
-                    <div className="p-3 bg-white dark:bg-zinc-900 border border-indigo-200 dark:border-indigo-900/50 rounded-xl space-y-3">
+                    <div className="p-3 bg-white dark:bg-[#1a1b26] border border-blue-300 dark:border-[#7aa2f7]/50 rounded space-y-3">
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+                        <span className="text-xs font-semibold text-blue-600 dark:text-[#7aa2f7]">
                           Sẵn sàng tải lên: {uploadQueue.length} ảnh
                         </span>
                         <button
                           type="button"
                           onClick={handleStartUploadPhotos}
                           disabled={isUploadingPhotos}
-                          className="px-3 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700 disabled:opacity-50"
+                          className="px-3 py-1 rounded bg-blue-600 hover:bg-blue-700 dark:bg-[#7aa2f7] dark:hover:bg-[#7aa2f7]/90 text-white dark:text-[#1a1b26] text-xs font-bold disabled:opacity-50"
                         >
                           {isUploadingPhotos ? `Đang tải ${uploadProgress.current}/${uploadProgress.total}...` : 'Bắt đầu tải lên'}
                         </button>
                       </div>
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 max-h-48 overflow-y-auto">
                         {uploadQueue.map((item) => (
-                          <div key={item.id} className="relative rounded-lg overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-950 p-1 space-y-1">
-                            <img src={item.preview} alt="" className="w-full h-16 object-cover rounded" />
+                          <div key={item.id} className="relative rounded overflow-hidden border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#24283b] p-1 space-y-1">
+                            <img src={item.preview} alt="" className="w-full h-16 object-cover rounded-sm" />
                             <input
                               type="text"
                               placeholder="Chú thích ảnh..."
                               value={item.caption}
                               onChange={(e) => updateQueueCaption(item.id, e.target.value)}
-                              className="w-full text-[10px] p-1 rounded border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900"
+                              className="w-full text-[10px] p-1 rounded-sm border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                             />
                             <button
                               type="button"
                               onClick={() => removeQueueItem(item.id)}
-                              className="absolute top-2 right-2 p-1 bg-black/60 hover:bg-red-600 text-white rounded-full"
+                              className="absolute top-2 right-2 p-1 bg-black/75 hover:bg-red-600 text-white rounded-sm"
                             >
                               <X className="w-3 h-3" />
                             </button>
@@ -615,26 +620,26 @@ export default function AlbumsTab({ albums = [], onAlbumsUpdated }) {
 
                   {/* Danh sách ảnh hiện có */}
                   {(selectedAlbumDetail?.photos || []).length === 0 ? (
-                    <p className="text-xs text-zinc-400 italic py-4 text-center">Album chưa có ảnh nào.</p>
+                    <p className="text-xs text-zinc-500 dark:text-[#828bb8] italic py-4 text-center">Album chưa có ảnh nào.</p>
                   ) : (
                     <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-3 max-h-72 overflow-y-auto p-1">
                       {selectedAlbumDetail.photos.map((photo) => {
                         const pUrl = photo.photo_url || photo.url;
                         return (
-                          <div key={photo.id} className="group relative aspect-square rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900">
+                          <div key={photo.id} className="group relative aspect-square rounded overflow-hidden border border-zinc-300 dark:border-[#292e42] bg-zinc-100 dark:bg-[#1a1b26]">
                             <img src={pUrl} alt={photo.caption || ''} className="w-full h-full object-cover" />
-                            <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition flex flex-col justify-between p-2">
+                            <div className="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-between p-2">
                               <button
                                 type="button"
                                 onClick={() => handleDeletePhoto(photo.id)}
-                                className="self-end p-1 rounded-lg bg-red-600 text-white"
+                                className="self-end p-1 rounded-sm bg-red-600 text-white hover:bg-red-700"
                                 title="Xóa ảnh"
                               >
                                 <Trash2 className="w-3 h-3" />
                               </button>
                               <div className="flex items-center justify-between text-white text-[10px]">
                                 <span className="truncate pr-1">{photo.caption || 'Không chú thích'}</span>
-                                <button type="button" onClick={() => setPreviewPhoto(photo)} className="p-1 hover:text-indigo-300">
+                                <button type="button" onClick={() => setPreviewPhoto(photo)} className="p-1 hover:text-[#7aa2f7]">
                                   <ZoomIn className="w-3.5 h-3.5" />
                                 </button>
                               </div>
@@ -649,11 +654,11 @@ export default function AlbumsTab({ albums = [], onAlbumsUpdated }) {
             </div>
 
             {/* Footer */}
-            <div className="flex items-center justify-end px-6 py-3 border-t border-zinc-200 dark:border-zinc-800">
+            <div className="flex items-center justify-end px-5 py-3 border-t border-zinc-300 dark:border-[#292e42] bg-zinc-100 dark:bg-[#1e202f]">
               <button
                 type="button"
                 onClick={handleCloseModal}
-                className="px-5 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 text-xs font-semibold transition"
+                className="px-4 py-1.5 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] hover:bg-zinc-200 dark:hover:bg-[#24283b] text-zinc-800 dark:text-[#c0caf5] text-xs font-semibold transition-colors"
               >
                 Đóng
               </button>
@@ -664,21 +669,21 @@ export default function AlbumsTab({ albums = [], onAlbumsUpdated }) {
 
       {/* Lightbox Xem trước ảnh lớn */}
       {previewPhoto && (
-        <div className="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4 font-mono">
           <button
             onClick={() => setPreviewPhoto(null)}
-            className="absolute top-5 right-5 text-zinc-400 hover:text-white p-2 rounded-full bg-zinc-800/80 hover:bg-zinc-700 transition"
+            className="absolute top-5 right-5 text-zinc-300 hover:text-white p-2 rounded border border-[#292e42] bg-[#1e202f] hover:border-[#7aa2f7] transition-colors"
           >
-            <X className="w-6 h-6" />
+            <X className="w-5 h-5" />
           </button>
           <div className="max-w-3xl max-h-[85vh] flex flex-col items-center">
             <img
               src={previewPhoto.photo_url || previewPhoto.url}
               alt={previewPhoto.caption || ''}
-              className="max-w-full max-h-[75vh] object-contain rounded-xl shadow-2xl"
+              className="max-w-full max-h-[75vh] object-contain rounded border border-[#292e42]"
             />
             {previewPhoto.caption && (
-              <p className="mt-3 text-center text-xs text-zinc-300">
+              <p className="mt-3 text-center text-xs text-[#c0caf5]">
                 {previewPhoto.caption}
               </p>
             )}

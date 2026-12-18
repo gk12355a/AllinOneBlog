@@ -155,12 +155,18 @@ export default function CertificatesTab({ certificates = [], onCertificatesUpdat
     currentPage * pageSize
   );
 
+  const inputClass =
+    'w-full px-3 py-2 text-xs rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] placeholder:text-zinc-400 dark:placeholder:text-[#828bb8]/60 font-mono focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7] transition-colors';
+
+  const labelClass =
+    'block text-[11px] font-bold uppercase tracking-wider text-zinc-600 dark:text-[#828bb8] mb-1 font-mono';
+
   return (
-    <div className="space-y-6">
+    <div className="space-y-5 font-mono text-zinc-900 dark:text-[#c0caf5]">
       {/* Header & Controls */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-zinc-900/60 p-4 rounded-2xl border border-zinc-200 dark:border-zinc-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white dark:bg-[#24283b] p-4 rounded border border-zinc-300 dark:border-[#292e42]">
         <div className="relative flex-1 max-w-md">
-          <Search className="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-3.5 h-3.5 text-zinc-400 dark:text-[#828bb8] absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchFilter}
@@ -169,60 +175,60 @@ export default function CertificatesTab({ certificates = [], onCertificatesUpdat
               setCurrentPage(1);
             }}
             placeholder={lang === 'vi' ? 'Tìm chứng chỉ, tổ chức cấp, mã...' : 'Search certificates, issuer, ID...'}
-            className="w-full pl-10 pr-4 py-2 text-sm rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="w-full pl-9 pr-4 py-2 text-xs rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] placeholder:text-zinc-400 dark:placeholder:text-[#828bb8]/60 focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
           />
         </div>
 
         <button
           onClick={openCreateModal}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition shadow-sm"
+          className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded bg-blue-600 hover:bg-blue-700 dark:bg-[#7aa2f7] dark:text-[#1a1b26] dark:hover:opacity-90 text-white text-xs font-bold transition-colors"
         >
-          <Plus className="w-4 h-4" />
+          <Plus className="w-3.5 h-3.5" />
           <span>{lang === 'vi' ? 'Thêm chứng chỉ' : 'Add Certificate'}</span>
         </button>
       </div>
 
       {/* Certificates List */}
       {filteredCertificates.length === 0 ? (
-        <div className="text-center py-16 bg-white dark:bg-zinc-900/40 rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-800">
-          <Award className="w-12 h-12 text-zinc-300 dark:text-zinc-700 mx-auto mb-3" />
-          <p className="text-zinc-500 text-sm">
+        <div className="text-center py-14 bg-white dark:bg-[#24283b] rounded border border-dashed border-zinc-300 dark:border-[#292e42]">
+          <Award className="w-10 h-10 text-zinc-400 dark:text-[#828bb8] mx-auto mb-3 stroke-1" />
+          <p className="text-zinc-500 dark:text-[#828bb8] text-xs">
             {searchFilter
               ? (lang === 'vi' ? 'Không tìm thấy chứng chỉ nào khớp.' : 'No matching certificates found.')
               : (lang === 'vi' ? 'Chưa có chứng chỉ nào. Hãy thêm chứng chỉ đầu tiên!' : 'No certificates yet.')}
           </p>
         </div>
       ) : (
-        <div className="bg-white dark:bg-zinc-900/60 rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden">
+        <div className="bg-white dark:bg-[#24283b] rounded border border-zinc-300 dark:border-[#292e42] overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
+            <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="border-b border-zinc-200 dark:border-zinc-800 text-xs font-bold uppercase tracking-wider text-zinc-500 bg-zinc-50/70 dark:bg-zinc-900/80">
-                  <th className="py-3.5 px-4">{lang === 'vi' ? 'Chứng chỉ' : 'Certificate'}</th>
-                  <th className="py-3.5 px-4">{lang === 'vi' ? 'Tổ chức cấp' : 'Issuer'}</th>
-                  <th className="py-3.5 px-4">{lang === 'vi' ? 'Ngày cấp / Mã' : 'Date / ID'}</th>
-                  <th className="py-3.5 px-4 text-center">{lang === 'vi' ? 'Thứ tự' : 'Order'}</th>
-                  <th className="py-3.5 px-4 text-right">{lang === 'vi' ? 'Hành động' : 'Actions'}</th>
+                <tr className="border-b border-zinc-300 dark:border-[#292e42] text-[11px] font-bold uppercase tracking-wider text-zinc-600 dark:text-[#828bb8] bg-zinc-100 dark:bg-[#1e202f]">
+                  <th className="py-3 px-4">{lang === 'vi' ? 'Chứng chỉ' : 'Certificate'}</th>
+                  <th className="py-3 px-4">{lang === 'vi' ? 'Tổ chức cấp' : 'Issuer'}</th>
+                  <th className="py-3 px-4">{lang === 'vi' ? 'Ngày cấp / Mã' : 'Date / ID'}</th>
+                  <th className="py-3 px-4 text-center">{lang === 'vi' ? 'Thứ tự' : 'Order'}</th>
+                  <th className="py-3 px-4 text-right">{lang === 'vi' ? 'Hành động' : 'Actions'}</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800 text-sm">
+              <tbody className="divide-y divide-zinc-200 dark:divide-[#292e42]">
                 {paginatedCertificates.map((cert) => (
                   <tr
                     key={cert.id}
                     onClick={() => openEditModal(cert)}
-                    className="hover:bg-zinc-50/80 dark:hover:bg-zinc-800/40 transition cursor-pointer"
+                    className="hover:bg-zinc-50 dark:hover:bg-[#1e202f] transition-colors cursor-pointer"
                   >
                     <td className="py-3.5 px-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-12 h-12 rounded-xl overflow-hidden bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 shrink-0 flex items-center justify-center">
+                        <div className="w-11 h-11 rounded overflow-hidden bg-zinc-100 dark:bg-[#1a1b26] border border-zinc-300 dark:border-[#292e42] shrink-0 flex items-center justify-center">
                           {cert.image_url ? (
                             <img src={cert.image_url} alt={cert.title} className="w-full h-full object-cover" />
                           ) : (
-                            <Award className="w-6 h-6 text-indigo-500" />
+                            <Award className="w-5 h-5 text-blue-600 dark:text-[#7aa2f7]" />
                           )}
                         </div>
                         <div className="min-w-0">
-                          <div className="font-bold text-zinc-900 dark:text-zinc-100 truncate max-w-xs">
+                          <div className="font-bold text-zinc-900 dark:text-[#c0caf5] truncate max-w-xs">
                             {cert.title}
                           </div>
                           {cert.skills && (
@@ -234,7 +240,7 @@ export default function CertificatesTab({ certificates = [], onCertificatesUpdat
                                 .map((skill, idx) => (
                                   <span
                                     key={idx}
-                                    className="px-2 py-0.5 text-[10px] font-medium rounded-md bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60"
+                                    className="px-1.5 py-0.5 text-[10px] font-semibold rounded-sm bg-blue-50 dark:bg-[#7aa2f7]/10 text-blue-700 dark:text-[#7aa2f7] border border-blue-300 dark:border-[#7aa2f7]/40"
                                   >
                                     {skill}
                                   </span>
@@ -244,25 +250,25 @@ export default function CertificatesTab({ certificates = [], onCertificatesUpdat
                         </div>
                       </div>
                     </td>
-                    <td className="py-3.5 px-4 text-zinc-700 dark:text-zinc-300 font-medium">
+                    <td className="py-3.5 px-4 text-zinc-700 dark:text-[#c0caf5] font-medium">
                       {cert.issuer}
                     </td>
-                    <td className="py-3.5 px-4 text-xs text-zinc-500 space-y-1">
+                    <td className="py-3.5 px-4 text-[11px] text-zinc-500 dark:text-[#828bb8] space-y-1">
                       {cert.issue_date && (
                         <div className="flex items-center gap-1">
-                          <Calendar className="w-3.5 h-3.5" />
+                          <Calendar className="w-3.5 h-3.5 text-amber-600 dark:text-[#e0af68]" />
                           <span>{cert.issue_date}</span>
                         </div>
                       )}
                       {cert.credential_id && (
-                        <div className="flex items-center gap-1 font-mono">
-                          <Hash className="w-3.5 h-3.5" />
+                        <div className="flex items-center gap-1 font-mono text-zinc-700 dark:text-[#c0caf5]">
+                          <Hash className="w-3.5 h-3.5 text-blue-600 dark:text-[#7aa2f7]" />
                           <span className="truncate max-w-[140px]">{cert.credential_id}</span>
                         </div>
                       )}
                     </td>
-                    <td className="py-3.5 px-4 text-center font-mono text-xs text-zinc-500">
-                      {cert.sort_order ?? 0}
+                    <td className="py-3.5 px-4 text-center font-mono text-xs text-zinc-600 dark:text-[#828bb8]">
+                      #{cert.sort_order ?? 0}
                     </td>
                     <td className="py-3.5 px-4" onClick={(e) => e.stopPropagation()}>
                       <div className="flex items-center justify-end gap-1.5">
@@ -271,7 +277,7 @@ export default function CertificatesTab({ certificates = [], onCertificatesUpdat
                             href={cert.credential_url}
                             target="_blank"
                             rel="noreferrer"
-                            className="p-2 rounded-lg text-zinc-500 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 transition"
+                            className="p-1.5 rounded border border-transparent hover:border-blue-300 dark:hover:border-[#7aa2f7]/40 text-zinc-500 dark:text-[#828bb8] hover:text-blue-600 dark:hover:text-[#7aa2f7] hover:bg-blue-50 dark:hover:bg-[#7aa2f7]/10 transition-colors"
                             title={lang === 'vi' ? 'Xem link xác thực' : 'Verify Credential'}
                           >
                             <ExternalLink className="w-4 h-4" />
@@ -279,14 +285,14 @@ export default function CertificatesTab({ certificates = [], onCertificatesUpdat
                         )}
                         <button
                           onClick={() => openEditModal(cert)}
-                          className="p-2 rounded-lg text-zinc-500 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-950/40 transition"
+                          className="p-1.5 rounded border border-transparent hover:border-blue-300 dark:hover:border-[#7aa2f7]/40 text-zinc-500 dark:text-[#828bb8] hover:text-blue-600 dark:hover:text-[#7aa2f7] hover:bg-blue-50 dark:hover:bg-[#7aa2f7]/10 transition-colors"
                           title={lang === 'vi' ? 'Chỉnh sửa' : 'Edit'}
                         >
                           <Edit3 className="w-4 h-4" />
                         </button>
                         <button
                           onClick={() => handleDelete(cert)}
-                          className="p-2 rounded-lg text-zinc-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40 transition"
+                          className="p-1.5 rounded border border-transparent hover:border-rose-300 dark:hover:border-[#f7768e]/40 text-zinc-500 dark:text-[#828bb8] hover:text-rose-600 dark:hover:text-[#f7768e] hover:bg-rose-50 dark:hover:bg-[#f7768e]/10 transition-colors"
                           title={lang === 'vi' ? 'Xóa' : 'Delete'}
                         >
                           <Trash2 className="w-4 h-4" />
@@ -299,7 +305,7 @@ export default function CertificatesTab({ certificates = [], onCertificatesUpdat
             </table>
           </div>
 
-          <div className="p-4 border-t border-zinc-200 dark:border-zinc-800">
+          <div className="border-t border-zinc-200 dark:border-[#292e42]">
             <PaginationControl
               currentPage={currentPage}
               totalItems={totalItems}
@@ -316,11 +322,12 @@ export default function CertificatesTab({ certificates = [], onCertificatesUpdat
 
       {/* Create / Edit Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className="bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl">
-            <div className="sticky top-0 z-10 flex items-center justify-between px-6 py-4 border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900">
-              <h3 className="text-lg font-bold flex items-center gap-2">
-                <Award className="w-5 h-5 text-indigo-600" />
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75">
+          <div className="bg-white dark:bg-[#24283b] rounded border border-zinc-300 dark:border-[#7aa2f7]/60 w-full max-w-2xl max-h-[90vh] overflow-y-auto font-mono">
+            <div className="sticky top-0 z-10 flex items-center justify-between px-5 py-3.5 border-b border-zinc-300 dark:border-[#292e42] bg-zinc-100 dark:bg-[#1e202f]">
+              <h3 className="text-sm font-bold flex items-center gap-2 uppercase tracking-wider text-zinc-900 dark:text-[#c0caf5]">
+                <span className="text-blue-600 dark:text-[#7aa2f7]">$</span>
+                <Award className="w-4 h-4 text-blue-600 dark:text-[#7aa2f7]" />
                 <span>
                   {editingCertId
                     ? (lang === 'vi' ? 'Cập nhật chứng chỉ' : 'Edit Certificate')
@@ -329,16 +336,16 @@ export default function CertificatesTab({ certificates = [], onCertificatesUpdat
               </h3>
               <button
                 onClick={() => setIsModalOpen(false)}
-                className="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition"
+                className="p-1.5 rounded text-zinc-500 dark:text-[#828bb8] hover:text-zinc-900 dark:hover:text-[#c0caf5] border border-transparent hover:border-zinc-300 dark:hover:border-[#292e42] hover:bg-white dark:hover:bg-[#1a1b26] transition-colors"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
-            <form onSubmit={handleSave} className="p-6 space-y-4">
+            <form onSubmit={handleSave} className="p-5 space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1">
+                  <label className={labelClass}>
                     {lang === 'vi' ? 'Tên chứng chỉ *' : 'Title *'}
                   </label>
                   <input
@@ -347,12 +354,12 @@ export default function CertificatesTab({ certificates = [], onCertificatesUpdat
                     value={certForm.title}
                     onChange={(e) => setCertForm({ ...certForm, title: e.target.value })}
                     placeholder="e.g. Certified Kubernetes Administrator (CKA)"
-                    className="w-full px-3.5 py-2 text-sm rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className={inputClass}
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1">
+                  <label className={labelClass}>
                     {lang === 'vi' ? 'Tổ chức cấp *' : 'Issuer *'}
                   </label>
                   <input
@@ -361,14 +368,14 @@ export default function CertificatesTab({ certificates = [], onCertificatesUpdat
                     value={certForm.issuer}
                     onChange={(e) => setCertForm({ ...certForm, issuer: e.target.value })}
                     placeholder="e.g. Cloud Native Computing Foundation"
-                    className="w-full px-3.5 py-2 text-sm rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className={inputClass}
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1">
+                  <label className={labelClass}>
                     {lang === 'vi' ? 'Ngày cấp' : 'Issue Date'}
                   </label>
                   <input
@@ -376,12 +383,12 @@ export default function CertificatesTab({ certificates = [], onCertificatesUpdat
                     value={certForm.issue_date}
                     onChange={(e) => setCertForm({ ...certForm, issue_date: e.target.value })}
                     placeholder="e.g. 10/2026"
-                    className="w-full px-3.5 py-2 text-sm rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className={inputClass}
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1">
+                  <label className={labelClass}>
                     {lang === 'vi' ? 'Mã chứng chỉ (ID)' : 'Credential ID'}
                   </label>
                   <input
@@ -389,25 +396,25 @@ export default function CertificatesTab({ certificates = [], onCertificatesUpdat
                     value={certForm.credential_id}
                     onChange={(e) => setCertForm({ ...certForm, credential_id: e.target.value })}
                     placeholder="LF-123456"
-                    className="w-full px-3.5 py-2 text-sm rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className={inputClass}
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1">
+                  <label className={labelClass}>
                     {lang === 'vi' ? 'Thứ tự hiển thị' : 'Sort Order'}
                   </label>
                   <input
                     type="number"
                     value={certForm.sort_order}
                     onChange={(e) => setCertForm({ ...certForm, sort_order: e.target.value })}
-                    className="w-full px-3.5 py-2 text-sm rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className={inputClass}
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1">
+                <label className={labelClass}>
                   {lang === 'vi' ? 'Link xác thực (Credential URL)' : 'Credential URL'}
                 </label>
                 <input
@@ -415,12 +422,12 @@ export default function CertificatesTab({ certificates = [], onCertificatesUpdat
                   value={certForm.credential_url}
                   onChange={(e) => setCertForm({ ...certForm, credential_url: e.target.value })}
                   placeholder="https://www.credly.com/badges/..."
-                  className="w-full px-3.5 py-2 text-sm rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className={inputClass}
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1">
+                <label className={labelClass}>
                   {lang === 'vi' ? 'Ảnh chứng chỉ (URL hoặc tải lên)' : 'Certificate Image'}
                 </label>
                 <div className="flex gap-2">
@@ -429,10 +436,10 @@ export default function CertificatesTab({ certificates = [], onCertificatesUpdat
                     value={certForm.image_url}
                     onChange={(e) => setCertForm({ ...certForm, image_url: e.target.value })}
                     placeholder="https://..."
-                    className="flex-1 px-3.5 py-2 text-sm rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className={`flex-1 ${inputClass}`}
                   />
-                  <label className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-xs font-semibold cursor-pointer transition shrink-0">
-                    {isUploading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
+                  <label className="inline-flex items-center gap-1.5 px-3 py-2 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-100 dark:bg-[#1e202f] hover:border-blue-600 dark:hover:border-[#7aa2f7] text-zinc-800 dark:text-[#c0caf5] text-xs font-bold cursor-pointer transition-colors shrink-0">
+                    {isUploading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Upload className="w-3.5 h-3.5" />}
                     <span>{lang === 'vi' ? 'Tải ảnh' : 'Upload'}</span>
                     <input type="file" accept="image/*" onChange={handleUploadImage} className="hidden" disabled={isUploading} />
                   </label>
@@ -440,23 +447,23 @@ export default function CertificatesTab({ certificates = [], onCertificatesUpdat
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1">
+                <label className={labelClass}>
                   {lang === 'vi' ? 'Link PDF (Tùy chọn)' : 'PDF URL (Optional)'}
                 </label>
                 <div className="relative">
-                  <FileText className="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <FileText className="w-3.5 h-3.5 text-zinc-400 dark:text-[#828bb8] absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="url"
                     value={certForm.pdf_url}
                     onChange={(e) => setCertForm({ ...certForm, pdf_url: e.target.value })}
                     placeholder="https://..."
-                    className="w-full pl-10 pr-3.5 py-2 text-sm rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className="w-full pl-9 pr-3 py-2 text-xs rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] placeholder:text-zinc-400 dark:placeholder:text-[#828bb8]/60 font-mono focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1">
+                <label className={labelClass}>
                   {lang === 'vi' ? 'Kỹ năng liên quan (cách nhau bằng dấu phẩy)' : 'Skills (comma separated)'}
                 </label>
                 <input
@@ -464,12 +471,12 @@ export default function CertificatesTab({ certificates = [], onCertificatesUpdat
                   value={certForm.skills}
                   onChange={(e) => setCertForm({ ...certForm, skills: e.target.value })}
                   placeholder="Kubernetes, Docker, Linux, Security"
-                  className="w-full px-3.5 py-2 text-sm rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className={inputClass}
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1">
+                <label className={labelClass}>
                   {lang === 'vi' ? 'Mô tả ngắn' : 'Description'}
                 </label>
                 <textarea
@@ -477,24 +484,24 @@ export default function CertificatesTab({ certificates = [], onCertificatesUpdat
                   value={certForm.description}
                   onChange={(e) => setCertForm({ ...certForm, description: e.target.value })}
                   placeholder={lang === 'vi' ? 'Mô tả chi tiết về chứng chỉ...' : 'Certificate details...'}
-                  className="w-full px-3.5 py-2 text-sm rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className={inputClass}
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-4 border-t border-zinc-200 dark:border-zinc-800">
+              <div className="flex items-center justify-end gap-2 pt-3 border-t border-zinc-200 dark:border-[#292e42]">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 rounded-xl border border-zinc-200 dark:border-zinc-800 text-sm font-semibold hover:bg-zinc-100 dark:hover:bg-zinc-800 transition"
+                  className="px-3.5 py-2 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] text-xs font-semibold text-zinc-700 dark:text-[#c0caf5] hover:bg-zinc-100 dark:hover:bg-[#1e202f] transition-colors"
                 >
                   {lang === 'vi' ? 'Hủy' : 'Cancel'}
                 </button>
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-blue-600 hover:bg-blue-700 dark:bg-[#7aa2f7] dark:text-[#1a1b26] dark:hover:opacity-90 text-white text-xs font-bold transition-colors disabled:opacity-50"
                 >
-                  {isSaving && <Loader2 className="w-4 h-4 animate-spin" />}
+                  {isSaving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                   <span>{editingCertId ? (lang === 'vi' ? 'Lưu thay đổi' : 'Save Changes') : (lang === 'vi' ? 'Tạo chứng chỉ' : 'Create')}</span>
                 </button>
               </div>

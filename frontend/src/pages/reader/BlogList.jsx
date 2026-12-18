@@ -150,43 +150,53 @@ export default function BlogList() {
   const gridPosts = featuredPost ? filteredPosts.slice(1) : filteredPosts;
 
   return (
-    <div className="space-y-12 py-10 animate-fade-in">
+    <div className="space-y-10 py-8 sm:py-10 font-mono animate-fade-in">
       {/* 1. Header Section */}
-      <div className="space-y-3">
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-zinc-900 dark:text-zinc-100 tracking-tight">
+      <div className="space-y-2 pb-4 border-b border-zinc-300 dark:border-[#292e42]">
+        <div className="flex items-center justify-between gap-2 flex-wrap">
+          <div className="text-xs sm:text-sm font-semibold text-emerald-700 dark:text-[#9ece6a]">
+            $ ls -la ~/posts/
+          </div>
+          {!isLoading && (
+            <span className="text-[11px] px-2 py-0.5 rounded-sm bg-zinc-100 dark:bg-[#24283b] border border-zinc-300 dark:border-[#292e42] text-zinc-600 dark:text-[#828bb8]">
+              total {pagination.total}
+            </span>
+          )}
+        </div>
+        <h1 className="text-2xl sm:text-4xl font-extrabold text-zinc-900 dark:text-[#c0caf5] tracking-tight">
           {t('blog.title')}
         </h1>
-        <p className="text-zinc-600 dark:text-zinc-300 text-sm sm:text-base leading-relaxed max-w-3xl">
+        <p className="text-zinc-600 dark:text-[#828bb8] text-xs sm:text-sm leading-relaxed max-w-3xl">
           {t('blog.subtitle')}
         </p>
       </div>
 
       {/* 2. Structured 2-Tier Filter Bar */}
-      <div className="space-y-4 bg-white/70 dark:bg-zinc-900/60 p-4 sm:p-5 rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 shadow-sm backdrop-blur-sm">
-        {/* Tier 1: Search input + Language Segmented Control + Sort dropdown */}
+      <div className="space-y-3 bg-white dark:bg-[#24283b] p-4 rounded border border-zinc-300 dark:border-[#292e42]">
+        {/* Tier 1: Search input + Language Segmented Control + Sort selector */}
         <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
           {/* Search Input */}
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-zinc-400 absolute left-3.5 top-3 pointer-events-none" />
+            <Search className="w-4 h-4 text-zinc-500 dark:text-[#828bb8] absolute left-3 top-2.5 pointer-events-none" />
             <input
               type="text"
               value={searchKeyword}
               onChange={(e) => setSearchKeyword(e.target.value)}
               placeholder={t('blog.search_placeholder')}
-              className="w-full pl-10 pr-4 py-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-950/70 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 text-zinc-900 dark:text-zinc-100 transition"
+              className="w-full pl-9 pr-4 py-2 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] text-xs sm:text-sm outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7] text-zinc-900 dark:text-[#c0caf5] placeholder:text-zinc-400 dark:placeholder:text-[#828bb8]/70 transition-colors"
             />
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
             {/* Language Segmented Control */}
-            <div className="inline-flex p-1 rounded-xl bg-zinc-100 dark:bg-zinc-800/90 border border-zinc-200 dark:border-zinc-700/60 text-xs font-semibold shrink-0">
+            <div className="inline-flex p-0.5 rounded bg-zinc-100 dark:bg-[#1a1b26] border border-zinc-300 dark:border-[#292e42] text-xs font-semibold shrink-0">
               <button
                 type="button"
                 onClick={() => handleLangFilterChange('all')}
-                className={`px-3 py-1.5 rounded-lg transition-all ${
+                className={`px-3 py-1.5 rounded-sm transition-colors ${
                   currentLangFilter === 'all'
-                    ? 'bg-white dark:bg-zinc-900 text-blue-600 dark:text-blue-400 shadow-sm font-bold'
-                    : 'text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200'
+                    ? 'bg-blue-600 dark:bg-[#7aa2f7] text-white dark:text-[#1a1b26] font-bold'
+                    : 'text-zinc-600 dark:text-[#828bb8] hover:text-zinc-900 dark:hover:text-[#c0caf5]'
                 }`}
               >
                 {t('blog.lang_all')}
@@ -194,10 +204,10 @@ export default function BlogList() {
               <button
                 type="button"
                 onClick={() => handleLangFilterChange('vi')}
-                className={`px-3 py-1.5 rounded-lg transition-all ${
+                className={`px-3 py-1.5 rounded-sm transition-colors ${
                   currentLangFilter === 'vi'
-                    ? 'bg-blue-600 text-white shadow-sm font-bold'
-                    : 'text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200'
+                    ? 'bg-blue-600 dark:bg-[#7aa2f7] text-white dark:text-[#1a1b26] font-bold'
+                    : 'text-zinc-600 dark:text-[#828bb8] hover:text-zinc-900 dark:hover:text-[#c0caf5]'
                 }`}
               >
                 VI
@@ -205,10 +215,10 @@ export default function BlogList() {
               <button
                 type="button"
                 onClick={() => handleLangFilterChange('en')}
-                className={`px-3 py-1.5 rounded-lg transition-all ${
+                className={`px-3 py-1.5 rounded-sm transition-colors ${
                   currentLangFilter === 'en'
-                    ? 'bg-blue-600 text-white shadow-sm font-bold'
-                    : 'text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200'
+                    ? 'bg-blue-600 dark:bg-[#7aa2f7] text-white dark:text-[#1a1b26] font-bold'
+                    : 'text-zinc-600 dark:text-[#828bb8] hover:text-zinc-900 dark:hover:text-[#c0caf5]'
                 }`}
               >
                 EN
@@ -216,14 +226,14 @@ export default function BlogList() {
             </div>
 
             {/* Sort Selector */}
-            <div className="inline-flex p-1 rounded-xl bg-zinc-100 dark:bg-zinc-800/90 border border-zinc-200 dark:border-zinc-700/60 text-xs font-semibold shrink-0">
+            <div className="inline-flex p-0.5 rounded bg-zinc-100 dark:bg-[#1a1b26] border border-zinc-300 dark:border-[#292e42] text-xs font-semibold shrink-0">
               <button
                 type="button"
                 onClick={() => handleSortChange('newest')}
-                className={`px-3 py-1.5 rounded-lg transition-all ${
+                className={`px-3 py-1.5 rounded-sm transition-colors ${
                   currentSort === 'newest'
-                    ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 shadow-sm font-bold'
-                    : 'text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200'
+                    ? 'bg-zinc-900 dark:bg-[#e0af68] text-white dark:text-[#1a1b26] font-bold'
+                    : 'text-zinc-600 dark:text-[#828bb8] hover:text-zinc-900 dark:hover:text-[#c0caf5]'
                 }`}
               >
                 {t('blog.sort_newest')}
@@ -231,10 +241,10 @@ export default function BlogList() {
               <button
                 type="button"
                 onClick={() => handleSortChange('popular')}
-                className={`px-3 py-1.5 rounded-lg transition-all ${
+                className={`px-3 py-1.5 rounded-sm transition-colors ${
                   currentSort === 'popular'
-                    ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 shadow-sm font-bold'
-                    : 'text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200'
+                    ? 'bg-zinc-900 dark:bg-[#e0af68] text-white dark:text-[#1a1b26] font-bold'
+                    : 'text-zinc-600 dark:text-[#828bb8] hover:text-zinc-900 dark:hover:text-[#c0caf5]'
                 }`}
               >
                 {t('blog.sort_popular')}
@@ -243,17 +253,18 @@ export default function BlogList() {
           </div>
         </div>
 
-        {/* Tier 2: Normalized Tags Cloud (Darker harmonious pills) */}
-        <div className="pt-3 border-t border-zinc-200/60 dark:border-zinc-800/60 flex items-center gap-1.5 flex-wrap">
+        {/* Tier 2: Normalized Tags Cloud */}
+        <div className="pt-3 border-t border-dashed border-zinc-300 dark:border-[#292e42] flex items-center gap-1.5 flex-wrap">
+          <Tag className="w-3.5 h-3.5 text-zinc-500 dark:text-[#828bb8] mr-1 shrink-0" />
           <button
             onClick={() => handleTagClick('')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+            className={`px-2.5 py-1 rounded-sm text-xs font-semibold border transition-colors ${
               !currentTag
-                ? 'bg-blue-600 text-white shadow-sm font-semibold'
-                : 'bg-zinc-100/90 dark:bg-zinc-800/80 text-zinc-600 dark:text-zinc-300 border border-zinc-200/60 dark:border-zinc-700/50 hover:bg-zinc-200/80 dark:hover:bg-zinc-750'
+                ? 'bg-blue-600 dark:bg-[#7aa2f7] border-blue-600 dark:border-[#7aa2f7] text-white dark:text-[#1a1b26]'
+                : 'bg-zinc-50 dark:bg-[#1a1b26] text-zinc-700 dark:text-[#c0caf5] border-zinc-300 dark:border-[#292e42] hover:border-blue-600 dark:hover:border-[#7aa2f7]'
             }`}
           >
-            {t('blog.all_tags')}
+            [{t('blog.all_tags')}]
           </button>
 
           {visibleTags.map((tObj) => {
@@ -262,13 +273,13 @@ export default function BlogList() {
               <button
                 key={tObj.tag}
                 onClick={() => handleTagClick(tObj.tag)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                className={`px-2.5 py-1 rounded-sm text-xs font-medium border transition-colors ${
                   isSelected
-                    ? 'bg-blue-600 text-white shadow-sm font-semibold'
-                    : 'bg-zinc-100/90 dark:bg-zinc-800/80 text-zinc-600 dark:text-zinc-300 border border-zinc-200/60 dark:border-zinc-700/50 hover:bg-zinc-200/80 dark:hover:bg-zinc-750'
+                    ? 'bg-blue-600 dark:bg-[#7aa2f7] border-blue-600 dark:border-[#7aa2f7] text-white dark:text-[#1a1b26] font-bold'
+                    : 'bg-zinc-50 dark:bg-[#1a1b26] text-zinc-700 dark:text-[#c0caf5] border-zinc-300 dark:border-[#292e42] hover:border-blue-600 dark:hover:border-[#7aa2f7]'
                 }`}
               >
-                #{tObj.tag} <span className="opacity-60 text-[11px]">({tObj.count})</span>
+                [#{tObj.tag} <span className="opacity-75">({tObj.count})</span>]
               </button>
             );
           })}
@@ -276,7 +287,7 @@ export default function BlogList() {
           {hasExtraTags && (
             <button
               onClick={() => setShowAllTags(!showAllTags)}
-              className="px-2.5 py-1.5 rounded-lg text-xs font-medium text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 transition inline-flex items-center gap-1"
+              className="px-2.5 py-1 rounded-sm text-xs font-semibold text-blue-600 dark:text-[#7aa2f7] border border-transparent hover:border-blue-600 dark:hover:border-[#7aa2f7] transition-colors inline-flex items-center gap-1"
             >
               {showAllTags ? (
                 <>
@@ -298,177 +309,192 @@ export default function BlogList() {
       {isLoading ? (
         <div className="space-y-6">
           {/* Skeleton Featured */}
-          <div className="h-80 rounded-3xl bg-zinc-200/70 dark:bg-zinc-850 animate-pulse"></div>
+          <div className="h-72 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-200 dark:bg-[#24283b] animate-pulse" />
           {/* Skeleton Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {[1, 2, 3].map((i) => (
-              <div key={i} className="h-80 rounded-3xl bg-zinc-200/70 dark:bg-zinc-850 animate-pulse"></div>
+              <div key={i} className="h-72 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-200 dark:bg-[#24283b] animate-pulse" />
             ))}
           </div>
         </div>
       ) : filteredPosts.length === 0 ? (
-        <div className="text-center py-20 px-4 rounded-3xl border border-dashed border-zinc-200 dark:border-zinc-800 bg-white/50 dark:bg-zinc-900/50 space-y-4">
-          <BookOpen className="w-12 h-12 mx-auto text-zinc-400 stroke-1" />
+        <div className="text-center py-16 px-4 rounded border border-dashed border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#24283b] space-y-4">
+          <BookOpen className="w-10 h-10 mx-auto text-zinc-500 dark:text-[#828bb8] stroke-1.5" />
           <div className="space-y-1">
-            <p className="text-base font-semibold text-zinc-800 dark:text-zinc-200">
+            <p className="text-sm sm:text-base font-bold text-zinc-900 dark:text-[#c0caf5]">
               {t('blog.no_posts')}
             </p>
-            <p className="text-xs text-zinc-500">
+            <p className="text-xs text-zinc-600 dark:text-[#828bb8]">
               Hãy thử tìm kiếm với từ khóa khác hoặc xóa bớt các bộ lọc đang chọn.
             </p>
           </div>
           <button
             onClick={handleResetFilters}
-            className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-semibold shadow-sm transition"
+            className="px-4 py-2 bg-blue-600 dark:bg-[#7aa2f7] hover:bg-blue-700 dark:hover:opacity-90 text-white dark:text-[#1a1b26] rounded text-xs font-bold border border-blue-700 dark:border-[#7aa2f7] transition-colors"
           >
             {t('blog.reset_filter')}
           </button>
         </div>
       ) : (
         <div className="space-y-8">
-          {/* Featured Post Card (Top Hero) */}
+          {/* Featured Post Card (Highlighted Terminal Window) */}
           {featuredPost && (
             <Link
               to={`/blog/${featuredPost.slug}`}
-              className="group rounded-3xl overflow-hidden bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800/90 hover:border-blue-500/60 transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 flex flex-col lg:flex-row"
+              className="group block terminal-window overflow-hidden hover:ring-1 hover:ring-blue-600 dark:hover:ring-[#7aa2f7] transition-all"
             >
-              <div className="lg:w-7/12 h-64 sm:h-80 overflow-hidden relative bg-zinc-900">
-                <img
-                  src={featuredPost.cover_image || 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&auto=format&fit=crop&q=80'}
-                  alt={featuredPost.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                {/* Dark Vignette Overlay for uniform look across light/dark covers */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none"></div>
-
-                <div className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-600/90 backdrop-blur-md text-white text-xs font-bold shadow-md">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>{t('blog.featured_badge')}</span>
+              <div className="terminal-window-bar px-4 py-2 flex items-center justify-between gap-2 text-xs">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
+                    <span className="w-2.5 h-2.5 rounded-full bg-rose-500 dark:bg-[#f7768e]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-amber-500 dark:bg-[#e0af68]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 dark:bg-[#9ece6a]" />
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-amber-50 dark:bg-[#1a1b26] border border-amber-300 dark:border-[#e0af68]/60 text-amber-700 dark:text-[#e0af68] font-bold text-[11px] shrink-0">
+                    <Sparkles className="w-3 h-3" />
+                    <span>{t('blog.featured_badge')}</span>
+                  </span>
+                  <span className="hidden sm:inline text-zinc-600 dark:text-[#828bb8] truncate">
+                    ~/posts/{featuredPost.slug}.md
+                  </span>
                 </div>
 
-                <span className="absolute top-4 right-4 px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur-md text-white font-mono text-xs font-bold uppercase tracking-wider border border-white/10 shadow-md">
+                <span className="px-2 py-0.5 rounded-sm bg-blue-600 dark:bg-[#7aa2f7] text-white dark:text-[#1a1b26] text-[11px] font-bold uppercase tracking-wider shrink-0">
                   {featuredPost.lang}
                 </span>
               </div>
 
-              <div className="lg:w-5/12 p-6 sm:p-8 flex flex-col justify-between space-y-4">
-                <div className="space-y-3">
-                  <div className="flex items-center gap-4 text-xs text-zinc-500 dark:text-zinc-400 font-medium">
-                    {featuredPost.created_at && (
-                      <span className="flex items-center gap-1.5">
-                        <Calendar className="w-3.5 h-3.5 text-zinc-400" />
-                        {formatDate(featuredPost.created_at)}
-                      </span>
-                    )}
-                    <span className="flex items-center gap-1.5">
-                      <Clock className="w-3.5 h-3.5 text-zinc-400" />
-                      {featuredPost.reading_time} {t('blog.reading_time')}
-                    </span>
-                    <span className="flex items-center gap-1.5">
-                      <Eye className="w-3.5 h-3.5 text-zinc-400" />
-                      {featuredPost.views} {t('blog.views')}
-                    </span>
-                  </div>
-
-                  <h2
-                    title={featuredPost.title}
-                    className="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2 leading-snug"
-                  >
-                    {featuredPost.title}
-                  </h2>
-
-                  <p className="text-sm text-zinc-600 dark:text-zinc-400 line-clamp-3 leading-relaxed">
-                    {featuredPost.excerpt || 'Khám phá bài viết chuyên sâu về kỹ thuật, kiến trúc phần mềm và các giải pháp tối ưu hệ thống...'}
-                  </p>
+              <div className="flex flex-col lg:flex-row bg-white dark:bg-[#24283b]">
+                <div className="lg:w-7/12 h-60 sm:h-72 overflow-hidden relative bg-zinc-900 border-b lg:border-b-0 lg:border-r border-zinc-300 dark:border-[#292e42]">
+                  <img
+                    src={featuredPost.cover_image || 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&auto=format&fit=crop&q=80'}
+                    alt={featuredPost.title}
+                    className="w-full h-full object-cover group-hover:opacity-90 transition-opacity"
+                  />
                 </div>
 
-                <div className="pt-4 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between">
-                  <div className="flex items-center gap-2.5">
-                    <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-500 text-white flex items-center justify-center font-bold text-xs shadow-sm">
-                      K
+                <div className="lg:w-5/12 p-5 sm:p-7 flex flex-col justify-between space-y-4">
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-3 text-[11px] text-zinc-600 dark:text-[#828bb8] font-medium flex-wrap">
+                      {featuredPost.created_at && (
+                        <span className="flex items-center gap-1">
+                          <Calendar className="w-3.5 h-3.5 text-emerald-700 dark:text-[#9ece6a]" />
+                          {formatDate(featuredPost.created_at)}
+                        </span>
+                      )}
+                      <span className="flex items-center gap-1">
+                        <Clock className="w-3.5 h-3.5 text-blue-600 dark:text-[#7aa2f7]" />
+                        {featuredPost.reading_time} {t('blog.reading_time')}
+                      </span>
+                      <span className="flex items-center gap-1">
+                        <Eye className="w-3.5 h-3.5 text-amber-700 dark:text-[#e0af68]" />
+                        {featuredPost.views} {t('blog.views')}
+                      </span>
                     </div>
-                    <span className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
-                      Đỗ Trí Kiên
-                    </span>
+
+                    <h2
+                      title={featuredPost.title}
+                      className="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-[#c0caf5] group-hover:text-blue-600 dark:group-hover:text-[#7aa2f7] transition-colors line-clamp-2 leading-snug"
+                    >
+                      {featuredPost.title}
+                    </h2>
+
+                    <p className="text-xs sm:text-sm text-zinc-600 dark:text-[#828bb8] line-clamp-3 leading-relaxed">
+                      {featuredPost.excerpt || 'Khám phá bài viết chuyên sâu về kỹ thuật, kiến trúc phần mềm và các giải pháp tối ưu hệ thống...'}
+                    </p>
                   </div>
 
-                  <span className="inline-flex items-center gap-1 text-xs font-bold text-blue-600 dark:text-blue-400 group-hover:translate-x-1 transition-transform">
-                    <span>Đọc ngay</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </span>
+                  <div className="pt-4 border-t border-dashed border-zinc-300 dark:border-[#292e42] flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <div className="w-6 h-6 rounded-sm bg-blue-600 dark:bg-[#7aa2f7] text-white dark:text-[#1a1b26] flex items-center justify-center font-bold text-xs">
+                        K
+                      </div>
+                      <span className="text-xs font-semibold text-zinc-700 dark:text-[#c0caf5]">
+                        Đỗ Trí Kiên
+                      </span>
+                    </div>
+
+                    <span className="inline-flex items-center gap-1 text-xs font-bold text-blue-600 dark:text-[#7aa2f7] group-hover:underline">
+                      <span>Đọc ngay</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </span>
+                  </div>
                 </div>
               </div>
             </Link>
           )}
 
           {/* Standard Posts Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {gridPosts.map((post) => (
               <Link
                 key={post.id}
                 to={`/blog/${post.slug}`}
-                className="group rounded-3xl overflow-hidden bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-blue-500/60 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 flex flex-col h-full"
+                className="group rounded overflow-hidden bg-white dark:bg-[#24283b] border border-zinc-300 dark:border-[#292e42] hover:border-blue-600 dark:hover:border-[#7aa2f7] transition-colors flex flex-col h-full"
               >
-                {/* Card Thumbnail with subtle dark bottom vignette */}
-                <div className="h-44 sm:h-48 overflow-hidden bg-zinc-900 relative">
-                  <img
-                    src={post.cover_image || 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&auto=format&fit=crop&q=80'}
-                    alt={post.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  {/* Overlay gradient tối nhẹ ở đáy ảnh */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none"></div>
-
-                  {/* High contrast language badge */}
-                  <span className="absolute top-3 right-3 px-2.5 py-0.5 rounded-md bg-black/75 backdrop-blur-md text-white font-mono text-[11px] font-bold uppercase tracking-wider border border-white/10 shadow-md">
+                {/* ls -l Metadata Header Strip */}
+                <div className="px-3.5 py-2 bg-zinc-100 dark:bg-[#1e202f] border-b border-zinc-300 dark:border-[#292e42] flex items-center justify-between gap-2 text-[11px]">
+                  <span className="text-emerald-700 dark:text-[#9ece6a] truncate">
+                    -rw-r--r-- {post.created_at ? formatDate(post.created_at) : ''}
+                  </span>
+                  <span className="px-1.5 py-0.5 rounded-sm bg-zinc-900 dark:bg-[#1a1b26] border border-zinc-700 dark:border-[#292e42] text-amber-300 dark:text-[#e0af68] text-[10px] font-bold uppercase tracking-wider shrink-0">
                     {post.lang}
                   </span>
                 </div>
 
+                {/* Card Thumbnail */}
+                <div className="h-40 sm:h-44 overflow-hidden bg-zinc-900 border-b border-zinc-300 dark:border-[#292e42]">
+                  <img
+                    src={post.cover_image || 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&auto=format&fit=crop&q=80'}
+                    alt={post.title}
+                    className="w-full h-full object-cover group-hover:opacity-90 transition-opacity"
+                  />
+                </div>
+
                 {/* Card Body */}
-                <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
-                  <div className="space-y-2.5">
+                <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-3">
+                  <div className="space-y-2">
                     {/* Metadata */}
-                    <div className="flex items-center gap-3 text-xs text-zinc-500 dark:text-zinc-400 font-medium flex-wrap">
+                    <div className="flex items-center gap-3 text-[11px] text-zinc-600 dark:text-[#828bb8] font-medium flex-wrap">
                       {post.created_at && (
-                        <span className="flex items-center gap-1 text-[11px]">
-                          <Calendar className="w-3 h-3 text-zinc-400" />
+                        <span className="flex items-center gap-1">
+                          <Calendar className="w-3 h-3 text-emerald-700 dark:text-[#9ece6a]" />
                           {formatDate(post.created_at)}
                         </span>
                       )}
-                      <span className="flex items-center gap-1 text-[11px]">
-                        <Clock className="w-3 h-3 text-zinc-400" />
+                      <span className="flex items-center gap-1">
+                        <Clock className="w-3 h-3 text-blue-600 dark:text-[#7aa2f7]" />
                         {post.reading_time} {t('blog.reading_time')}
                       </span>
-                      <span className="flex items-center gap-1 text-[11px]">
-                        <Eye className="w-3 h-3 text-zinc-400" />
+                      <span className="flex items-center gap-1">
+                        <Eye className="w-3 h-3 text-amber-700 dark:text-[#e0af68]" />
                         {post.views}
                       </span>
                     </div>
 
-                    {/* Post Title with native title hover and line-clamp-2 */}
+                    {/* Post Title */}
                     <h2
                       title={post.title}
-                      className="text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2 leading-snug"
+                      className="text-base font-bold text-zinc-900 dark:text-[#c0caf5] group-hover:text-blue-600 dark:group-hover:text-[#7aa2f7] transition-colors line-clamp-2 leading-snug"
                     >
                       {post.title}
                     </h2>
 
                     {/* Excerpt with Fallback description */}
-                    <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 line-clamp-3 leading-relaxed">
+                    <p className="text-xs text-zinc-600 dark:text-[#828bb8] line-clamp-3 leading-relaxed">
                       {post.excerpt || 'Nội dung chia sẻ chi tiết về kiến trúc, thực hành tốt nhất và các giải pháp thực tế trong phát triển phần mềm...'}
                     </p>
                   </div>
 
-                  {/* Card Footer: Tags & Author Avatar */}
-                  <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800/60 flex items-center justify-between gap-2 mt-auto">
+                  {/* Card Footer: Tags & Author */}
+                  <div className="pt-3 border-t border-dashed border-zinc-300 dark:border-[#292e42] flex items-center justify-between gap-2 mt-auto">
                     <div className="flex flex-wrap gap-1.5 min-w-0 flex-1">
                       {post.tags?.slice(0, 2).map((tVal, idx) => (
                         <span
                           key={idx}
-                          className="px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 text-xs font-medium border border-zinc-200/50 dark:border-zinc-700/50 truncate max-w-[120px]"
+                          className="px-2 py-0.5 rounded-sm bg-zinc-50 dark:bg-[#1a1b26] text-zinc-700 dark:text-[#c0caf5] text-[11px] font-medium border border-zinc-300 dark:border-[#292e42] truncate max-w-[130px]"
                         >
-                          #{tVal.toLowerCase()}
+                          [#{tVal.toLowerCase()}]
                         </span>
                       ))}
                     </div>
@@ -477,10 +503,10 @@ export default function BlogList() {
                       className="flex items-center gap-1.5 shrink-0"
                       title={`Tác giả: ${post.author?.display_name || post.author?.username || 'tumivn'}`}
                     >
-                      <div className="w-5 h-5 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-500 text-white flex items-center justify-center font-bold text-[10px] shadow-sm">
+                      <div className="w-5 h-5 rounded-sm bg-blue-600 dark:bg-[#7aa2f7] text-white dark:text-[#1a1b26] flex items-center justify-center font-bold text-[10px]">
                         {(post.author?.display_name || post.author?.username || 'K').charAt(0).toUpperCase()}
                       </div>
-                      <span className="text-xs text-zinc-500 dark:text-zinc-400 font-medium hidden sm:inline">
+                      <span className="text-[11px] text-zinc-600 dark:text-[#828bb8] font-medium hidden sm:inline">
                         @{post.author?.username || 'tumivn'}
                       </span>
                     </div>
@@ -492,7 +518,7 @@ export default function BlogList() {
 
           {/* Pagination Controls */}
           {pagination.pages > 1 && (
-            <div className="pt-8 border-t border-zinc-200 dark:border-zinc-800 flex justify-center">
+            <div className="pt-8 border-t border-dashed border-zinc-300 dark:border-[#292e42] flex justify-center">
               <Pagination
                 currentPage={pagination.page}
                 totalPages={pagination.pages}

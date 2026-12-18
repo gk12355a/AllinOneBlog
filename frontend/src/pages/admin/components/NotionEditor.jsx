@@ -149,10 +149,10 @@ function NotionCodeBlock({ node, updateAttributes }) {
   };
 
   return (
-    <NodeViewWrapper className="relative group my-3">
+    <NodeViewWrapper className="relative group my-3 font-mono">
       <div
         contentEditable={false}
-        className="flex items-center justify-between px-3 py-1.5 rounded-t-xl bg-zinc-200/70 dark:bg-zinc-800/90 border border-b-0 border-zinc-200 dark:border-zinc-700 text-xs"
+        className="flex items-center justify-between px-3 py-1.5 rounded-t bg-zinc-100 dark:bg-[#1e202f] border border-b-0 border-zinc-300 dark:border-[#292e42] text-xs"
       >
         <div className="relative" ref={langMenuRef}>
           <button
@@ -161,21 +161,21 @@ function NotionCodeBlock({ node, updateAttributes }) {
               setLangMenuOpen(!langMenuOpen);
               setLangSearch('');
             }}
-            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md hover:bg-zinc-300/60 dark:hover:bg-zinc-700 font-medium text-zinc-700 dark:text-zinc-200 transition"
+            className="inline-flex items-center gap-1 px-2 py-0.5 rounded hover:bg-zinc-200 dark:hover:bg-[#24283b] font-semibold text-zinc-800 dark:text-[#c0caf5] transition-colors"
           >
             <span>{currentLangLabel}</span>
-            <ChevronDown className="w-3.5 h-3.5 text-zinc-500" />
+            <ChevronDown className="w-3.5 h-3.5 text-zinc-500 dark:text-[#828bb8]" />
           </button>
 
           {langMenuOpen && (
-            <div className="absolute left-0 mt-1.5 w-56 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-2xl z-50 p-1.5">
+            <div className="absolute left-0 mt-1.5 w-56 rounded bg-white dark:bg-[#24283b] border border-zinc-300 dark:border-[#292e42] shadow-lg z-50 p-1.5">
               <input
                 type="text"
                 value={langSearch}
                 onChange={(e) => setLangSearch(e.target.value)}
                 placeholder="Search for a language..."
                 autoFocus
-                className="w-full px-2.5 py-1.5 mb-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-xs"
+                className="w-full px-2.5 py-1.5 mb-1.5 rounded bg-zinc-50 dark:bg-[#1a1b26] border border-zinc-300 dark:border-[#292e42] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7] text-xs"
               />
               <div className="max-h-56 overflow-y-auto space-y-0.5">
                 {filteredLangs.map((langOpt) => (
@@ -186,18 +186,18 @@ function NotionCodeBlock({ node, updateAttributes }) {
                       updateAttributes({ language: langOpt.value });
                       setLangMenuOpen(false);
                     }}
-                    className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs transition ${
+                    className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded text-xs transition-colors ${
                       language === langOpt.value
-                        ? 'bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-300 font-semibold'
-                        : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800'
+                        ? 'bg-blue-50 dark:bg-[#1e202f] text-blue-700 dark:text-[#7aa2f7] font-bold'
+                        : 'text-zinc-700 dark:text-[#c0caf5] hover:bg-zinc-100 dark:hover:bg-[#1e202f]'
                     }`}
                   >
                     <span>{langOpt.label}</span>
-                    {language === langOpt.value && <Check className="w-3.5 h-3.5 text-indigo-600" />}
+                    {language === langOpt.value && <Check className="w-3.5 h-3.5 text-blue-600 dark:text-[#7aa2f7]" />}
                   </button>
                 ))}
                 {filteredLangs.length === 0 && (
-                  <div className="px-2.5 py-2 text-xs text-zinc-400 text-center">No language found</div>
+                  <div className="px-2.5 py-2 text-xs text-zinc-400 dark:text-[#828bb8] text-center">No language found</div>
                 )}
               </div>
             </div>
@@ -207,10 +207,10 @@ function NotionCodeBlock({ node, updateAttributes }) {
         <button
           type="button"
           onClick={handleCopy}
-          className="inline-flex items-center gap-1 px-2 py-0.5 rounded hover:bg-zinc-300/60 dark:hover:bg-zinc-700 text-zinc-600 dark:text-zinc-300 transition"
+          className="inline-flex items-center gap-1 px-2 py-0.5 rounded hover:bg-zinc-200 dark:hover:bg-[#24283b] text-zinc-700 dark:text-[#828bb8] hover:text-zinc-900 dark:hover:text-[#c0caf5] transition-colors"
           title="Copy code"
         >
-          {copied ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
+          {copied ? <Check className="w-3.5 h-3.5 text-emerald-700 dark:text-[#9ece6a]" /> : <Copy className="w-3.5 h-3.5" />}
           <span>{copied ? 'Copied' : 'Copy'}</span>
         </button>
       </div>
@@ -233,24 +233,24 @@ function NotionImageBlock({ node, updateAttributes, deleteNode }) {
         {/* Notion-style Image Hover Toolbar */}
         <div
           contentEditable={false}
-          className="opacity-0 group-hover:opacity-100 transition-opacity duration-150 absolute top-2 right-2 z-20 flex items-center gap-0.5 px-1.5 py-1 rounded-xl bg-zinc-900/90 text-white shadow-xl border border-zinc-700/80 text-[11px]"
+          className="opacity-0 group-hover:opacity-100 transition-opacity duration-150 absolute top-2 right-2 z-20 flex items-center gap-0.5 px-1.5 py-1 rounded bg-zinc-900 dark:bg-[#1e202f] text-white dark:text-[#c0caf5] shadow-md border border-zinc-700 dark:border-[#292e42] text-[11px] font-mono"
         >
           {['50%', '75%', '100%'].map((w) => (
             <button
               key={w}
               type="button"
               onClick={() => updateAttributes({ width: w })}
-              className={`px-1.5 py-0.5 rounded hover:bg-zinc-700 font-medium ${width === w ? 'bg-indigo-600 text-white' : ''}`}
+              className={`px-1.5 py-0.5 rounded-sm hover:bg-zinc-700 dark:hover:bg-[#24283b] font-semibold ${width === w ? 'bg-blue-600 dark:bg-[#7aa2f7] text-white dark:text-[#1a1b26]' : ''}`}
               title={`Kích thước ${w}`}
             >
               {w}
             </button>
           ))}
-          <div className="w-px h-3.5 bg-zinc-700 mx-0.5" />
+          <div className="w-px h-3.5 bg-zinc-700 dark:bg-[#292e42] mx-0.5" />
           <button
             type="button"
             onClick={() => updateAttributes({ align: 'left' })}
-            className={`p-1 rounded hover:bg-zinc-700 ${align === 'left' ? 'text-indigo-400' : ''}`}
+            className={`p-1 rounded-sm hover:bg-zinc-700 dark:hover:bg-[#24283b] ${align === 'left' ? 'text-blue-400 dark:text-[#7aa2f7]' : ''}`}
             title="Canh trái"
           >
             <AlignLeft className="w-3.5 h-3.5" />
@@ -258,7 +258,7 @@ function NotionImageBlock({ node, updateAttributes, deleteNode }) {
           <button
             type="button"
             onClick={() => updateAttributes({ align: 'center' })}
-            className={`p-1 rounded hover:bg-zinc-700 ${align === 'center' ? 'text-indigo-400' : ''}`}
+            className={`p-1 rounded-sm hover:bg-zinc-700 dark:hover:bg-[#24283b] ${align === 'center' ? 'text-blue-400 dark:text-[#7aa2f7]' : ''}`}
             title="Canh giữa"
           >
             <AlignCenter className="w-3.5 h-3.5" />
@@ -266,16 +266,16 @@ function NotionImageBlock({ node, updateAttributes, deleteNode }) {
           <button
             type="button"
             onClick={() => updateAttributes({ align: 'right' })}
-            className={`p-1 rounded hover:bg-zinc-700 ${align === 'right' ? 'text-indigo-400' : ''}`}
+            className={`p-1 rounded-sm hover:bg-zinc-700 dark:hover:bg-[#24283b] ${align === 'right' ? 'text-blue-400 dark:text-[#7aa2f7]' : ''}`}
             title="Canh phải"
           >
             <AlignRight className="w-3.5 h-3.5" />
           </button>
-          <div className="w-px h-3.5 bg-zinc-700 mx-0.5" />
+          <div className="w-px h-3.5 bg-zinc-700 dark:bg-[#292e42] mx-0.5" />
           <button
             type="button"
             onClick={deleteNode}
-            className="p-1 rounded hover:bg-red-600 text-red-400 hover:text-white transition"
+            className="p-1 rounded-sm hover:bg-red-600 text-rose-400 dark:text-[#f7768e] hover:text-white transition-colors"
             title="Xóa ảnh"
           >
             <Trash2 className="w-3.5 h-3.5" />
@@ -285,7 +285,7 @@ function NotionImageBlock({ node, updateAttributes, deleteNode }) {
         <img
           src={src}
           alt={alt || 'image'}
-          className="rounded-xl max-w-full h-auto border border-zinc-200 dark:border-zinc-800 shadow-sm block"
+          className="rounded max-w-full h-auto border border-zinc-300 dark:border-[#292e42] block"
         />
       </div>
     </NodeViewWrapper>
@@ -438,7 +438,7 @@ export default function NotionEditor({ value = '', onChange, placeholder }) {
       Link.configure({
         openOnClick: false,
         HTMLAttributes: {
-          class: 'text-indigo-600 dark:text-indigo-400 underline cursor-pointer'
+          class: 'text-blue-600 dark:text-[#7aa2f7] underline cursor-pointer'
         }
       }),
       Image.extend({
@@ -454,7 +454,7 @@ export default function NotionEditor({ value = '', onChange, placeholder }) {
         }
       }).configure({
         HTMLAttributes: {
-          class: 'rounded-xl max-w-full h-auto my-4 border border-zinc-200 dark:border-zinc-800 shadow-sm'
+          class: 'rounded max-w-full h-auto my-4 border border-zinc-300 dark:border-[#292e42]'
         }
       }),
       TaskList,
@@ -895,8 +895,8 @@ export default function NotionEditor({ value = '', onChange, placeholder }) {
 
   return (
     <div
-      className={`border border-zinc-200 dark:border-zinc-800 rounded-2xl bg-white dark:bg-zinc-950 overflow-hidden transition-all ${
-        isFocusMode ? 'fixed inset-3 z-[60] flex flex-col shadow-2xl' : 'relative'
+      className={`border border-zinc-300 dark:border-[#292e42] rounded bg-white dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] overflow-hidden font-mono transition-all ${
+        isFocusMode ? 'fixed inset-3 z-[60] flex flex-col shadow-xl' : 'relative'
       }`}
     >
       <input
@@ -912,14 +912,14 @@ export default function NotionEditor({ value = '', onChange, placeholder }) {
       />
 
       {/* Top Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-900/80">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 border-b border-zinc-300 dark:border-[#292e42] bg-zinc-100 dark:bg-[#1e202f]">
         <div className="flex flex-wrap items-center gap-1">
           {mode === 'notion' && editor && (
             <>
               <button
                 type="button"
                 onClick={() => editor.chain().focus().toggleBold().run()}
-                className={`p-1.5 rounded-lg text-xs transition ${editor.isActive('bold') ? 'bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600' : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/70 dark:hover:bg-zinc-800'}`}
+                className={`p-1.5 rounded text-xs border transition-colors ${editor.isActive('bold') ? 'bg-blue-50 dark:bg-[#24283b] text-blue-700 dark:text-[#7aa2f7] border-blue-400/60 dark:border-[#7aa2f7]/60' : 'border-transparent text-zinc-600 dark:text-[#828bb8] hover:bg-zinc-200 dark:hover:bg-[#24283b] hover:text-zinc-900 dark:hover:text-[#c0caf5]'}`}
                 title="Bold (Ctrl+B)"
               >
                 <Bold className="w-4 h-4" />
@@ -927,7 +927,7 @@ export default function NotionEditor({ value = '', onChange, placeholder }) {
               <button
                 type="button"
                 onClick={() => editor.chain().focus().toggleItalic().run()}
-                className={`p-1.5 rounded-lg text-xs transition ${editor.isActive('italic') ? 'bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600' : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/70 dark:hover:bg-zinc-800'}`}
+                className={`p-1.5 rounded text-xs border transition-colors ${editor.isActive('italic') ? 'bg-blue-50 dark:bg-[#24283b] text-blue-700 dark:text-[#7aa2f7] border-blue-400/60 dark:border-[#7aa2f7]/60' : 'border-transparent text-zinc-600 dark:text-[#828bb8] hover:bg-zinc-200 dark:hover:bg-[#24283b] hover:text-zinc-900 dark:hover:text-[#c0caf5]'}`}
                 title="Italic (Ctrl+I)"
               >
                 <Italic className="w-4 h-4" />
@@ -935,7 +935,7 @@ export default function NotionEditor({ value = '', onChange, placeholder }) {
               <button
                 type="button"
                 onClick={() => editor.chain().focus().toggleHeading({ level: 1 }).run()}
-                className={`p-1.5 rounded-lg text-xs transition ${editor.isActive('heading', { level: 1 }) ? 'bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600' : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/70 dark:hover:bg-zinc-800'}`}
+                className={`p-1.5 rounded text-xs border transition-colors ${editor.isActive('heading', { level: 1 }) ? 'bg-blue-50 dark:bg-[#24283b] text-blue-700 dark:text-[#7aa2f7] border-blue-400/60 dark:border-[#7aa2f7]/60' : 'border-transparent text-zinc-600 dark:text-[#828bb8] hover:bg-zinc-200 dark:hover:bg-[#24283b] hover:text-zinc-900 dark:hover:text-[#c0caf5]'}`}
                 title="Heading 1"
               >
                 <Heading1 className="w-4 h-4" />
@@ -943,7 +943,7 @@ export default function NotionEditor({ value = '', onChange, placeholder }) {
               <button
                 type="button"
                 onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
-                className={`p-1.5 rounded-lg text-xs transition ${editor.isActive('heading', { level: 2 }) ? 'bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600' : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/70 dark:hover:bg-zinc-800'}`}
+                className={`p-1.5 rounded text-xs border transition-colors ${editor.isActive('heading', { level: 2 }) ? 'bg-blue-50 dark:bg-[#24283b] text-blue-700 dark:text-[#7aa2f7] border-blue-400/60 dark:border-[#7aa2f7]/60' : 'border-transparent text-zinc-600 dark:text-[#828bb8] hover:bg-zinc-200 dark:hover:bg-[#24283b] hover:text-zinc-900 dark:hover:text-[#c0caf5]'}`}
                 title="Heading 2"
               >
                 <Heading2 className="w-4 h-4" />
@@ -951,7 +951,7 @@ export default function NotionEditor({ value = '', onChange, placeholder }) {
               <button
                 type="button"
                 onClick={() => editor.chain().focus().toggleTaskList().run()}
-                className={`p-1.5 rounded-lg text-xs transition ${editor.isActive('taskList') ? 'bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600' : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/70 dark:hover:bg-zinc-800'}`}
+                className={`p-1.5 rounded text-xs border transition-colors ${editor.isActive('taskList') ? 'bg-blue-50 dark:bg-[#24283b] text-blue-700 dark:text-[#7aa2f7] border-blue-400/60 dark:border-[#7aa2f7]/60' : 'border-transparent text-zinc-600 dark:text-[#828bb8] hover:bg-zinc-200 dark:hover:bg-[#24283b] hover:text-zinc-900 dark:hover:text-[#c0caf5]'}`}
                 title="To-do List"
               >
                 <CheckSquare className="w-4 h-4" />
@@ -959,7 +959,7 @@ export default function NotionEditor({ value = '', onChange, placeholder }) {
               <button
                 type="button"
                 onClick={() => editor.chain().focus().toggleCodeBlock().run()}
-                className={`p-1.5 rounded-lg text-xs transition ${editor.isActive('codeBlock') ? 'bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600' : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/70 dark:hover:bg-zinc-800'}`}
+                className={`p-1.5 rounded text-xs border transition-colors ${editor.isActive('codeBlock') ? 'bg-blue-50 dark:bg-[#24283b] text-blue-700 dark:text-[#7aa2f7] border-blue-400/60 dark:border-[#7aa2f7]/60' : 'border-transparent text-zinc-600 dark:text-[#828bb8] hover:bg-zinc-200 dark:hover:bg-[#24283b] hover:text-zinc-900 dark:hover:text-[#c0caf5]'}`}
                 title="Code Block"
               >
                 <Code className="w-4 h-4" />
@@ -967,7 +967,7 @@ export default function NotionEditor({ value = '', onChange, placeholder }) {
               <button
                 type="button"
                 onClick={handleSetLink}
-                className={`p-1.5 rounded-lg text-xs transition ${editor.isActive('link') ? 'bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600' : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/70 dark:hover:bg-zinc-800'}`}
+                className={`p-1.5 rounded text-xs border transition-colors ${editor.isActive('link') ? 'bg-blue-50 dark:bg-[#24283b] text-blue-700 dark:text-[#7aa2f7] border-blue-400/60 dark:border-[#7aa2f7]/60' : 'border-transparent text-zinc-600 dark:text-[#828bb8] hover:bg-zinc-200 dark:hover:bg-[#24283b] hover:text-zinc-900 dark:hover:text-[#c0caf5]'}`}
                 title="Insert Link"
               >
                 <LinkIcon className="w-4 h-4" />
@@ -976,10 +976,10 @@ export default function NotionEditor({ value = '', onChange, placeholder }) {
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
                 disabled={isUploading}
-                className="p-1.5 rounded-lg text-xs text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/70 dark:hover:bg-zinc-800 transition"
+                className="p-1.5 rounded text-xs border border-transparent text-zinc-600 dark:text-[#828bb8] hover:bg-zinc-200 dark:hover:bg-[#24283b] hover:text-zinc-900 dark:hover:text-[#c0caf5] transition-colors"
                 title={lang === 'vi' ? 'Chèn ảnh (hoặc Ctrl+V / kéo thả)' : 'Insert Image'}
               >
-                {isUploading ? <Loader2 className="w-4 h-4 animate-spin text-indigo-600" /> : <ImageIcon className="w-4 h-4" />}
+                {isUploading ? <Loader2 className="w-4 h-4 animate-spin text-blue-600 dark:text-[#7aa2f7]" /> : <ImageIcon className="w-4 h-4" />}
               </button>
             </>
           )}
@@ -989,19 +989,19 @@ export default function NotionEditor({ value = '', onChange, placeholder }) {
             <button
               type="button"
               onClick={() => setShowTemplates(!showTemplates)}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/60 hover:bg-amber-100 dark:hover:bg-amber-900/40 transition"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded text-xs font-semibold bg-amber-50 dark:bg-[#e0af68]/15 text-amber-800 dark:text-[#e0af68] border border-amber-300 dark:border-[#e0af68]/40 hover:bg-amber-100 dark:hover:bg-[#e0af68]/25 transition-colors"
             >
               <Sparkles className="w-3.5 h-3.5" />
               <span>{lang === 'vi' ? 'Mẫu bài' : 'Templates'}</span>
             </button>
             {showTemplates && (
-              <div className="absolute left-0 mt-1.5 w-64 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-xl z-30 p-1.5">
+              <div className="absolute left-0 mt-1.5 w-64 rounded bg-white dark:bg-[#24283b] border border-zinc-300 dark:border-[#292e42] shadow-lg z-30 p-1.5">
                 {POST_TEMPLATES.map((tpl) => (
                   <button
                     key={tpl.id}
                     type="button"
                     onClick={() => applyTemplate(tpl)}
-                    className="w-full text-left px-3 py-2 rounded-lg text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 hover:text-indigo-600 transition flex items-center gap-2"
+                    className="w-full text-left px-3 py-2 rounded text-xs font-medium text-zinc-800 dark:text-[#c0caf5] hover:bg-blue-50 dark:hover:bg-[#1e202f] hover:text-blue-700 dark:hover:text-[#7aa2f7] transition-colors flex items-center gap-2"
                   >
                     <FileText className="w-3.5 h-3.5 shrink-0" />
                     <span>{lang === 'vi' ? tpl.labelVi : tpl.labelEn}</span>
@@ -1014,14 +1014,14 @@ export default function NotionEditor({ value = '', onChange, placeholder }) {
 
         {/* Right Controls */}
         <div className="flex items-center gap-2">
-          <div className="inline-flex rounded-lg bg-zinc-200/70 dark:bg-zinc-800 p-0.5 text-xs font-semibold">
+          <div className="inline-flex rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-200/70 dark:bg-[#1a1b26] p-0.5 text-xs font-semibold">
             <button
               type="button"
               onClick={() => setMode('notion')}
-              className={`px-2.5 py-1 rounded-md transition flex items-center gap-1 ${
+              className={`px-2.5 py-1 rounded-sm transition-colors flex items-center gap-1 ${
                 mode === 'notion'
-                  ? 'bg-white dark:bg-zinc-950 text-indigo-600 shadow-xs'
-                  : 'text-zinc-600 dark:text-zinc-400'
+                  ? 'bg-white dark:bg-[#24283b] text-blue-600 dark:text-[#7aa2f7] border border-zinc-300 dark:border-[#292e42]'
+                  : 'text-zinc-600 dark:text-[#828bb8] hover:text-zinc-900 dark:hover:text-[#c0caf5]'
               }`}
             >
               <Eye className="w-3.5 h-3.5" />
@@ -1030,10 +1030,10 @@ export default function NotionEditor({ value = '', onChange, placeholder }) {
             <button
               type="button"
               onClick={() => setMode('markdown')}
-              className={`px-2.5 py-1 rounded-md transition flex items-center gap-1 ${
+              className={`px-2.5 py-1 rounded-sm transition-colors flex items-center gap-1 ${
                 mode === 'markdown'
-                  ? 'bg-white dark:bg-zinc-950 text-indigo-600 shadow-xs'
-                  : 'text-zinc-600 dark:text-zinc-400'
+                  ? 'bg-white dark:bg-[#24283b] text-blue-600 dark:text-[#7aa2f7] border border-zinc-300 dark:border-[#292e42]'
+                  : 'text-zinc-600 dark:text-[#828bb8] hover:text-zinc-900 dark:hover:text-[#c0caf5]'
               }`}
             >
               <Columns className="w-3.5 h-3.5" />
@@ -1044,7 +1044,7 @@ export default function NotionEditor({ value = '', onChange, placeholder }) {
           <button
             type="button"
             onClick={() => setIsFocusMode(!isFocusMode)}
-            className="p-1.5 rounded-lg text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/70 dark:hover:bg-zinc-800 transition"
+            className="p-1.5 rounded border border-transparent hover:border-zinc-300 dark:hover:border-[#292e42] text-zinc-600 dark:text-[#828bb8] hover:bg-zinc-200 dark:hover:bg-[#24283b] hover:text-zinc-900 dark:hover:text-[#c0caf5] transition-colors"
             title={isFocusMode ? (lang === 'vi' ? 'Thoát chế độ tập trung' : 'Exit Focus Mode') : (lang === 'vi' ? 'Chế độ tập trung' : 'Focus Mode')}
           >
             {isFocusMode ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
@@ -1075,7 +1075,7 @@ export default function NotionEditor({ value = '', onChange, placeholder }) {
                 <button
                   type="button"
                   onClick={handleInsertBlockBelow}
-                  className="p-1 rounded hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 transition"
+                  className="p-1 rounded hover:bg-zinc-200 dark:hover:bg-[#24283b] text-zinc-500 dark:text-[#828bb8] hover:text-zinc-900 dark:hover:text-[#c0caf5] transition-colors"
                   title={lang === 'vi' ? 'Thêm block bên dưới' : 'Add block below'}
                 >
                   <Plus className="w-3.5 h-3.5" />
@@ -1089,7 +1089,7 @@ export default function NotionEditor({ value = '', onChange, placeholder }) {
                     setActiveSubmenu(null);
                     setBlockMenuSearch('');
                   }}
-                  className="p-1 rounded hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 transition cursor-grab active:cursor-grabbing"
+                  className="p-1 rounded hover:bg-zinc-200 dark:hover:bg-[#24283b] text-zinc-500 dark:text-[#828bb8] hover:text-zinc-900 dark:hover:text-[#c0caf5] transition-colors cursor-grab active:cursor-grabbing"
                   title={lang === 'vi' ? 'Kéo để di chuyển • Bấm để mở menu block' : 'Drag to move • Click for menu'}
                 >
                   <GripVertical className="w-3.5 h-3.5" />
@@ -1101,7 +1101,7 @@ export default function NotionEditor({ value = '', onChange, placeholder }) {
             {dropIndicator.visible && (
               <div
                 style={{ top: dropIndicator.top }}
-                className="absolute left-10 right-4 h-0.5 bg-indigo-500 rounded-full z-30 pointer-events-none shadow-sm"
+                className="absolute left-10 right-4 h-0.5 bg-blue-600 dark:bg-[#7aa2f7] z-30 pointer-events-none"
               />
             )}
 
@@ -1110,7 +1110,7 @@ export default function NotionEditor({ value = '', onChange, placeholder }) {
               <div
                 ref={blockMenuRef}
                 style={{ top: hoveredBlock.top + 26 }}
-                className="absolute left-4 z-40 w-60 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-2xl p-1.5 text-xs"
+                className="absolute left-4 z-40 w-60 rounded bg-white dark:bg-[#24283b] border border-zinc-300 dark:border-[#292e42] shadow-lg p-1.5 text-xs"
               >
                 <input
                   type="text"
@@ -1118,7 +1118,7 @@ export default function NotionEditor({ value = '', onChange, placeholder }) {
                   onChange={(e) => setBlockMenuSearch(e.target.value)}
                   placeholder="Search actions..."
                   autoFocus
-                  className="w-full px-2.5 py-1.5 mb-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-1 focus:ring-indigo-500 text-xs"
+                  className="w-full px-2.5 py-1.5 mb-1.5 rounded bg-zinc-50 dark:bg-[#1a1b26] border border-zinc-300 dark:border-[#292e42] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7] text-xs"
                 />
 
                 {/* Turn into */}
@@ -1126,17 +1126,17 @@ export default function NotionEditor({ value = '', onChange, placeholder }) {
                   <button
                     type="button"
                     onClick={() => setActiveSubmenu(activeSubmenu === 'turn_into' ? null : 'turn_into')}
-                    className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 font-medium"
+                    className="w-full flex items-center justify-between px-2.5 py-1.5 rounded hover:bg-zinc-100 dark:hover:bg-[#1e202f] text-zinc-800 dark:text-[#c0caf5] font-medium"
                   >
                     <span className="flex items-center gap-2">
-                      <RefreshCw className="w-3.5 h-3.5 text-zinc-400" />
+                      <RefreshCw className="w-3.5 h-3.5 text-zinc-500 dark:text-[#828bb8]" />
                       <span>Turn into</span>
                     </span>
-                    <ChevronRight className="w-3.5 h-3.5 text-zinc-400" />
+                    <ChevronRight className="w-3.5 h-3.5 text-zinc-500 dark:text-[#828bb8]" />
                   </button>
 
                   {activeSubmenu === 'turn_into' && (
-                    <div className="mt-1 ml-2 pl-2 border-l border-zinc-200 dark:border-zinc-800 space-y-0.5 max-h-56 overflow-y-auto">
+                    <div className="mt-1 ml-2 pl-2 border-l border-zinc-300 dark:border-[#292e42] space-y-0.5 max-h-56 overflow-y-auto">
                       {turnIntoOptions
                         .filter((opt) => !blockMenuSearch || opt.label.toLowerCase().includes(blockMenuSearch.toLowerCase()))
                         .map((opt) => {
@@ -1153,13 +1153,13 @@ export default function NotionEditor({ value = '', onChange, placeholder }) {
                                 opt.action(editor);
                                 setBlockMenuOpen(false);
                               }}
-                              className="w-full flex items-center justify-between px-2 py-1.5 rounded-lg hover:bg-indigo-50 dark:hover:bg-indigo-950/40 text-zinc-700 dark:text-zinc-200"
+                              className="w-full flex items-center justify-between px-2 py-1.5 rounded hover:bg-blue-50 dark:hover:bg-[#1e202f] text-zinc-800 dark:text-[#c0caf5]"
                             >
                               <span className="flex items-center gap-2">
-                                <Icon className="w-3.5 h-3.5 text-zinc-400" />
+                                <Icon className="w-3.5 h-3.5 text-zinc-500 dark:text-[#828bb8]" />
                                 <span>{opt.label}</span>
                               </span>
-                              {active && <Check className="w-3.5 h-3.5 text-indigo-600" />}
+                              {active && <Check className="w-3.5 h-3.5 text-blue-600 dark:text-[#7aa2f7]" />}
                             </button>
                           );
                         })}
@@ -1172,27 +1172,27 @@ export default function NotionEditor({ value = '', onChange, placeholder }) {
                   <button
                     type="button"
                     onClick={() => setActiveSubmenu(activeSubmenu === 'color' ? null : 'color')}
-                    className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 font-medium"
+                    className="w-full flex items-center justify-between px-2.5 py-1.5 rounded hover:bg-zinc-100 dark:hover:bg-[#1e202f] text-zinc-800 dark:text-[#c0caf5] font-medium"
                   >
                     <span className="flex items-center gap-2">
-                      <Palette className="w-3.5 h-3.5 text-zinc-400" />
+                      <Palette className="w-3.5 h-3.5 text-zinc-500 dark:text-[#828bb8]" />
                       <span>Color</span>
                     </span>
-                    <ChevronRight className="w-3.5 h-3.5 text-zinc-400" />
+                    <ChevronRight className="w-3.5 h-3.5 text-zinc-500 dark:text-[#828bb8]" />
                   </button>
 
                   {activeSubmenu === 'color' && (
-                    <div className="mt-1 ml-2 pl-2 border-l border-zinc-200 dark:border-zinc-800 space-y-2 max-h-64 overflow-y-auto p-1">
+                    <div className="mt-1 ml-2 pl-2 border-l border-zinc-300 dark:border-[#292e42] space-y-2 max-h-64 overflow-y-auto p-1">
                       {lastUsedColor && (
                         <div>
-                          <div className="text-[10px] font-bold uppercase text-zinc-400 mb-1">Last used</div>
+                          <div className="text-[10px] font-bold uppercase text-zinc-500 dark:text-[#828bb8] mb-1">Last used</div>
                           <button
                             type="button"
                             onClick={() => applyColor(lastUsedColor.type, lastUsedColor)}
-                            className="w-full flex items-center gap-2 px-2 py-1 rounded hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                            className="w-full flex items-center gap-2 px-2 py-1 rounded hover:bg-zinc-100 dark:hover:bg-[#1e202f]"
                           >
                             <span
-                              className="w-4 h-4 rounded border border-zinc-300 dark:border-zinc-700 flex items-center justify-center text-[10px] font-bold"
+                              className="w-4 h-4 rounded-sm border border-zinc-300 dark:border-[#292e42] flex items-center justify-center text-[10px] font-bold"
                               style={{
                                 color: lastUsedColor.type === 'text' ? lastUsedColor.value : undefined,
                                 backgroundColor: lastUsedColor.type === 'bg' ? lastUsedColor.value : undefined
@@ -1206,7 +1206,7 @@ export default function NotionEditor({ value = '', onChange, placeholder }) {
                       )}
 
                       <div>
-                        <div className="text-[10px] font-bold uppercase text-zinc-400 mb-1">Text color</div>
+                        <div className="text-[10px] font-bold uppercase text-zinc-500 dark:text-[#828bb8] mb-1">Text color</div>
                         <div className="grid grid-cols-5 gap-1">
                           {TEXT_COLORS.map((c) => (
                             <button
@@ -1214,7 +1214,7 @@ export default function NotionEditor({ value = '', onChange, placeholder }) {
                               type="button"
                               onClick={() => applyColor('text', c)}
                               title={c.label}
-                              className="h-7 rounded border border-zinc-200 dark:border-zinc-800 hover:scale-105 transition flex items-center justify-center font-bold text-xs"
+                              className="h-7 rounded-sm border border-zinc-300 dark:border-[#292e42] hover:border-blue-600 dark:hover:border-[#7aa2f7] transition-colors flex items-center justify-center font-bold text-xs"
                               style={{ color: c.value || 'inherit' }}
                             >
                               A
@@ -1224,7 +1224,7 @@ export default function NotionEditor({ value = '', onChange, placeholder }) {
                       </div>
 
                       <div>
-                        <div className="text-[10px] font-bold uppercase text-zinc-400 mb-1">Background color</div>
+                        <div className="text-[10px] font-bold uppercase text-zinc-500 dark:text-[#828bb8] mb-1">Background color</div>
                         <div className="grid grid-cols-5 gap-1">
                           {BG_COLORS.map((c) => (
                             <button
@@ -1232,7 +1232,7 @@ export default function NotionEditor({ value = '', onChange, placeholder }) {
                               type="button"
                               onClick={() => applyColor('bg', c)}
                               title={c.label}
-                              className="h-7 rounded border border-zinc-200 dark:border-zinc-800 hover:scale-105 transition flex items-center justify-center text-xs"
+                              className="h-7 rounded-sm border border-zinc-300 dark:border-[#292e42] hover:border-blue-600 dark:hover:border-[#7aa2f7] transition-colors flex items-center justify-center text-xs"
                               style={{ backgroundColor: c.value || 'transparent' }}
                             >
                               {!c.value && '∅'}
@@ -1244,24 +1244,24 @@ export default function NotionEditor({ value = '', onChange, placeholder }) {
                   )}
                 </div>
 
-                <div className="my-1 border-t border-zinc-200 dark:border-zinc-800" />
+                <div className="my-1 border-t border-zinc-300 dark:border-[#292e42]" />
 
                 <button
                   type="button"
                   onClick={handleDuplicateBlock}
-                  className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200"
+                  className="w-full flex items-center justify-between px-2.5 py-1.5 rounded hover:bg-zinc-100 dark:hover:bg-[#1e202f] text-zinc-800 dark:text-[#c0caf5]"
                 >
                   <span className="flex items-center gap-2">
-                    <Copy className="w-3.5 h-3.5 text-zinc-400" />
+                    <Copy className="w-3.5 h-3.5 text-zinc-500 dark:text-[#828bb8]" />
                     <span>Duplicate</span>
                   </span>
-                  <span className="text-[10px] text-zinc-400 font-mono">Ctrl+D</span>
+                  <span className="text-[10px] text-zinc-500 dark:text-[#828bb8] font-mono">Ctrl+D</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={handleDeleteBlock}
-                  className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/40 text-red-600"
+                  className="w-full flex items-center justify-between px-2.5 py-1.5 rounded hover:bg-red-50 dark:hover:bg-[#f7768e]/15 text-red-600 dark:text-[#f7768e]"
                 >
                   <span className="flex items-center gap-2">
                     <Trash2 className="w-3.5 h-3.5" />
@@ -1276,40 +1276,40 @@ export default function NotionEditor({ value = '', onChange, placeholder }) {
             {bubblePos.open && editor && (
               <div
                 style={{ top: bubblePos.top, left: bubblePos.left }}
-                className="absolute z-40 flex items-center gap-0.5 px-1.5 py-1 rounded-xl bg-zinc-900 dark:bg-zinc-800 text-white shadow-2xl border border-zinc-700"
+                className="absolute z-40 flex items-center gap-0.5 px-1.5 py-1 rounded bg-zinc-900 dark:bg-[#24283b] text-white dark:text-[#c0caf5] shadow-lg border border-zinc-700 dark:border-[#7aa2f7]/50"
               >
                 <button
                   type="button"
                   onClick={() => editor.chain().focus().toggleBold().run()}
-                  className={`p-1.5 rounded-lg hover:bg-zinc-700 ${editor.isActive('bold') ? 'text-indigo-400' : ''}`}
+                  className={`p-1.5 rounded-sm hover:bg-zinc-700 dark:hover:bg-[#1e202f] ${editor.isActive('bold') ? 'text-blue-400 dark:text-[#7aa2f7]' : ''}`}
                 >
                   <Bold className="w-3.5 h-3.5" />
                 </button>
                 <button
                   type="button"
                   onClick={() => editor.chain().focus().toggleItalic().run()}
-                  className={`p-1.5 rounded-lg hover:bg-zinc-700 ${editor.isActive('italic') ? 'text-indigo-400' : ''}`}
+                  className={`p-1.5 rounded-sm hover:bg-zinc-700 dark:hover:bg-[#1e202f] ${editor.isActive('italic') ? 'text-blue-400 dark:text-[#7aa2f7]' : ''}`}
                 >
                   <Italic className="w-3.5 h-3.5" />
                 </button>
                 <button
                   type="button"
                   onClick={() => editor.chain().focus().toggleCode().run()}
-                  className={`p-1.5 rounded-lg hover:bg-zinc-700 ${editor.isActive('code') ? 'text-indigo-400' : ''}`}
+                  className={`p-1.5 rounded-sm hover:bg-zinc-700 dark:hover:bg-[#1e202f] ${editor.isActive('code') ? 'text-blue-400 dark:text-[#7aa2f7]' : ''}`}
                 >
                   <Code className="w-3.5 h-3.5" />
                 </button>
                 <button
                   type="button"
                   onClick={handleSetLink}
-                  className={`p-1.5 rounded-lg hover:bg-zinc-700 ${editor.isActive('link') ? 'text-indigo-400' : ''}`}
+                  className={`p-1.5 rounded-sm hover:bg-zinc-700 dark:hover:bg-[#1e202f] ${editor.isActive('link') ? 'text-blue-400 dark:text-[#7aa2f7]' : ''}`}
                 >
                   <LinkIcon className="w-3.5 h-3.5" />
                 </button>
                 <button
                   type="button"
                   onClick={() => applyColor('text', { id: 'red', label: 'Đỏ', value: '#d44c47' })}
-                  className="px-1.5 py-1 rounded-lg hover:bg-zinc-700 text-xs font-bold text-red-400"
+                  className="px-1.5 py-1 rounded-sm hover:bg-zinc-700 dark:hover:bg-[#1e202f] text-xs font-bold text-rose-400 dark:text-[#f7768e]"
                   title="Chữ đỏ"
                 >
                   A
@@ -1317,7 +1317,7 @@ export default function NotionEditor({ value = '', onChange, placeholder }) {
                 <button
                   type="button"
                   onClick={() => applyColor('bg', { id: 'yellow', label: 'Nền vàng', value: 'rgba(203, 145, 47, 0.28)' })}
-                  className="px-1.5 py-1 rounded-lg hover:bg-zinc-700 text-xs font-bold bg-amber-500/30 text-amber-200"
+                  className="px-1.5 py-1 rounded-sm hover:bg-zinc-700 dark:hover:bg-[#1e202f] text-xs font-bold bg-amber-500/30 text-amber-200 dark:text-[#e0af68]"
                   title="Highlight vàng"
                 >
                   H
@@ -1329,8 +1329,8 @@ export default function NotionEditor({ value = '', onChange, placeholder }) {
 
             {/* Slash Command Floating Menu */}
             {slashMenu.open && filteredCommands.length > 0 && (
-              <div className="sticky bottom-3 left-4 ml-12 mb-3 w-64 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-2xl z-30 p-1.5 max-h-64 overflow-y-auto">
-                <div className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+              <div className="sticky bottom-3 left-4 ml-12 mb-3 w-64 rounded bg-white dark:bg-[#24283b] border border-zinc-300 dark:border-[#292e42] shadow-lg z-30 p-1.5 max-h-64 overflow-y-auto">
+                <div className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-[#828bb8]">
                   {lang === 'vi' ? 'Chèn nhanh (/)' : 'Insert Block (/)'}
                 </div>
                 {filteredCommands.map((cmd) => {
@@ -1340,9 +1340,9 @@ export default function NotionEditor({ value = '', onChange, placeholder }) {
                       key={cmd.id}
                       type="button"
                       onClick={() => executeSlashCommand(cmd)}
-                      className="w-full text-left px-2.5 py-2 rounded-lg text-xs font-medium text-zinc-700 dark:text-zinc-200 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 hover:text-indigo-600 transition flex items-center gap-2.5"
+                      className="w-full text-left px-2.5 py-2 rounded text-xs font-medium text-zinc-800 dark:text-[#c0caf5] hover:bg-blue-50 dark:hover:bg-[#1e202f] hover:text-blue-700 dark:hover:text-[#7aa2f7] transition-colors flex items-center gap-2.5"
                     >
-                      <Icon className="w-4 h-4 text-zinc-400" />
+                      <Icon className="w-4 h-4 text-zinc-500 dark:text-[#828bb8]" />
                       <span>{cmd.label}</span>
                     </button>
                   );
@@ -1351,15 +1351,15 @@ export default function NotionEditor({ value = '', onChange, placeholder }) {
             )}
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-zinc-200 dark:divide-zinc-800 min-h-[360px]">
+          <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-zinc-300 dark:divide-[#292e42] min-h-[360px]">
             <textarea
               value={value}
               onChange={(e) => onChange?.(e.target.value)}
               placeholder="# Nhập Markdown..."
-              className="w-full h-full min-h-[360px] p-4 font-mono text-sm bg-transparent focus:outline-none resize-none"
+              className="w-full h-full min-h-[360px] p-4 font-mono text-sm bg-white dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none resize-none"
             />
             <div
-              className="p-4 notion-preview max-w-none text-sm overflow-y-auto"
+              className="p-4 notion-preview max-w-none text-sm overflow-y-auto bg-zinc-50/50 dark:bg-[#1e202f]/40"
               dangerouslySetInnerHTML={{ __html: renderedPreview }}
             />
           </div>
@@ -1367,7 +1367,7 @@ export default function NotionEditor({ value = '', onChange, placeholder }) {
       </div>
 
       {/* Footer Status Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2 border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/70 text-[11px] text-zinc-500">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2 border-t border-zinc-300 dark:border-[#292e42] bg-zinc-100 dark:bg-[#1e202f] text-[11px] text-zinc-500 dark:text-[#828bb8]">
         <div className="flex items-center gap-3">
           <span className="inline-flex items-center gap-1">
             <BookOpen className="w-3.5 h-3.5" />
