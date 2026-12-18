@@ -272,10 +272,10 @@ export default function SeriesDetail() {
                     ].filter((line) => line !== null).join('\n');
 
                     const body = fullPosts.map((p, idx) => [
-                      `## ${idx + 1}. ${p.title}`,
+                      `## ${idx + 1}. ${lang === 'en' ? (p.title_en || p.title) : p.title}`,
                       `> Link: ${window.location.origin}/blog/${p.slug}`,
                       '',
-                      p.content || p.excerpt || ''
+                      (lang === 'en' ? (p.content_en || p.content) : p.content) || (lang === 'en' ? (p.excerpt_en || p.excerpt) : p.excerpt) || ''
                     ].join('\n')).join('\n\n---\n\n');
 
                     return `${header}\n${body}`;
@@ -364,7 +364,7 @@ export default function SeriesDetail() {
                       (tr) => tr.language === lang && tr.status === 'published'
                     )
                   : null;
-              const displayTitle = sibling ? sibling.title : item.title;
+              const displayTitle = sibling ? sibling.title : (lang === 'en' ? (item.title_en || item.title) : item.title);
               const displayDuration = sibling?.reading_time
                 ? `${sibling.reading_time} ${t('blog.reading_time')}`
                 : item.duration;
@@ -462,7 +462,7 @@ export default function SeriesDetail() {
                       </div>
 
                       <h3 className="font-bold text-zinc-800 dark:text-[#c0caf5] text-sm sm:text-base mt-2.5">
-                        {item.title}
+                        {lang === 'en' ? (item.title_en || item.title) : item.title}
                       </h3>
 
                       {item.note && (

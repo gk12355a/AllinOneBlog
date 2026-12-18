@@ -37,17 +37,21 @@ export default function BlogDetail() {
   const [post, setPost] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
 
+  const displayTitle = post ? (lang === 'en' ? (post.title_en || post.title) : post.title) : '';
+  const displayExcerpt = post ? (lang === 'en' ? (post.excerpt_en || post.excerpt) : post.excerpt) : '';
+  const displayContent = post ? (lang === 'en' ? (post.content_en || post.content) : post.content) : '';
+
   useSEO({
-    title: post?.title,
-    description: post?.excerpt || post?.title,
+    title: displayTitle || undefined,
+    description: displayExcerpt || displayTitle || undefined,
     image: post?.cover_image,
     type: 'article',
     jsonLd: post
       ? {
           '@context': 'https://schema.org',
           '@type': 'Article',
-          headline: post.title,
-          description: post.excerpt || post.title,
+          headline: displayTitle,
+          description: displayExcerpt || displayTitle,
           image: post.cover_image ? [post.cover_image] : undefined,
           datePublished: post.created_at,
           dateModified: post.updated_at || post.created_at,
@@ -67,14 +71,14 @@ export default function BlogDetail() {
   const [isLiked, setIsLiked] = useState(false);
 
   const hasHeadings = React.useMemo(() => {
-    if (!post?.content) return false;
-    return /^(#{2,3})\s+(.+)$/m.test(post.content);
-  }, [post?.content]);
+    if (!displayContent) return false;
+    return /^(#{2,3})\s+(.+)$/m.test(displayContent);
+  }, [displayContent]);
 
   const renderedContent = React.useMemo(() => {
-    if (!post?.content) return '';
-    if (post.content_type === 'richtext') {
-      return DOMPurify.sanitize(post.content);
+    if (!displayContent) return '';
+    if (post?.content_type === 'richtext') {
+      return DOMPurify.sanitize(displayContent);
     }
 
     const renderer = new marked.Renderer();
@@ -83,23 +87,11 @@ export default function BlogDetail() {
       return `<h${depth} id="${id}" class="scroll-mt-24 font-bold tracking-tight">${text}</h${depth}>`;
     };
 
-    const rawHtml = marked.parse(post.content, { renderer, breaks: true, gfm: true });
+    const rawHtml = marked.parse(displayContent, { renderer, breaks: true, gfm: true });
     return DOMPurify.sanitize(rawHtml);
-  }, [post?.content, post?.content_type]);
+  }, [displayContent, post?.content_type]);
 
   const fetchedRef = React.useRef(false);
-
-  useEffect(() => {
-    const postLang = post?.language || post?.lang;
-    if (post && postLang && lang && postLang !== lang && Array.isArray(post.translations)) {
-      const sibling = post.translations.find(
-        (tr) => (tr.language || tr.lang) === lang && tr.status === 'published' && tr.slug
-      );
-      if (sibling) {
-        navigate(`/blog/${sibling.slug}`, { replace: true });
-      }
-    }
-  }, [post, lang, navigate]);
 
   useEffect(() => {
     if (readingFontSize) {
@@ -107,18 +99,6 @@ export default function BlogDetail() {
       setFontSize(mapped);
     }
   }, [readingFontSize]);
-
-  useEffect(() => {
-    const postLang = post?.language || post?.lang;
-    if (post && postLang && lang && postLang !== lang && Array.isArray(post.translations)) {
-      const sibling = post.translations.find(
-        (tr) => (tr.language || tr.lang) === lang && tr.status === 'published' && tr.slug
-      );
-      if (sibling) {
-        navigate(`/blog/${sibling.slug}`, { replace: true });
-      }
-    }
-  }, [post, lang, navigate]);
 
   useEffect(() => {
     // Ngăn React StrictMode kích hoạt 2 lần trong 1 lần vào trang
@@ -350,7 +330,7 @@ export default function BlogDetail() {
                 const tagsStr = Array.isArray(post.tags) ? post.tags.join(', ') : (post.tags || '');
                 const authorName = post.author?.display_name || post.author?.username || 'AllinOneBlog';
                 return [
-                  `# ${post.title}`,
+                  `# ${displayTitle}`,
                   '',
                   `> **URL:** ${window.location.href}`,
                   `> **Author:** @${authorName}`,
@@ -359,12 +339,12 @@ export default function BlogDetail() {
                   '',
                   '---',
                   '',
-                  post.content || ''
+                  displayContent || ''
                 ].filter((line) => line !== null).join('\n');
               }}
             />
             <div className="hidden sm:block">
-              <ShareButtons title={post.title} />
+              <ShareButtons title={displayTitle} />
             </div>
           </div>
         </div>
@@ -434,23 +414,23 @@ export default function BlogDetail() {
             </div>
 
             <h1 className="text-2xl sm:text-4xl font-extrabold text-zinc-900 dark:text-[#c0caf5] tracking-tight leading-tight">
-              {post.title}
+              {displayTitle}
             </h1>
 
-            {post.excerpt && (
+            {displayExcerpt && (
               <p className="text-sm sm:text-base text-zinc-600 dark:text-[#828bb8] italic border-l-2 border-blue-600 dark:border-[#7aa2f7] bg-zinc-100/80 dark:bg-[#1e202f] pl-4 pr-3 py-2.5 rounded-r">
-                {post.excerpt}
+                {displayExcerpt}
               </p>
             )}
           </div>
 
           {/* Audio Player (Text-to-Speech) */}
-          <AudioPlayer textContent={post.content} title={post.title} />
+          <AudioPlayer textContent={displayContent} title={displayTitle} />
 
           {/* Cover Image */}
           {post.cover_image && (
             <div className="rounded overflow-hidden border border-zinc-300 dark:border-[#292e42] bg-zinc-100 dark:bg-[#1e202f] my-6 max-h-[460px]">
-              <img src={post.cover_image} alt={post.title} className="w-full h-full object-cover" />
+              <img src={post.cover_image} alt={displayTitle} className="w-full h-full object-cover" />
             </div>
           )}
 
@@ -474,7 +454,7 @@ export default function BlogDetail() {
                 <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-600 dark:text-[#828bb8] mb-2">
                   {t('blog.share_post')}
                 </h4>
-                <ShareButtons title={post.title} />
+                <ShareButtons title={displayTitle} />
               </div>
             </div>
           </div>
@@ -553,7 +533,7 @@ export default function BlogDetail() {
         {!isReaderMode && hasHeadings && (
           <aside className="hidden lg:block lg:col-span-1 space-y-6">
             <div className="sticky top-24 space-y-4">
-              <TableOfContents content={post.content} />
+              <TableOfContents content={displayContent} />
             </div>
           </aside>
         )}

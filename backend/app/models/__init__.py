@@ -292,9 +292,12 @@ class Post(db.Model):
     lang = db.Column(db.String(10), default="vi", index=True)  # "vi" | "en"
     translation_group_id = db.Column(db.String(64), nullable=True, index=True)
     title = db.Column(db.String(255), nullable=False)
+    title_en = db.Column(db.String(255), default="")
     slug = db.Column(db.String(255), unique=True, nullable=False, index=True)
     excerpt = db.Column(db.Text, default="")
+    excerpt_en = db.Column(db.Text, default="")
     content = db.Column(db.Text, nullable=False)
+    content_en = db.Column(db.Text, default="")
     content_type = db.Column(
         db.String(20), default="markdown"
     )  # "markdown" | "richtext"
@@ -392,8 +395,10 @@ class Post(db.Model):
                 )
             ],
             "title": self.title,
+            "title_en": self.title_en or "",
             "slug": self.slug,
             "excerpt": self.excerpt,
+            "excerpt_en": self.excerpt_en or "",
             "content_type": self.content_type,
             "cover_image": self.cover_image,
             "thumbnail": self.cover_image,
@@ -411,6 +416,7 @@ class Post(db.Model):
         }
         if include_content:
             data["content"] = self.content
+            data["content_en"] = self.content_en or ""
 
         if include_access:
             data["allowed_users"] = [
@@ -1183,6 +1189,11 @@ class SeriesItem(db.Model):
             "position": self.position,
             "section_title": self.section_title or "",
             "title": title or f"Mục {self.position}",
+            "title_en": (
+                self.post.title_en or ""
+                if self.item_type == "post" and self.post
+                else ""
+            ),
             "slug": slug,
             "duration": duration,
             "thumbnail_url": thumbnail_url,

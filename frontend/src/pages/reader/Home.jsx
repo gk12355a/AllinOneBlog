@@ -479,7 +479,7 @@ export default function Home() {
                   <div className="h-36 overflow-hidden border-b border-zinc-300 dark:border-[#292e42] bg-zinc-100 dark:bg-[#1a1b26]">
                     <img
                       src={post.cover_image}
-                      alt={post.title}
+                      alt={lang === 'en' ? (post.title_en || post.title) : post.title}
                       className="w-full h-full object-cover group-hover:opacity-90 transition-opacity"
                     />
                   </div>
@@ -487,10 +487,10 @@ export default function Home() {
                 <div className="p-4 flex-1 flex flex-col justify-between space-y-2">
                   <div>
                     <h3 className="text-sm sm:text-base font-bold text-zinc-900 dark:text-[#c0caf5] group-hover:text-blue-600 dark:group-hover:text-[#7aa2f7] transition-colors line-clamp-2">
-                      {post.title}
+                      {lang === 'en' ? (post.title_en || post.title) : post.title}
                     </h3>
                     <p className="text-xs text-zinc-600 dark:text-[#828bb8] line-clamp-2 mt-1.5 leading-relaxed">
-                      {post.excerpt}
+                      {lang === 'en' ? (post.excerpt_en || post.excerpt) : post.excerpt}
                     </p>
                   </div>
                 </div>

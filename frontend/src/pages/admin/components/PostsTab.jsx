@@ -32,9 +32,12 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
   // Form State
   const initialPostState = {
     title: '',
+    title_en: '',
     slug: '',
     excerpt: '',
+    excerpt_en: '',
     content: '',
+    content_en: '',
     thumbnail: '',
     language: 'vi',
     status: 'draft',
@@ -114,9 +117,12 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
     
     setNewPost({
       title: post.title || '',
+      title_en: post.title_en || '',
       slug: post.slug || '',
       excerpt: post.excerpt || '',
+      excerpt_en: post.excerpt_en || '',
       content: post.content || '',
+      content_en: post.content_en || '',
       thumbnail: post.thumbnail || post.cover_image || '',
       language: post.language || post.lang || 'vi',
       status: post.status || 'draft',
@@ -142,7 +148,10 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
           setNewPost((prev) => ({
             ...prev,
             content: data.content || prev.content,
+            content_en: data.content_en || prev.content_en,
+            title_en: data.title_en || prev.title_en,
             excerpt: data.excerpt || prev.excerpt,
+            excerpt_en: data.excerpt_en || prev.excerpt_en,
             thumbnail: data.cover_image || data.thumbnail || prev.thumbnail,
             language: data.lang || data.language || prev.language,
             visibility: data.visibility || prev.visibility,
@@ -992,6 +1001,48 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                   onChange={(md) => setNewPost((prev) => ({ ...prev, content: md }))}
                 />
               </div>
+
+              {/* English Translation (EN) */}
+              <details className="rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50/50 dark:bg-[#1a1b26]/50 p-3.5">
+                <summary className="cursor-pointer text-xs font-semibold text-zinc-700 dark:text-[#828bb8] select-none">
+                  English Translation (EN) — Optional
+                </summary>
+                <div className="mt-3 space-y-4">
+                  <div>
+                    <label className="block text-xs font-semibold text-zinc-700 dark:text-[#828bb8] mb-1">
+                      Title (EN)
+                    </label>
+                    <input
+                      type="text"
+                      value={newPost.title_en}
+                      onChange={(e) => setNewPost({ ...newPost, title_en: e.target.value })}
+                      className="w-full text-xs p-2.5 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
+                      placeholder="English post title..."
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-zinc-700 dark:text-[#828bb8] mb-1">
+                      Excerpt (EN)
+                    </label>
+                    <textarea
+                      rows={2}
+                      value={newPost.excerpt_en}
+                      onChange={(e) => setNewPost({ ...newPost, excerpt_en: e.target.value })}
+                      placeholder="English summary..."
+                      className="w-full text-xs p-2.5 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-zinc-700 dark:text-[#828bb8] mb-1.5">
+                      Content (EN) (Notion / Markdown)
+                    </label>
+                    <NotionEditor
+                      value={newPost.content_en}
+                      onChange={(md) => setNewPost((prev) => ({ ...prev, content_en: md }))}
+                    />
+                  </div>
+                </div>
+              </details>
 
               {/* Modal Footer Controls */}
               <div className="flex items-center justify-end gap-3 pt-3 border-t border-zinc-300 dark:border-[#292e42]">

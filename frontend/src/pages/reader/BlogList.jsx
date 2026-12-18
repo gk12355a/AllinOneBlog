@@ -368,7 +368,7 @@ export default function BlogList() {
                 <div className="lg:w-7/12 h-60 sm:h-72 overflow-hidden relative bg-zinc-900 border-b lg:border-b-0 lg:border-r border-zinc-300 dark:border-[#292e42]">
                   <img
                     src={featuredPost.cover_image || 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&auto=format&fit=crop&q=80'}
-                    alt={featuredPost.title}
+                    alt={lang === 'en' ? (featuredPost.title_en || featuredPost.title) : featuredPost.title}
                     className="w-full h-full object-cover group-hover:opacity-90 transition-opacity"
                   />
                 </div>
@@ -393,14 +393,14 @@ export default function BlogList() {
                     </div>
 
                     <h2
-                      title={featuredPost.title}
+                      title={lang === 'en' ? (featuredPost.title_en || featuredPost.title) : featuredPost.title}
                       className="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-[#c0caf5] group-hover:text-blue-600 dark:group-hover:text-[#7aa2f7] transition-colors line-clamp-2 leading-snug"
                     >
-                      {featuredPost.title}
+                      {lang === 'en' ? (featuredPost.title_en || featuredPost.title) : featuredPost.title}
                     </h2>
 
                     <p className="text-xs sm:text-sm text-zinc-600 dark:text-[#828bb8] line-clamp-3 leading-relaxed">
-                      {featuredPost.excerpt || 'Khám phá bài viết chuyên sâu về kỹ thuật, kiến trúc phần mềm và các giải pháp tối ưu hệ thống...'}
+                      {(lang === 'en' ? (featuredPost.excerpt_en || featuredPost.excerpt) : featuredPost.excerpt) || 'Khám phá bài viết chuyên sâu về kỹ thuật, kiến trúc phần mềm và các giải pháp tối ưu hệ thống...'}
                     </p>
                   </div>
 
@@ -446,7 +446,7 @@ export default function BlogList() {
                 <div className="h-40 sm:h-44 overflow-hidden bg-zinc-900 border-b border-zinc-300 dark:border-[#292e42]">
                   <img
                     src={post.cover_image || 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&auto=format&fit=crop&q=80'}
-                    alt={post.title}
+                    alt={lang === 'en' ? (post.title_en || post.title) : post.title}
                     className="w-full h-full object-cover group-hover:opacity-90 transition-opacity"
                   />
                 </div>
@@ -474,15 +474,15 @@ export default function BlogList() {
 
                     {/* Post Title */}
                     <h2
-                      title={post.title}
+                      title={lang === 'en' ? (post.title_en || post.title) : post.title}
                       className="text-base font-bold text-zinc-900 dark:text-[#c0caf5] group-hover:text-blue-600 dark:group-hover:text-[#7aa2f7] transition-colors line-clamp-2 leading-snug"
                     >
-                      {post.title}
+                      {lang === 'en' ? (post.title_en || post.title) : post.title}
                     </h2>
 
                     {/* Excerpt with Fallback description */}
                     <p className="text-xs text-zinc-600 dark:text-[#828bb8] line-clamp-3 leading-relaxed">
-                      {post.excerpt || 'Nội dung chia sẻ chi tiết về kiến trúc, thực hành tốt nhất và các giải pháp thực tế trong phát triển phần mềm...'}
+                      {(lang === 'en' ? (post.excerpt_en || post.excerpt) : post.excerpt) || 'Nội dung chia sẻ chi tiết về kiến trúc, thực hành tốt nhất và các giải pháp thực tế trong phát triển phần mềm...'}
                     </p>
                   </div>
 

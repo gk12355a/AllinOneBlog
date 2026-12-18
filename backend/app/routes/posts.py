@@ -371,6 +371,10 @@ def create_post():
     if content_type == "richtext":
         content = sanitize_html(content)
 
+    content_en = (data.get("content_en") or "").strip()
+    if content_type == "richtext" and content_en:
+        content_en = sanitize_html(content_en)
+
     status = data.get("status", "draft")
     published_at = datetime.utcnow() if status == "published" else None
     visibility = data.get("visibility", "public")
@@ -391,9 +395,12 @@ def create_post():
     post = Post(
         author_id=author_id,
         title=title,
+        title_en=(data.get("title_en") or "").strip(),
         slug=slug,
         excerpt=data.get("excerpt", "").strip(),
+        excerpt_en=(data.get("excerpt_en") or "").strip(),
         content=content,
+        content_en=content_en,
         content_type=content_type,
         cover_image=data.get("cover_image", "").strip(),
         status=status,
@@ -466,16 +473,24 @@ def update_post(post_id: int):
 
     if "title" in data:
         post.title = data["title"].strip()
+    if "title_en" in data:
+        post.title_en = (data["title_en"] or "").strip()
     if "slug" in data and data["slug"].strip():
         new_slug = generate_slug(data["slug"].strip())
         if new_slug != post.slug and not Post.query.filter_by(slug=new_slug).first():
             post.slug = new_slug
     if "excerpt" in data:
         post.excerpt = data["excerpt"].strip()
+    if "excerpt_en" in data:
+        post.excerpt_en = (data["excerpt_en"] or "").strip()
     if "content" in data:
         content_type = data.get("content_type", post.content_type)
         post.content = sanitize_html(data["content"]) if content_type == "richtext" else data["content"]
         post.content_type = content_type
+    if "content_en" in data:
+        content_type = data.get("content_type", post.content_type)
+        raw_content_en = data["content_en"] or ""
+        post.content_en = sanitize_html(raw_content_en) if content_type == "richtext" and raw_content_en else raw_content_en
     if "cover_image" in data or "thumbnail" in data:
         post.cover_image = (data.get("cover_image") or data.get("thumbnail") or "").strip()
     if "status" in data:

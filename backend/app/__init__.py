@@ -178,6 +178,15 @@ def create_app(config_class=Config):
                     if "translation_group_id" not in post_cols:
                         db.session.execute(text("ALTER TABLE posts ADD COLUMN translation_group_id VARCHAR(64)"))
                         db.session.commit()
+                    if "title_en" not in post_cols:
+                        db.session.execute(text("ALTER TABLE posts ADD COLUMN title_en VARCHAR(255) DEFAULT ''"))
+                        db.session.commit()
+                    if "excerpt_en" not in post_cols:
+                        db.session.execute(text("ALTER TABLE posts ADD COLUMN excerpt_en TEXT DEFAULT ''"))
+                        db.session.commit()
+                    if "content_en" not in post_cols:
+                        db.session.execute(text("ALTER TABLE posts ADD COLUMN content_en TEXT DEFAULT ''"))
+                        db.session.commit()
                 if "profile" in inspector.get_table_names():
                     profile_cols = [c["name"] for c in inspector.get_columns("profile")]
                     if "headline_en" not in profile_cols:
