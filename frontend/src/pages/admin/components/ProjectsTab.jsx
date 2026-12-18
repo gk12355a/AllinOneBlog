@@ -24,6 +24,7 @@ export default function ProjectsTab({ projects = [], onProjectsUpdated }) {
     title_en: '',
     description: '',
     description_en: '',
+    content: '',
     content_en: '',
     tech_stack: '',
     demo_link: '',
@@ -150,6 +151,7 @@ export default function ProjectsTab({ projects = [], onProjectsUpdated }) {
       title_en: '',
       description: '',
       description_en: '',
+      content: '',
       content_en: '',
       tech_stack: '',
       demo_link: '',
@@ -175,6 +177,7 @@ export default function ProjectsTab({ projects = [], onProjectsUpdated }) {
       title_en: proj.title_en || '',
       description: proj.description || '',
       description_en: proj.description_en || '',
+      content: proj.content || '',
       content_en: proj.content_en || '',
       tech_stack: techStackStr,
       demo_link: proj.demo_link || '',
@@ -477,6 +480,19 @@ export default function ProjectsTab({ projects = [], onProjectsUpdated }) {
                   value={projectForm.description_en}
                   onChange={(e) => setProjectForm({ ...projectForm, description_en: e.target.value })}
                   placeholder="Describe the project goals, architecture, and outcomes in English..."
+                  className="w-full text-xs p-2.5 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7] leading-relaxed"
+                />
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-600 dark:text-[#828bb8] mb-1">
+                  Content (VI)
+                </label>
+                <textarea
+                  rows={3}
+                  value={projectForm.content}
+                  onChange={(e) => setProjectForm({ ...projectForm, content: e.target.value })}
+                  placeholder="Nội dung chi tiết dự án (tùy chọn)..."
                   className="w-full text-xs p-2.5 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7] leading-relaxed"
                 />
               </div>

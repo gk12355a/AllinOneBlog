@@ -170,6 +170,15 @@ export default function ProjectDetail() {
           </div>
         )}
 
+        {/* Project Content */}
+        {(lang === 'en' ? (project.content_en || project.content) : project.content) && (
+          <div className="rounded bg-white dark:bg-[#24283b] border border-zinc-300 dark:border-[#292e42] overflow-hidden">
+            <div className="p-5 sm:p-6 text-xs sm:text-sm text-zinc-700 dark:text-[#c0caf5] leading-relaxed whitespace-pre-wrap">
+              {lang === 'en' ? (project.content_en || project.content) : project.content}
+            </div>
+          </div>
+        )}
+
         {/* Tech Stack Section */}
         {project.tech_stack && project.tech_stack.length > 0 && (
           <div className="rounded bg-white dark:bg-[#24283b] border border-zinc-300 dark:border-[#292e42] overflow-hidden">
