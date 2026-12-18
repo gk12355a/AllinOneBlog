@@ -16,7 +16,7 @@ marked.setOptions({
 });
 
 export default function CommentSection({ slug }) {
-  const { user } = useApp();
+  const { user, t } = useApp();
   const [comments, setComments] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [content, setContent] = useState('');
@@ -63,12 +63,12 @@ export default function CommentSection({ slug }) {
     if (!file) return;
 
     if (!file.type.startsWith('image/')) {
-      alert('Vui lòng chỉ chọn file hình ảnh (PNG, JPG, JPEG, WEBP, GIF).');
+      alert(t('comments.invalid_image_type'));
       return;
     }
 
     if (file.size > 10 * 1024 * 1024) {
-      alert('Dung lượng ảnh tối đa là 10MB.');
+      alert(t('comments.image_too_large'));
       return;
     }
 
@@ -94,7 +94,7 @@ export default function CommentSection({ slug }) {
         setContent(before + imgMarkdown + after);
       }
     } catch (err) {
-      alert(err.response?.data?.message || err.message || 'Tải ảnh lên thất bại.');
+      alert(err.response?.data?.message || err.message || t('comments.image_upload_failed'));
     } finally {
       setIsUploadingImage(false);
       if (fileInputRef.current) fileInputRef.current.value = '';
@@ -117,7 +117,7 @@ export default function CommentSection({ slug }) {
 
     switch (formatType) {
       case 'bold': {
-        const text = selected || 'chữ in đậm';
+        const text = selected || t('comments.md_bold_placeholder');
         const lead = (before.length > 0 && !before.endsWith(' ') && !before.endsWith('\n')) ? ' ' : '';
         const trail = (after.length > 0 && !after.startsWith(' ') && !after.startsWith('\n')) ? ' ' : '';
         insert = `${lead}**${text}**${trail}`;
@@ -125,7 +125,7 @@ export default function CommentSection({ slug }) {
         break;
       }
       case 'italic': {
-        const text = selected || 'chữ in nghiêng';
+        const text = selected || t('comments.md_italic_placeholder');
         const lead = (before.length > 0 && !before.endsWith(' ') && !before.endsWith('\n')) ? ' ' : '';
         const trail = (after.length > 0 && !after.startsWith(' ') && !after.startsWith('\n')) ? ' ' : '';
         insert = `${lead}*${text}*${trail}`;
@@ -136,7 +136,7 @@ export default function CommentSection({ slug }) {
         if (selected.includes('\n')) {
           const lead = before.endsWith('\n') ? '' : '\n';
           const trail = after.startsWith('\n') ? '' : '\n';
-          insert = `${lead}\`\`\`\n${selected || '// Viết code tại đây'}\n\`\`\`${trail}`;
+          insert = `${lead}\`\`\`\n${selected || t('comments.md_code_placeholder')}\n\`\`\`${trail}`;
           cursorOffset = lead.length + 4 + (selected.length || 20);
         } else {
           const text = selected || 'code';
@@ -147,22 +147,22 @@ export default function CommentSection({ slug }) {
       }
       case 'quote': {
         const lead = before.endsWith('\n') ? '' : (before.length === 0 ? '' : '\n\n');
-        const text = selected || 'Trích dẫn quan trọng...';
+        const text = selected || t('comments.md_quote_placeholder');
         insert = `${lead}> ${text}\n\n`;
         cursorOffset = insert.length;
         break;
       }
       case 'link': {
-        const url = prompt('Nhập đường dẫn liên kết (URL):', 'https://');
+        const url = prompt(t('comments.md_link_prompt'), 'https://');
         if (!url) return;
-        const title = selected || 'Xem liên kết';
+        const title = selected || t('comments.md_link_title');
         insert = ` [${title}](${url}) `;
         cursorOffset = insert.length;
         break;
       }
       case 'list': {
         const lead = before.endsWith('\n') ? '' : (before.length === 0 ? '' : '\n\n');
-        const lines = selected ? selected.split('\n').map(l => `- ${l}`).join('\n') : '- Mục 1\n- Mục 2';
+        const lines = selected ? selected.split('\n').map(l => `- ${l}`).join('\n') : t('comments.md_list_placeholder');
         insert = `${lead}${lines}\n\n`;
         cursorOffset = insert.length;
         break;
@@ -193,7 +193,7 @@ export default function CommentSection({ slug }) {
       setContent('');
       setActiveTab('write');
     } catch (err) {
-      alert(err.response?.data?.message || err.message || 'Không thể đăng bình luận.');
+      alert(err.response?.data?.message || err.message || t('comments.post_failed'));
     } finally {
       setIsSubmitting(false);
     }
@@ -222,7 +222,7 @@ export default function CommentSection({ slug }) {
       setReplyingTo(null);
       setReplyContent('');
     } catch (err) {
-      alert(err.response?.data?.message || err.message || 'Không thể gửi câu trả lời.');
+      alert(err.response?.data?.message || err.message || t('comments.reply_failed'));
     } finally {
       setIsReplyingSubmitting(false);
     }
@@ -251,12 +251,12 @@ export default function CommentSection({ slug }) {
       setEditingId(null);
       setEditContent('');
     } catch (err) {
-      alert('Không thể cập nhật bình luận.');
+      alert(t('comments.update_failed'));
     }
   };
 
   const handleDeleteComment = async (commentId, isReply = false, parentId = null) => {
-    if (!window.confirm('Bạn có chắc chắn muốn xóa bình luận này?')) return;
+    if (!window.confirm(t('comments.delete_confirm'))) return;
     try {
       await postApi.deleteComment(commentId);
       if (isReply && parentId) {
@@ -273,7 +273,7 @@ export default function CommentSection({ slug }) {
         setComments(comments.filter(c => c.id !== commentId));
       }
     } catch (err) {
-      alert('Không thể xóa bình luận.');
+      alert(t('comments.delete_failed'));
     }
   };
 
@@ -286,7 +286,7 @@ export default function CommentSection({ slug }) {
       <div className="flex items-center justify-between gap-2 flex-wrap">
         <h3 className="text-lg font-bold text-zinc-900 dark:text-[#c0caf5] flex items-center gap-2">
           <MessageSquare className="w-5 h-5 text-blue-600 dark:text-[#7aa2f7]" />
-          <span>Bình luận ({totalCommentsCount})</span>
+          <span>{t('comments.title')} ({totalCommentsCount})</span>
         </h3>
         <span className="px-2 py-0.5 rounded-sm bg-zinc-100 dark:bg-[#1e202f] border border-zinc-300 dark:border-[#292e42] text-[11px] text-zinc-600 dark:text-[#828bb8]">
           [thread:{totalCommentsCount}]
@@ -302,7 +302,7 @@ export default function CommentSection({ slug }) {
               <button
                 type="button"
                 onClick={() => setActiveTab('write')}
-                title="Soạn thảo"
+                title={t('comments.mode_write')}
                 className={`px-2.5 py-1 transition-colors ${activeTab === 'write' ? 'bg-blue-600 text-white dark:bg-[#7aa2f7] dark:text-[#1a1b26] font-bold' : 'text-zinc-600 dark:text-[#828bb8] hover:text-zinc-900 dark:hover:text-[#c0caf5]'}`}
               >
                 [write]
@@ -310,7 +310,7 @@ export default function CommentSection({ slug }) {
               <button
                 type="button"
                 onClick={() => setActiveTab('preview')}
-                title="Xem trước"
+                title={t('comments.mode_preview')}
                 className={`px-2.5 py-1 transition-colors ${activeTab === 'preview' ? 'bg-blue-600 text-white dark:bg-[#7aa2f7] dark:text-[#1a1b26] font-bold' : 'text-zinc-600 dark:text-[#828bb8] hover:text-zinc-900 dark:hover:text-[#c0caf5]'}`}
               >
                 [preview]
@@ -318,7 +318,7 @@ export default function CommentSection({ slug }) {
               <button
                 type="button"
                 onClick={() => setActiveTab('split')}
-                title="Chia đôi"
+                title={t('comments.mode_split')}
                 className={`hidden md:inline-block px-2.5 py-1 transition-colors ${activeTab === 'split' ? 'bg-blue-600 text-white dark:bg-[#7aa2f7] dark:text-[#1a1b26] font-bold' : 'text-zinc-600 dark:text-[#828bb8] hover:text-zinc-900 dark:hover:text-[#c0caf5]'}`}
               >
                 [split]
@@ -331,7 +331,7 @@ export default function CommentSection({ slug }) {
                 type="button"
                 onClick={() => applyFormat('bold')}
                 className="p-1.5 border border-transparent hover:border-zinc-300 dark:hover:border-[#292e42] hover:bg-white dark:hover:bg-[#1a1b26] rounded-sm text-xs hover:text-blue-600 dark:hover:text-[#7aa2f7] transition-colors"
-                title="In đậm"
+                title={t('comments.toolbar_bold')}
               >
                 <Bold className="w-4 h-4" />
               </button>
@@ -339,7 +339,7 @@ export default function CommentSection({ slug }) {
                 type="button"
                 onClick={() => applyFormat('italic')}
                 className="p-1.5 border border-transparent hover:border-zinc-300 dark:hover:border-[#292e42] hover:bg-white dark:hover:bg-[#1a1b26] rounded-sm text-xs hover:text-blue-600 dark:hover:text-[#7aa2f7] transition-colors"
-                title="In nghiêng"
+                title={t('comments.toolbar_italic')}
               >
                 <Italic className="w-4 h-4" />
               </button>
@@ -347,7 +347,7 @@ export default function CommentSection({ slug }) {
                 type="button"
                 onClick={() => applyFormat('code')}
                 className="p-1.5 border border-transparent hover:border-zinc-300 dark:hover:border-[#292e42] hover:bg-white dark:hover:bg-[#1a1b26] rounded-sm text-xs hover:text-blue-600 dark:hover:text-[#7aa2f7] transition-colors"
-                title="Mã nguồn (Code)"
+                title={t('comments.toolbar_code')}
               >
                 <Code className="w-4 h-4" />
               </button>
@@ -355,7 +355,7 @@ export default function CommentSection({ slug }) {
                 type="button"
                 onClick={() => applyFormat('quote')}
                 className="p-1.5 border border-transparent hover:border-zinc-300 dark:hover:border-[#292e42] hover:bg-white dark:hover:bg-[#1a1b26] rounded-sm text-xs hover:text-blue-600 dark:hover:text-[#7aa2f7] transition-colors"
-                title="Trích dẫn"
+                title={t('comments.toolbar_quote')}
               >
                 <Quote className="w-4 h-4" />
               </button>
@@ -363,7 +363,7 @@ export default function CommentSection({ slug }) {
                 type="button"
                 onClick={() => applyFormat('link')}
                 className="p-1.5 border border-transparent hover:border-zinc-300 dark:hover:border-[#292e42] hover:bg-white dark:hover:bg-[#1a1b26] rounded-sm text-xs hover:text-blue-600 dark:hover:text-[#7aa2f7] transition-colors"
-                title="Chèn liên kết"
+                title={t('comments.toolbar_link')}
               >
                 <LinkIcon className="w-4 h-4" />
               </button>
@@ -372,10 +372,10 @@ export default function CommentSection({ slug }) {
                 disabled={isUploadingImage}
                 onClick={() => fileInputRef.current?.click()}
                 className="px-2 py-1 border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] hover:border-blue-600 dark:hover:border-[#7aa2f7] rounded-sm text-xs transition-colors flex items-center gap-1 font-semibold text-blue-600 dark:text-[#7aa2f7]"
-                title="Tải ảnh lên Cloudinary"
+                title={t('comments.toolbar_image')}
               >
                 {isUploadingImage ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <ImageIcon className="w-3.5 h-3.5" />}
-                <span className="text-[11px] hidden sm:inline">{isUploadingImage ? 'Đang tải...' : 'Tải ảnh'}</span>
+                <span className="text-[11px] hidden sm:inline">{isUploadingImage ? t('comments.uploading_image') : t('comments.upload_image')}</span>
               </button>
               <input
                 ref={fileInputRef}
@@ -388,7 +388,7 @@ export default function CommentSection({ slug }) {
                 type="button"
                 onClick={() => applyFormat('list')}
                 className="p-1.5 border border-transparent hover:border-zinc-300 dark:hover:border-[#292e42] hover:bg-white dark:hover:bg-[#1a1b26] rounded-sm text-xs hover:text-blue-600 dark:hover:text-[#7aa2f7] transition-colors"
-                title="Danh sách gạch đầu dòng"
+                title={t('comments.toolbar_list')}
               >
                 <List className="w-4 h-4" />
               </button>
@@ -403,7 +403,7 @@ export default function CommentSection({ slug }) {
                 rows={3}
                 value={content}
                 onChange={(e) => setContent(e.target.value)}
-                placeholder={`Chia sẻ suy nghĩ của bạn với tư cách @${user.username}...`}
+                placeholder={t('comments.placeholder').replace('{username}', user.username)}
                 className="w-full bg-transparent text-xs sm:text-sm text-zinc-900 dark:text-[#c0caf5] placeholder-zinc-500 dark:placeholder-[#828bb8] outline-none resize-y min-h-[90px] leading-relaxed p-1 font-mono"
               />
             )}
@@ -413,7 +413,7 @@ export default function CommentSection({ slug }) {
                 {content.trim() ? (
                   <div dangerouslySetInnerHTML={{ __html: renderMarkdown(content) }} />
                 ) : (
-                  <p className="text-zinc-500 dark:text-[#828bb8] italic">Chưa có nội dung để hiển thị xem trước...</p>
+                  <p className="text-zinc-500 dark:text-[#828bb8] italic">{t('comments.preview_empty')}</p>
                 )}
               </div>
             )}
@@ -425,7 +425,7 @@ export default function CommentSection({ slug }) {
                   rows={3}
                   value={content}
                   onChange={(e) => setContent(e.target.value)}
-                  placeholder="Soạn thảo bên trái..."
+                  placeholder={t('comments.split_placeholder')}
                   className="w-full bg-zinc-50 dark:bg-[#1e202f] text-xs sm:text-sm text-zinc-900 dark:text-[#c0caf5] placeholder-zinc-500 dark:placeholder-[#828bb8] outline-none resize-y min-h-[90px] leading-relaxed p-2.5 border border-zinc-300 dark:border-[#292e42] focus:border-blue-600 dark:focus:border-[#7aa2f7] rounded font-mono"
                 />
                 <div className="p-3 min-h-[90px] rounded bg-zinc-50 dark:bg-[#1e202f] border border-zinc-300 dark:border-[#292e42] prose dark:prose-invert max-w-none text-xs text-zinc-800 dark:text-[#c0caf5] overflow-y-auto max-h-[160px]">
@@ -441,25 +441,25 @@ export default function CommentSection({ slug }) {
 
           {/* Action Footer */}
           <div className="flex items-center justify-between px-3 py-2.5 bg-zinc-100 dark:bg-[#1e202f] border-t border-zinc-300 dark:border-[#292e42] gap-2 flex-wrap">
-            <span className="text-[11px] text-zinc-600 dark:text-[#828bb8]">Ảnh tải lên tự động lưu trữ an toàn trên Cloudinary CDN.</span>
+            <span className="text-[11px] text-zinc-600 dark:text-[#828bb8]">{t('comments.cloudinary_note')}</span>
             <button
               type="submit"
               disabled={!content.trim() || isSubmitting}
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-blue-600 hover:bg-blue-700 text-white dark:bg-[#7aa2f7] dark:text-[#1a1b26] dark:hover:opacity-90 font-bold text-xs transition-colors disabled:opacity-50"
             >
               <Send className="w-3.5 h-3.5" />
-              <span>{isSubmitting ? 'Đang gửi...' : 'Gửi bình luận'}</span>
+              <span>{isSubmitting ? t('comments.submitting') : t('comments.submit')}</span>
             </button>
           </div>
         </form>
       ) : (
         <div className="p-6 rounded border border-dashed border-zinc-300 dark:border-[#292e42] text-center bg-zinc-50 dark:bg-[#24283b]">
-          <p className="text-xs sm:text-sm text-zinc-600 dark:text-[#828bb8] mb-3">Vui lòng đăng nhập để tham gia thảo luận cùng cộng đồng.</p>
+          <p className="text-xs sm:text-sm text-zinc-600 dark:text-[#828bb8] mb-3">{t('comments.login_prompt')}</p>
           <Link
             to={`/login?redirect=/blog/${slug}`}
             className="inline-flex items-center gap-2 px-4 py-2 rounded bg-blue-600 hover:bg-blue-700 text-white dark:bg-[#7aa2f7] dark:text-[#1a1b26] dark:hover:opacity-90 text-xs font-bold transition-colors"
           >
-            Đăng nhập để bình luận
+            {t('comments.login_btn')}
           </Link>
         </div>
       )}
@@ -467,10 +467,10 @@ export default function CommentSection({ slug }) {
       {/* Comment List */}
       <div className="space-y-4 pt-2">
         {isLoading ? (
-          <div className="py-8 text-center text-xs text-zinc-500 dark:text-[#828bb8] animate-pulse">Đang tải bình luận...</div>
+          <div className="py-8 text-center text-xs text-zinc-500 dark:text-[#828bb8] animate-pulse">{t('comments.loading')}</div>
         ) : comments.length === 0 ? (
           <div className="py-8 text-center text-xs text-zinc-500 dark:text-[#828bb8] border border-dashed border-zinc-300 dark:border-[#292e42] rounded bg-zinc-50 dark:bg-[#24283b]">
-            Chưa có bình luận nào. Hãy là người đầu tiên chia sẻ cảm nghĩ!
+            {t('comments.empty')}
           </div>
         ) : (
           comments.map((comment) => {
@@ -492,7 +492,7 @@ export default function CommentSection({ slug }) {
                       <div className="min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
                           <span className="font-bold text-xs text-zinc-900 dark:text-[#c0caf5]">
-                            {comment.author?.username || 'Thành viên'}
+                            {comment.author?.username || t('comments.member')}
                           </span>
                           {comment.author?.role === 'admin' && (
                             <span className="px-1.5 py-0.2 rounded-sm text-[10px] font-bold bg-emerald-100 text-emerald-700 border border-emerald-300 dark:bg-[#9ece6a]/15 dark:text-[#9ece6a] dark:border-[#9ece6a]/40">
@@ -502,7 +502,7 @@ export default function CommentSection({ slug }) {
                         </div>
                         <span className="text-[10px] text-zinc-500 dark:text-[#828bb8] block">
                           {new Date(comment.created_at).toLocaleString()}
-                          {comment.updated_at && comment.updated_at !== comment.created_at && ' (đã chỉnh sửa)'}
+                          {comment.updated_at && comment.updated_at !== comment.created_at && ` (${t('comments.edited')})`}
                         </span>
                       </div>
                     </div>
@@ -517,7 +517,7 @@ export default function CommentSection({ slug }) {
                               setEditContent(comment.content);
                             }}
                             className="p-1.5 text-zinc-500 dark:text-[#828bb8] hover:text-blue-600 dark:hover:text-[#7aa2f7] rounded-sm hover:bg-white dark:hover:bg-[#1a1b26] border border-transparent hover:border-zinc-300 dark:hover:border-[#292e42] transition-colors"
-                            title="Chỉnh sửa bình luận"
+                            title={t('comments.edit_title')}
                           >
                             <Edit2 className="w-3.5 h-3.5" />
                           </button>
@@ -525,7 +525,7 @@ export default function CommentSection({ slug }) {
                         <button
                           onClick={() => handleDeleteComment(comment.id)}
                           className="p-1.5 text-zinc-500 dark:text-[#828bb8] hover:text-rose-600 dark:hover:text-[#f7768e] rounded-sm hover:bg-rose-50 dark:hover:bg-[#f7768e]/10 border border-transparent hover:border-rose-300 dark:hover:border-[#f7768e]/40 transition-colors"
-                          title="Xóa bình luận"
+                          title={t('comments.delete_title')}
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -548,13 +548,13 @@ export default function CommentSection({ slug }) {
                             onClick={() => { setEditingId(null); setEditContent(''); }}
                             className="px-2.5 py-1 rounded-sm text-xs font-medium border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-600 dark:text-[#828bb8] hover:text-zinc-900 dark:hover:text-[#c0caf5]"
                           >
-                            Hủy
+                            {t('comments.cancel')}
                           </button>
                           <button
                             onClick={() => handleEditSubmit(comment.id)}
                             className="px-3 py-1 rounded-sm text-xs font-bold bg-blue-600 dark:bg-[#7aa2f7] text-white dark:text-[#1a1b26] hover:opacity-90"
                           >
-                            Lưu
+                            {t('comments.save')}
                           </button>
                         </div>
                       </div>
@@ -570,7 +570,7 @@ export default function CommentSection({ slug }) {
                       <button
                         onClick={() => {
                           if (!user) {
-                            alert('Vui lòng đăng nhập để trả lời bình luận.');
+                            alert(t('comments.login_to_reply'));
                             return;
                           }
                           if (isReplyingThis) {
@@ -583,7 +583,7 @@ export default function CommentSection({ slug }) {
                         className="inline-flex items-center gap-1 text-zinc-600 dark:text-[#828bb8] hover:text-blue-600 dark:hover:text-[#7aa2f7] transition-colors"
                       >
                         <Reply className="w-3.5 h-3.5" />
-                        <span>{isReplyingThis ? 'Hủy trả lời' : 'Trả lời'}</span>
+                        <span>{isReplyingThis ? t('comments.cancel_reply') : t('comments.reply')}</span>
                       </button>
                     </div>
                   </div>
@@ -595,20 +595,20 @@ export default function CommentSection({ slug }) {
                     <div className="flex items-center justify-between text-xs text-blue-600 dark:text-[#7aa2f7]">
                       <span className="flex items-center gap-1 font-bold">
                         <CornerDownRight className="w-3.5 h-3.5" />
-                        Đang trả lời @{replyingTo.username}
+                        {t('comments.replying_to')} @{replyingTo.username}
                       </span>
                       <button
                         onClick={() => setReplyingTo(null)}
                         className="text-zinc-500 dark:text-[#828bb8] hover:text-zinc-900 dark:hover:text-[#c0caf5] text-[11px]"
                       >
-                        Đóng
+                        {t('comments.close')}
                       </button>
                     </div>
                     <textarea
                       rows={2}
                       value={replyContent}
                       onChange={(e) => setReplyContent(e.target.value)}
-                      placeholder={`Viết câu trả lời...`}
+                      placeholder={t('comments.reply_placeholder')}
                       className="w-full text-xs p-2.5 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] placeholder-zinc-500 dark:placeholder-[#828bb8] outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7] font-mono"
                     />
                     <div className="flex justify-end gap-2">
@@ -616,7 +616,7 @@ export default function CommentSection({ slug }) {
                         onClick={() => setReplyingTo(null)}
                         className="px-2.5 py-1 text-xs rounded-sm border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-600 dark:text-[#828bb8] hover:text-zinc-900 dark:hover:text-[#c0caf5]"
                       >
-                        Hủy
+                        {t('comments.cancel')}
                       </button>
                       <button
                         onClick={() => handleReplySubmit(comment.id)}
@@ -624,7 +624,7 @@ export default function CommentSection({ slug }) {
                         className="inline-flex items-center gap-1 px-3 py-1 text-xs font-bold rounded-sm bg-blue-600 hover:bg-blue-700 text-white dark:bg-[#7aa2f7] dark:text-[#1a1b26] dark:hover:opacity-90 disabled:opacity-50 transition-colors"
                       >
                         <Send className="w-3 h-3" />
-                        <span>{isReplyingSubmitting ? 'Đang gửi...' : 'Trả lời'}</span>
+                        <span>{isReplyingSubmitting ? t('comments.submitting') : t('comments.reply')}</span>
                       </button>
                     </div>
                   </div>
@@ -648,7 +648,7 @@ export default function CommentSection({ slug }) {
                                 {reply.author?.username?.charAt(0) || 'U'}
                               </div>
                               <span className="font-bold text-xs text-zinc-900 dark:text-[#c0caf5]">
-                                {reply.author?.username || 'Thành viên'}
+                                {reply.author?.username || t('comments.member')}
                               </span>
                               {reply.author?.role === 'admin' && (
                                 <span className="px-1 py-0.1 rounded-sm text-[9px] font-bold bg-emerald-100 text-emerald-700 border border-emerald-300 dark:bg-[#9ece6a]/15 dark:text-[#9ece6a] dark:border-[#9ece6a]/40">
@@ -669,7 +669,7 @@ export default function CommentSection({ slug }) {
                                       setEditContent(reply.content);
                                     }}
                                     className="p-1 text-zinc-500 dark:text-[#828bb8] hover:text-blue-600 dark:hover:text-[#7aa2f7] rounded-sm"
-                                    title="Sửa"
+                                    title={t('comments.edit_short')}
                                   >
                                     <Edit2 className="w-3 h-3" />
                                   </button>
@@ -677,7 +677,7 @@ export default function CommentSection({ slug }) {
                                 <button
                                   onClick={() => handleDeleteComment(reply.id, true, comment.id)}
                                   className="p-1 text-zinc-500 dark:text-[#828bb8] hover:text-rose-600 dark:hover:text-[#f7768e] rounded-sm"
-                                  title="Xóa"
+                                  title={t('comments.delete_short')}
                                 >
                                   <Trash2 className="w-3 h-3" />
                                 </button>
@@ -699,13 +699,13 @@ export default function CommentSection({ slug }) {
                                     onClick={() => { setEditingId(null); setEditContent(''); }}
                                     className="px-2 py-0.5 text-xs rounded-sm border border-zinc-300 dark:border-[#292e42] text-zinc-600 dark:text-[#828bb8]"
                                   >
-                                    Hủy
+                                    {t('comments.cancel')}
                                   </button>
                                   <button
                                     onClick={() => handleEditSubmit(reply.id, true, comment.id)}
                                     className="px-2.5 py-0.5 text-xs font-bold bg-blue-600 dark:bg-[#7aa2f7] text-white dark:text-[#1a1b26] rounded-sm"
                                   >
-                                    Lưu
+                                    {t('comments.save')}
                                   </button>
                                 </div>
                               </div>

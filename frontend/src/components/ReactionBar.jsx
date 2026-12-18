@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import api from '../services/api';
+import { useApp } from '../contexts/AppContext';
 
 const reactionConfig = [
   {
     type: 'fire',
-    label: 'Tuyệt vời',
+    labelKey: 'reactions.fire',
     icon: (
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Lửa" className="w-6 h-6 block">
         <path d="M24 4C25 11 33.5 15 35.5 24.5C37.5 34 31.5 43 24 43C16.5 43 10.5 35.5 12.5 26C13.5 21.5 16.5 19 17.5 14.5C19.8 17.5 20.8 19.5 22 21C24.2 17 24.5 11 24 4Z" fill="#FF6A2B" stroke="#2B2A4C" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
@@ -14,7 +15,7 @@ const reactionConfig = [
   },
   {
     type: 'heart',
-    label: 'Yêu thích',
+    labelKey: 'reactions.heart',
     icon: (
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Tim" className="w-6 h-6 block">
         <path d="M24 41C10.5 31.5 5.5 24.5 5.5 17.5C5.5 11.5 9.8 7.5 15.2 7.5C19.2 7.5 22.2 9.6 24 13C25.8 9.6 28.8 7.5 32.8 7.5C38.2 7.5 42.5 11.5 42.5 17.5C42.5 24.5 37.5 31.5 24 41Z" fill="#F0386B" stroke="#2B2A4C" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
@@ -23,7 +24,7 @@ const reactionConfig = [
   },
   {
     type: 'idea',
-    label: 'Bổ ích',
+    labelKey: 'reactions.idea',
     icon: (
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Ý tưởng" className="w-6 h-6 block">
         <path d="M24 5C16 5 9.8 11.2 9.8 19C9.8 23.8 12.2 27.2 15.2 30C17 31.7 17.7 33.2 17.7 35.5H30.3C30.3 33.2 31 31.7 32.8 30C35.8 27.2 38.2 23.8 38.2 19C38.2 11.2 32 5 24 5Z" fill="#FFD23F" stroke="#2B2A4C" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
@@ -36,7 +37,7 @@ const reactionConfig = [
   },
   {
     type: 'rocket',
-    label: 'Truyền cảm hứng',
+    labelKey: 'reactions.rocket',
     icon: (
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Tên lửa" className="w-6 h-6 block">
         <path d="M20.5 34C21 38.5 22.3 41 24 45C25.7 41 27 38.5 27.5 34Z" fill="#FF6A2B" stroke="#2B2A4C" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
@@ -51,6 +52,7 @@ const reactionConfig = [
 ];
 
 export default function ReactionBar({ slug, initialReactions }) {
+  const { t } = useApp();
   const [reactions, setReactions] = useState(initialReactions || { fire: 0, heart: 0, idea: 0, rocket: 0 });
   const [activeReaction, setActiveReaction] = useState(() => {
     // Lưu reaction hiện tại của độc giả cho bài viết này (giống Facebook: chỉ chọn 1 biểu cảm tại 1 thời điểm)
@@ -107,7 +109,7 @@ export default function ReactionBar({ slug, initialReactions }) {
 
   return (
     <div className="flex items-center gap-2 sm:gap-2.5 py-3 flex-wrap font-mono">
-      {reactionConfig.map(({ type, icon, label }) => {
+      {reactionConfig.map(({ type, icon, labelKey }) => {
         const count = reactions[type] || 0;
         const isSelected = activeReaction === type;
 
@@ -120,7 +122,7 @@ export default function ReactionBar({ slug, initialReactions }) {
                 ? 'bg-blue-50 dark:bg-[#7aa2f7]/15 border-blue-600 dark:border-[#7aa2f7] text-blue-700 dark:text-[#7aa2f7]'
                 : 'bg-white dark:bg-[#24283b] border-zinc-300 dark:border-[#292e42] text-zinc-800 dark:text-[#c0caf5] hover:border-blue-600 dark:hover:border-[#7aa2f7] hover:bg-zinc-50 dark:hover:bg-[#1e202f]'
             }`}
-            title={label}
+            title={t(labelKey)}
           >
             <span className="text-base shrink-0">{icon}</span>
             <span

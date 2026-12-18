@@ -163,7 +163,7 @@ export default function BlogDetail() {
 
   const toggleLike = async () => {
     if (!user) {
-      alert('Vui lòng đăng nhập để thích bài viết và lưu vào Thư viện của bạn.');
+      alert(t('blog.login_to_like'));
       return;
     }
     try {
@@ -181,7 +181,7 @@ export default function BlogDetail() {
 
   const toggleBookmark = async () => {
     if (!user) {
-      alert('Vui lòng đăng nhập để lưu bài viết vào Thư viện của bạn.');
+      alert(t('blog.login_to_bookmark'));
       return;
     }
     try {
@@ -225,15 +225,15 @@ export default function BlogDetail() {
   const sizeClass = fontSize === 'sm' ? 'text-sm leading-relaxed' : fontSize === 'lg' ? 'text-lg leading-relaxed' : fontSize === 'xl' ? 'text-xl leading-loose' : 'text-base leading-relaxed';
 
   const fontFamilyOptions = [
-    { id: 'sans', label: 'Sans', title: 'Font Không chân (Sans-serif - Hiện đại)' },
-    { id: 'serif', label: 'Serif', title: 'Font Có chân (Serif - Sách báo / Tạp chí)' },
-    { id: 'mono', label: 'Mono', title: 'Font Đơn cách (Monospace - Lập trình)' }
+    { id: 'sans', label: 'Sans', title: t('blog.font_sans_title') },
+    { id: 'serif', label: 'Serif', title: t('blog.font_serif_title') },
+    { id: 'mono', label: 'Mono', title: t('blog.font_mono_title') }
   ];
 
   const fontSizeOptions = [
-    { id: 'base', label: 'A', sizeCls: 'text-xs', title: 'Cỡ chữ tiêu chuẩn (16px)' },
-    { id: 'lg', label: 'A+', sizeCls: 'text-sm font-semibold', title: 'Cỡ chữ lớn (18px)' },
-    { id: 'xl', label: 'A++', sizeCls: 'text-base font-bold', title: 'Cỡ chữ cực lớn (20px)' }
+    { id: 'base', label: 'A', sizeCls: 'text-xs', title: t('blog.font_size_base') },
+    { id: 'lg', label: 'A+', sizeCls: 'text-sm font-semibold', title: t('blog.font_size_lg') },
+    { id: 'xl', label: 'A++', sizeCls: 'text-base font-bold', title: t('blog.font_size_xl') }
   ];
 
   return (
@@ -242,13 +242,13 @@ export default function BlogDetail() {
         <div className="p-3.5 bg-amber-50 dark:bg-[#24283b] border border-amber-400 dark:border-[#e0af68]/60 rounded flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-amber-800 dark:text-[#e0af68]">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-amber-500 dark:bg-[#e0af68] animate-pulse shrink-0" />
-            <span>Chế độ Xem Trước Bản Nháp (Draft Preview Mode) - Bài viết chưa được công khai.</span>
+            <span>{t('blog.draft_preview_banner')}</span>
           </div>
           <Link
             to="/admin"
             className="px-3 py-1 bg-amber-200 dark:bg-[#1a1b26] border border-amber-400 dark:border-[#e0af68]/60 text-amber-900 dark:text-[#e0af68] rounded-sm hover:opacity-80 transition-opacity"
           >
-            Quay lại Admin
+            {t('blog.back_to_admin')}
           </Link>
         </div>
       )}
@@ -261,7 +261,7 @@ export default function BlogDetail() {
         >
           <ArrowLeft className="w-4 h-4 text-blue-600 dark:text-[#7aa2f7]" />
           <span className="text-emerald-700 dark:text-[#9ece6a] hidden sm:inline">~/posts/</span>
-          <span>Danh sách bài viết</span>
+          <span>{t('blog.post_list')}</span>
         </Link>
 
         {/* Reader Mode & Font Adjustment */}
@@ -274,10 +274,10 @@ export default function BlogDetail() {
                 ? 'bg-blue-600 dark:bg-[#7aa2f7] border-blue-600 dark:border-[#7aa2f7] text-white dark:text-[#1a1b26]'
                 : 'bg-zinc-50 dark:bg-[#1a1b26] border-zinc-300 dark:border-[#292e42] text-zinc-700 dark:text-[#c0caf5] hover:border-blue-600 dark:hover:border-[#7aa2f7]'
             }`}
-            title="Đóng / mở thanh mục lục bên phải để tập trung đọc"
+            title={t('blog.focus_mode_title')}
           >
             {isReaderMode ? <SidebarOpen className="w-3.5 h-3.5" /> : <SidebarClose className="w-3.5 h-3.5" />}
-            <span className="hidden sm:inline">Chế độ đọc tập trung</span>
+            <span className="hidden sm:inline">{t('blog.reader_mode')}</span>
           </button>
 
           {/* Font Family Switcher */}
@@ -325,7 +325,7 @@ export default function BlogDetail() {
                 ? 'bg-rose-50 dark:bg-[#1e202f] border-rose-400 dark:border-[#f7768e] text-rose-600 dark:text-[#f7768e]'
                 : 'bg-zinc-50 dark:bg-[#1a1b26] border-zinc-300 dark:border-[#292e42] text-zinc-600 dark:text-[#828bb8] hover:border-rose-400 dark:hover:border-[#f7768e]'
             }`}
-            title="Thích bài viết (Lưu vào Thư viện cá nhân)"
+            title={t('blog.like_title')}
           >
             <Heart className={`w-4 h-4 ${isLiked ? 'fill-rose-500 text-rose-500 dark:fill-[#f7768e] dark:text-[#f7768e]' : ''}`} />
           </button>
@@ -338,7 +338,7 @@ export default function BlogDetail() {
                 ? 'bg-blue-600 dark:bg-[#7aa2f7] text-white dark:text-[#1a1b26] border-blue-600 dark:border-[#7aa2f7]'
                 : 'bg-zinc-50 dark:bg-[#1a1b26] border-zinc-300 dark:border-[#292e42] text-zinc-600 dark:text-[#828bb8] hover:border-blue-600 dark:hover:border-[#7aa2f7]'
             }`}
-            title="Lưu vào thư viện cá nhân"
+            title={t('blog.bookmark_title')}
           >
             {isBookmarked ? <BookmarkCheck className="w-4 h-4" /> : <Bookmark className="w-4 h-4" />}
           </button>
@@ -379,7 +379,7 @@ export default function BlogDetail() {
             </span>
             <div>
               <p className="text-xs font-semibold text-blue-700 dark:text-[#7aa2f7]">
-                Bước {post.order_index || 1}{post.series.total_items ? `/${post.series.total_items}` : (post.series.total_posts ? `/${post.series.total_posts}` : '')} trong lộ trình:
+                {t('blog.series_step')} {post.order_index || 1}{post.series.total_items ? `/${post.series.total_items}` : (post.series.total_posts ? `/${post.series.total_posts}` : '')} {t('blog.in_roadmap')}:
               </p>
               <Link
                 to={`/series/${post.series.slug}`}
@@ -394,7 +394,7 @@ export default function BlogDetail() {
             to={`/series/${post.series.slug}`}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-zinc-50 dark:bg-[#1a1b26] border border-zinc-300 dark:border-[#292e42] hover:border-blue-600 dark:hover:border-[#7aa2f7] text-xs font-bold text-blue-600 dark:text-[#7aa2f7] shrink-0 transition-colors"
           >
-            <span>Xem toàn bộ lộ trình</span>
+            <span>{t('blog.view_full_roadmap')}</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
@@ -426,10 +426,10 @@ export default function BlogDetail() {
               </span>
               <span className="flex items-center gap-1">
                 <Eye className="w-3.5 h-3.5 text-amber-700 dark:text-[#e0af68]" />
-                {post.views} lượt xem
+                {post.views} {t('blog.views')}
               </span>
               <span className="text-purple-700 dark:text-[#bb9af7]">
-                Tác giả: {post.author?.display_name || (post.author?.username ? `@${post.author.username}` : '@tumivn')}
+                {t('blog.author_label')}: {post.author?.display_name || (post.author?.username ? `@${post.author.username}` : '@tumivn')}
               </span>
             </div>
 
@@ -465,14 +465,14 @@ export default function BlogDetail() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded bg-white dark:bg-[#24283b] border border-zinc-300 dark:border-[#292e42]">
               <div>
                 <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-600 dark:text-[#828bb8] mb-2">
-                  Cảm xúc của bạn về bài viết này:
+                  {t('blog.your_reaction')}
                 </h4>
                 <ReactionBar slug={post.slug} initialReactions={post.reactions} />
               </div>
 
               <div>
                 <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-600 dark:text-[#828bb8] mb-2">
-                  Chia sẻ bài viết:
+                  {t('blog.share_post')}
                 </h4>
                 <ShareButtons title={post.title} />
               </div>
@@ -488,7 +488,7 @@ export default function BlogDetail() {
                   className="p-4 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#24283b] hover:border-blue-600 dark:hover:border-[#7aa2f7] transition-colors text-left"
                 >
                   <span className="text-xs text-zinc-600 dark:text-[#828bb8] flex items-center gap-1 mb-1">
-                    <ArrowLeft className="w-3.5 h-3.5 text-blue-600 dark:text-[#7aa2f7]" /> Bài trước
+                    <ArrowLeft className="w-3.5 h-3.5 text-blue-600 dark:text-[#7aa2f7]" /> {t('blog.prev_post')}
                   </span>
                   <span className="font-bold text-sm text-zinc-900 dark:text-[#c0caf5] line-clamp-1">
                     {post.navigation.prev.title}
@@ -502,7 +502,7 @@ export default function BlogDetail() {
                   className="p-4 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#24283b] hover:border-blue-600 dark:hover:border-[#7aa2f7] transition-colors text-right"
                 >
                   <span className="text-xs text-zinc-600 dark:text-[#828bb8] flex items-center justify-end gap-1 mb-1">
-                    Bài tiếp theo <ArrowRight className="w-3.5 h-3.5 text-blue-600 dark:text-[#7aa2f7]" />
+                    {t('blog.next_post')} <ArrowRight className="w-3.5 h-3.5 text-blue-600 dark:text-[#7aa2f7]" />
                   </span>
                   <span className="font-bold text-sm text-zinc-900 dark:text-[#c0caf5] line-clamp-1">
                     {post.navigation.next.title}
@@ -520,7 +520,7 @@ export default function BlogDetail() {
                   $ ai --recommend-related
                 </div>
                 <h3 className="text-lg sm:text-xl font-bold text-zinc-900 dark:text-[#c0caf5]">
-                  Bài Viết Liên Quan (AI Gợi Ý)
+                  {t('blog.related_posts_ai')}
                 </h3>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -531,7 +531,7 @@ export default function BlogDetail() {
                     className="group p-4 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#24283b] hover:border-blue-600 dark:hover:border-[#7aa2f7] transition-colors"
                   >
                     <span className="text-[11px] font-semibold text-blue-600 dark:text-[#7aa2f7]">
-                      {rel.reading_time} phút đọc
+                      {rel.reading_time} {t('blog.reading_time')}
                     </span>
                     <h4 className="font-bold text-sm text-zinc-900 dark:text-[#c0caf5] group-hover:text-blue-600 dark:group-hover:text-[#7aa2f7] transition-colors line-clamp-2 mt-1">
                       {rel.title}

@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { AlignLeft } from 'lucide-react';
+import { useApp } from '../contexts/AppContext';
 
 export default function TableOfContents({ content }) {
+  const { t } = useApp();
   const [headings, setHeadings] = useState([]);
   const [activeId, setActiveId] = useState('');
 
@@ -48,7 +50,7 @@ export default function TableOfContents({ content }) {
       <div className="flex items-center justify-between gap-2 px-3.5 py-2.5 bg-zinc-100 dark:bg-[#1e202f] border-b border-zinc-300 dark:border-[#292e42] font-bold text-zinc-900 dark:text-[#c0caf5] uppercase tracking-wider">
         <span className="flex items-center gap-2">
           <AlignLeft className="w-3.5 h-3.5 text-blue-600 dark:text-[#7aa2f7] shrink-0" />
-          <span>Trong trang này</span>
+          <span>{t('blog.table_of_contents')}</span>
         </span>
         <span className="text-[10px] font-normal text-zinc-500 dark:text-[#828bb8] normal-case">
           [toc]

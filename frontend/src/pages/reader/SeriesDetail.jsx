@@ -93,7 +93,7 @@ export default function SeriesDetail() {
   const handleShare = () => {
     if (navigator.share) {
       navigator.share({
-        title: series?.title || 'Series Lộ Trình Học',
+        title: series?.title || t('series.default_title'),
         url: window.location.href
       }).catch(() => {});
     } else {
@@ -123,10 +123,10 @@ export default function SeriesDetail() {
         <Layers className="w-10 h-10 mx-auto text-zinc-400 dark:text-[#828bb8] stroke-1" />
         <p className="text-sm font-bold text-zinc-800 dark:text-[#c0caf5]">
           <span className="text-rose-600 dark:text-[#f7768e] mr-1.5">[404]</span>
-          Không tìm thấy chuỗi bài viết này.
+          {t('series.not_found')}
         </p>
         <Link to="/series" className="text-xs font-bold text-blue-600 dark:text-[#7aa2f7] hover:underline inline-block">
-          &larr; Quay lại danh sách Series
+          &larr; {t('series.back_to_list')}
         </Link>
       </div>
     );
@@ -165,16 +165,16 @@ export default function SeriesDetail() {
   };
 
   const levelLabel = {
-    beginner: 'Cơ bản',
-    intermediate: 'Trung cấp',
-    advanced: 'Chuyên sâu'
-  }[series.level || 'beginner'] || 'Cơ bản';
+    beginner: t('series.level_beginner'),
+    intermediate: t('series.level_intermediate'),
+    advanced: t('series.level_advanced')
+  }[series.level || 'beginner'] || t('series.level_beginner');
 
   const statusLabel = {
-    updating: 'Đang cập nhật',
-    completed: 'Hoàn thành',
-    upcoming: 'Sắp ra mắt'
-  }[series.status || 'updating'] || 'Đang cập nhật';
+    updating: t('series.status_updating'),
+    completed: t('series.status_completed'),
+    upcoming: t('series.status_upcoming')
+  }[series.status || 'updating'] || t('series.status_updating');
 
   return (
     <div className="py-10 space-y-8 animate-fade-in font-mono">
@@ -223,10 +223,10 @@ export default function SeriesDetail() {
 
               <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[#c0caf5] text-[11px] gap-2 flex-wrap">
                 <span className="px-2.5 py-1 rounded-sm bg-[#1a1b26]/90 border border-[#292e42]">
-                  {series.total_posts || 0} bài • {series.total_videos || 0} video
+                  {series.total_posts || 0} {t('series.posts_short')} • {series.total_videos || 0} {t('series.videos_short')}
                 </span>
                 <span className="px-2.5 py-1 rounded-sm bg-[#1a1b26]/90 border border-[#292e42]">
-                  ~{series.total_duration_minutes || 0} phút học
+                  ~{series.total_duration_minutes || 0} {t('series.minutes_study')}
                 </span>
               </div>
             </div>
@@ -237,10 +237,10 @@ export default function SeriesDetail() {
               <div className="flex items-center justify-between gap-2 flex-wrap text-xs">
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="px-2 py-0.5 rounded-sm bg-blue-50 dark:bg-[#7aa2f7]/15 text-blue-700 dark:text-[#7aa2f7] font-bold border border-blue-300 dark:border-[#7aa2f7]/40">
-                    [Lộ trình học tổng hợp]
+                    [{t('series.roadmap_badge')}]
                   </span>
                   <span className="px-2 py-0.5 rounded-sm bg-zinc-100 dark:bg-[#1a1b26] text-zinc-700 dark:text-[#e0af68] font-medium border border-zinc-300 dark:border-[#292e42]">
-                    [Cấp độ: {levelLabel}]
+                    [{t('series.level_label')}: {levelLabel}]
                   </span>
                 </div>
 
@@ -297,7 +297,7 @@ export default function SeriesDetail() {
               {/* Terminal Progress bar */}
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between text-xs font-semibold text-zinc-600 dark:text-[#828bb8]">
-                  <span>Tiến độ học tập: {completedCount}/{totalCount} mục</span>
+                  <span>{t('series.progress')}: {completedCount}/{totalCount} {t('series.items_unit')}</span>
                   <span className="text-blue-600 dark:text-[#7aa2f7] font-bold">[{progressPercent}%]</span>
                 </div>
                 <div className="w-full h-2.5 rounded-sm bg-zinc-100 dark:bg-[#1a1b26] border border-zinc-300 dark:border-[#292e42] overflow-hidden p-0.5">
@@ -317,8 +317,8 @@ export default function SeriesDetail() {
                     <PlayCircle className="w-4 h-4" />
                     <span>
                       {completedCount > 0
-                        ? `Tiếp tục học: Bước ${nextIncompleteItem.position}`
-                        : 'Bắt đầu học ngay'}
+                        ? `${t('series.continue_learning')}: ${t('series.step')} ${nextIncompleteItem.position}`
+                        : t('series.start_learning')}
                     </span>
                   </Link>
                 )}
@@ -329,7 +329,7 @@ export default function SeriesDetail() {
                   className="px-4 py-2.5 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] hover:border-blue-600 dark:hover:border-[#7aa2f7] text-zinc-700 dark:text-[#c0caf5] font-semibold text-xs transition-colors inline-flex items-center gap-2"
                 >
                   <Share2 className="w-3.5 h-3.5" />
-                  <span>{copied ? 'Đã sao chép link!' : 'Chia sẻ lộ trình'}</span>
+                  <span>{copied ? t('series.link_copied') : t('series.share_roadmap')}</span>
                 </button>
               </div>
             </div>
@@ -347,7 +347,7 @@ export default function SeriesDetail() {
               <span>$ cat ./roadmap.timeline</span>
             </h2>
             <span className="text-[11px] text-zinc-500 dark:text-[#828bb8] font-medium">
-              Bấm vào số bước để đánh dấu đã hoàn thành
+              {t('series.click_step_hint')}
             </span>
           </div>
 
@@ -366,7 +366,7 @@ export default function SeriesDetail() {
                   : null;
               const displayTitle = sibling ? sibling.title : item.title;
               const displayDuration = sibling?.reading_time
-                ? `${sibling.reading_time} phút đọc`
+                ? `${sibling.reading_time} ${t('blog.reading_time')}`
                 : item.duration;
               const linkUrl = sibling ? `/blog/${sibling.slug}` : getStepLink(item);
 
@@ -382,7 +382,7 @@ export default function SeriesDetail() {
                           ? 'bg-emerald-600 dark:bg-[#9ece6a] text-white dark:text-[#1a1b26] border-emerald-600 dark:border-[#9ece6a]'
                           : 'bg-white dark:bg-[#1a1b26] text-blue-600 dark:text-[#7aa2f7] border-blue-600 dark:border-[#7aa2f7] hover:bg-blue-50 dark:hover:bg-[#24283b]'
                       }`}
-                      title={isCompleted ? 'Đánh dấu chưa học' : 'Đánh dấu đã hoàn thành'}
+                      title={isCompleted ? t('series.mark_incomplete') : t('series.mark_complete')}
                     >
                       {isCompleted ? <Check className="w-4 h-4 stroke-[3]" /> : idx + 1}
                     </button>
@@ -410,7 +410,7 @@ export default function SeriesDetail() {
                               : 'bg-rose-50 dark:bg-[#f7768e]/15 text-rose-700 dark:text-[#f7768e] border-rose-300 dark:border-[#f7768e]/40'
                           }`}>
                             {isPost ? <FileText className="w-3 h-3" /> : <VideoIcon className="w-3 h-3" />}
-                            <span>[Bước {idx + 1} • {isPost ? 'Bài viết' : 'Video thực hành'}]</span>
+                            <span>[{t('series.step')} {idx + 1} • {isPost ? t('series.item_post') : t('series.item_video')}]</span>
                           </span>
 
                           {item.section_title && (
@@ -428,7 +428,7 @@ export default function SeriesDetail() {
                         {isCompleted && (
                           <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 dark:text-[#9ece6a]">
                             <CheckCircle2 className="w-3.5 h-3.5" />
-                            <span>[Đã học]</span>
+                            <span>[{t('series.completed_badge')}]</span>
                           </span>
                         )}
                       </div>
@@ -444,7 +444,7 @@ export default function SeriesDetail() {
                       )}
 
                       <div className="pt-3 mt-3 flex items-center justify-between text-xs font-bold text-blue-600 dark:text-[#7aa2f7]">
-                        <span>$ {isPost ? 'Đọc bài viết' : 'Xem video'}</span>
+                        <span>$ {isPost ? t('series.read_post') : t('series.watch_video')}</span>
                         <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                       </div>
                     </Link>
@@ -454,10 +454,10 @@ export default function SeriesDetail() {
                       <div className="flex items-center justify-between text-xs pb-2 border-b border-dashed border-zinc-300 dark:border-[#292e42] gap-2 flex-wrap">
                         <div className="flex items-center gap-2 font-semibold text-zinc-700 dark:text-[#c0caf5]">
                           <Lock className="w-3.5 h-3.5 text-amber-600 dark:text-[#e0af68]" />
-                          <span>Bước {idx + 1}: {item.section_title || 'Kế hoạch học tập'}</span>
+                          <span>{t('series.step')} {idx + 1}: {item.section_title || t('series.study_plan')}</span>
                         </div>
                         <span className="px-2 py-0.5 rounded-sm bg-amber-50 dark:bg-[#e0af68]/15 text-amber-700 dark:text-[#e0af68] border border-amber-300 dark:border-[#e0af68]/40 text-[11px] font-bold">
-                          [Sắp ra mắt]
+                          [{t('series.status_upcoming')}]
                         </span>
                       </div>
 
@@ -473,7 +473,7 @@ export default function SeriesDetail() {
 
                       <div className="pt-3 mt-3 flex items-center gap-1.5 text-xs text-zinc-500 dark:text-[#828bb8]">
                         <Clock className="w-3.5 h-3.5" />
-                        <span>Dự kiến: {item.duration || '5 phút'}</span>
+                        <span>{t('series.estimated')}: {item.duration || t('series.default_duration')}</span>
                       </div>
                     </div>
                   )}
@@ -488,26 +488,26 @@ export default function SeriesDetail() {
           <div className="rounded overflow-hidden bg-white dark:bg-[#24283b] border border-zinc-300 dark:border-[#292e42]">
             <div className="px-4 py-2 bg-zinc-100 dark:bg-[#1e202f] border-b border-zinc-300 dark:border-[#292e42]">
               <h3 className="text-xs font-bold text-zinc-900 dark:text-[#c0caf5] uppercase tracking-wider">
-                Thông tin lộ trình
+                {t('series.roadmap_info')}
               </h3>
             </div>
 
             <div className="p-5 space-y-2.5 text-xs">
               <div className="flex items-center justify-between py-2 border-b border-dashed border-zinc-200 dark:border-[#292e42]">
-                <span className="text-zinc-500 dark:text-[#828bb8]">Tổng số bước</span>
-                <span className="font-bold text-zinc-900 dark:text-[#c0caf5]">{totalCount} mục</span>
+                <span className="text-zinc-500 dark:text-[#828bb8]">{t('series.total_steps')}</span>
+                <span className="font-bold text-zinc-900 dark:text-[#c0caf5]">{totalCount} {t('series.items_unit')}</span>
               </div>
               <div className="flex items-center justify-between py-2 border-b border-dashed border-zinc-200 dark:border-[#292e42]">
-                <span className="text-zinc-500 dark:text-[#828bb8]">Bài viết hướng dẫn</span>
-                <span className="font-bold text-blue-600 dark:text-[#7aa2f7]">{series.total_posts || 0} bài</span>
+                <span className="text-zinc-500 dark:text-[#828bb8]">{t('series.guide_posts')}</span>
+                <span className="font-bold text-blue-600 dark:text-[#7aa2f7]">{series.total_posts || 0} {t('series.posts_short')}</span>
               </div>
               <div className="flex items-center justify-between py-2 border-b border-dashed border-zinc-200 dark:border-[#292e42]">
-                <span className="text-zinc-500 dark:text-[#828bb8]">Video thực hành</span>
+                <span className="text-zinc-500 dark:text-[#828bb8]">{t('series.practice_videos')}</span>
                 <span className="font-bold text-rose-600 dark:text-[#f7768e]">{series.total_videos || 0} video</span>
               </div>
               <div className="flex items-center justify-between py-2">
-                <span className="text-zinc-500 dark:text-[#828bb8]">Mục chuẩn bị</span>
-                <span className="font-bold text-amber-700 dark:text-[#e0af68]">{series.total_placeholders || 0} mục</span>
+                <span className="text-zinc-500 dark:text-[#828bb8]">{t('series.upcoming_items')}</span>
+                <span className="font-bold text-amber-700 dark:text-[#e0af68]">{series.total_placeholders || 0} {t('series.items_unit')}</span>
               </div>
             </div>
           </div>
@@ -515,7 +515,7 @@ export default function SeriesDetail() {
           <div className="rounded overflow-hidden bg-white dark:bg-[#24283b] border border-zinc-300 dark:border-[#292e42]">
             <div className="px-4 py-2 bg-zinc-100 dark:bg-[#1e202f] border-b border-zinc-300 dark:border-[#292e42]">
               <h3 className="text-xs font-bold text-zinc-900 dark:text-[#c0caf5] uppercase tracking-wider">
-                Tác giả biên soạn
+                {t('series.author_title')}
               </h3>
             </div>
 
@@ -524,7 +524,7 @@ export default function SeriesDetail() {
                 {profile?.avatar_url ? (
                   <img
                     src={profile.avatar_url}
-                    alt={profile.full_name || 'Tác giả'}
+                    alt={profile.full_name || t('series.author_fallback')}
                     className="w-12 h-12 rounded object-cover border border-zinc-300 dark:border-[#292e42] shrink-0"
                   />
                 ) : (
