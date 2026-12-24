@@ -163,10 +163,10 @@ export default function AlbumsTab({ albums = [], onAlbumsUpdated }) {
       const uploadedUrl = data?.file?.watermarked_url || data?.file?.url || data?.url;
       if (uploadedUrl) {
         setAlbumForm((prev) => ({ ...prev, cover_image: uploadedUrl }));
-        if (showToast) showToast('Tải ảnh bìa thành công!');
+        if (showToast) showToast(currentLang === 'en' ? 'Cover image uploaded successfully!' : 'Tải ảnh bìa thành công!');
       }
     } catch (err) {
-      alert(err.message || 'Lỗi tải ảnh bìa');
+      alert(err.message || (currentLang === 'en' ? 'Error uploading cover image' : 'Lỗi tải ảnh bìa'));
     } finally {
       setIsUploadingCover(false);
     }
@@ -176,7 +176,7 @@ export default function AlbumsTab({ albums = [], onAlbumsUpdated }) {
   const handleSaveAlbum = async (e) => {
     e.preventDefault();
     if (!albumForm.title.trim()) {
-      alert('Vui lòng nhập tiêu đề album!');
+      alert(currentLang === 'en' ? 'Please enter an album title!' : 'Vui lòng nhập tiêu đề album!');
       return;
     }
 
@@ -184,18 +184,18 @@ export default function AlbumsTab({ albums = [], onAlbumsUpdated }) {
     try {
       if (selectedAlbumId) {
         await mediaApi.updateAlbum(selectedAlbumId, albumForm);
-        if (showToast) showToast('Cập nhật album thành công!');
+        if (showToast) showToast(currentLang === 'en' ? 'Album updated successfully!' : 'Cập nhật album thành công!');
       } else {
         const res = await mediaApi.createAlbum(albumForm);
         const data = res?.data || res;
         setSelectedAlbumId(data.id);
         setSelectedAlbumDetail(data);
-        if (showToast) showToast('Tạo album thành công! Bây giờ bạn có thể thêm ảnh.');
+        if (showToast) showToast(currentLang === 'en' ? 'Album created! You can now add photos.' : 'Tạo album thành công! Bây giờ bạn có thể thêm ảnh.');
       }
       if (onAlbumsUpdated) onAlbumsUpdated();
     } catch (err) {
       console.error(err);
-      alert(err.message || 'Lỗi lưu album');
+      alert(err.message || (currentLang === 'en' ? 'Error saving album' : 'Lỗi lưu album'));
     } finally {
       setIsSaving(false);
     }
@@ -204,7 +204,9 @@ export default function AlbumsTab({ albums = [], onAlbumsUpdated }) {
   // Delete Entire Album
   const handleDeleteAlbum = async (id, title, e) => {
     if (e) e.stopPropagation();
-    if (!window.confirm(`Bạn có chắc chắn muốn xóa album "${title}" và toàn bộ ảnh bên trong?`)) {
+    if (!window.confirm(currentLang === 'en'
+      ? `Are you sure you want to delete album "${title}" and all photos inside?`
+      : `Bạn có chắc chắn muốn xóa album "${title}" và toàn bộ ảnh bên trong?`)) {
       return;
     }
 
@@ -212,9 +214,9 @@ export default function AlbumsTab({ albums = [], onAlbumsUpdated }) {
       await mediaApi.deleteAlbum(id);
       if (selectedAlbumId === id) handleCloseModal();
       if (onAlbumsUpdated) onAlbumsUpdated();
-      if (showToast) showToast('Đã xóa album!');
+      if (showToast) showToast(currentLang === 'en' ? 'Album deleted!' : 'Đã xóa album!');
     } catch (err) {
-      alert('Lỗi xóa album');
+      alert(currentLang === 'en' ? 'Error deleting album' : 'Lỗi xóa album');
     }
   };
 
@@ -247,7 +249,7 @@ export default function AlbumsTab({ albums = [], onAlbumsUpdated }) {
   // Upload queued photos to current album
   const handleStartUploadPhotos = async () => {
     if (!selectedAlbumId) {
-      alert('Vui lòng lưu Album trước khi tải ảnh vào!');
+      alert(currentLang === 'en' ? 'Please save the Album before uploading photos!' : 'Vui lòng lưu Album trước khi tải ảnh vào!');
       return;
     }
     if (!uploadQueue.length) return;
@@ -280,12 +282,14 @@ export default function AlbumsTab({ albums = [], onAlbumsUpdated }) {
     const data = res?.data || res;
     setSelectedAlbumDetail(data);
     if (onAlbumsUpdated) onAlbumsUpdated();
-    if (showToast) showToast(`Đã tải lên thành công ${successCount} bức ảnh!`);
+    if (showToast) showToast(currentLang === 'en'
+      ? `Successfully uploaded ${successCount} photo(s)!`
+      : `Đã tải lên thành công ${successCount} bức ảnh!`);
   };
 
   // Delete a photo from album
   const handleDeletePhoto = async (photoId) => {
-    if (!window.confirm('Xóa ảnh này khỏi album?')) return;
+    if (!window.confirm(currentLang === 'en' ? 'Delete this photo from album?' : 'Xóa ảnh này khỏi album?')) return;
     try {
       await mediaApi.deletePhoto(photoId);
       setSelectedAlbumDetail((prev) => ({
@@ -293,9 +297,9 @@ export default function AlbumsTab({ albums = [], onAlbumsUpdated }) {
         photos: (prev.photos || []).filter((p) => p.id !== photoId)
       }));
       if (onAlbumsUpdated) onAlbumsUpdated();
-      if (showToast) showToast('Đã xóa ảnh!');
+      if (showToast) showToast(currentLang === 'en' ? 'Photo deleted!' : 'Đã xóa ảnh!');
     } catch (err) {
-      alert('Lỗi xóa ảnh');
+      alert(currentLang === 'en' ? 'Error deleting photo' : 'Lỗi xóa ảnh');
     }
   };
 
@@ -306,7 +310,7 @@ export default function AlbumsTab({ albums = [], onAlbumsUpdated }) {
         <div className="flex items-center gap-2">
           <Camera className="w-4 h-4 text-blue-600 dark:text-[#7aa2f7]" />
           <h2 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-[#c0caf5] flex items-center gap-2">
-            <span>Quản Lý Album Nhiếp Ảnh</span>
+            <span>{currentLang === 'en' ? 'Photography Albums' : 'Quản Lý Album Nhiếp Ảnh'}</span>
             <span className="text-xs px-2 py-0.5 rounded-sm border border-zinc-300 dark:border-[#292e42] bg-zinc-100 dark:bg-[#1e202f] text-zinc-700 dark:text-[#7aa2f7] font-bold">
               [{filteredAlbums.length}]
             </span>
@@ -320,7 +324,7 @@ export default function AlbumsTab({ albums = [], onAlbumsUpdated }) {
               type="text"
               value={searchFilter}
               onChange={(e) => setSearchFilter(e.target.value)}
-              placeholder="Tìm album theo tên, slug..."
+              placeholder={currentLang === 'en' ? 'Search album by name, slug...' : 'Tìm album theo tên, slug...'}
               className="text-xs pl-8 pr-7 py-1.5 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7] w-48 sm:w-60"
             />
             {searchFilter && (
@@ -338,7 +342,7 @@ export default function AlbumsTab({ albums = [], onAlbumsUpdated }) {
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-blue-600 hover:bg-blue-700 dark:bg-[#7aa2f7] dark:hover:bg-[#7aa2f7]/90 text-white dark:text-[#1a1b26] text-xs font-bold transition-colors"
           >
             <Plus className="w-4 h-4" />
-            <span>Tạo Album</span>
+            <span>{currentLang === 'en' ? 'New Album' : 'Tạo Album'}</span>
           </button>
         </div>
       </div>
@@ -353,7 +357,7 @@ export default function AlbumsTab({ albums = [], onAlbumsUpdated }) {
         {filteredAlbums.length === 0 ? (
           <div className="p-12 text-center text-zinc-500 dark:text-[#828bb8]">
             <Camera className="w-10 h-10 mx-auto stroke-1 mb-2" />
-            <p className="text-xs">[empty] Chưa có album nào phù hợp.</p>
+            <p className="text-xs">{currentLang === 'en' ? '[empty] No matching albums found.' : '[empty] Chưa có album nào phù hợp.'}</p>
           </div>
         ) : (
           paginatedAlbums.map((alb) => (
@@ -385,7 +389,7 @@ export default function AlbumsTab({ albums = [], onAlbumsUpdated }) {
                   <div className="flex items-center gap-3 mt-1.5 text-[11px] text-zinc-500 dark:text-[#828bb8]">
                     <span className="flex items-center gap-1 font-semibold text-blue-600 dark:text-[#7aa2f7]">
                       <ImageIcon className="w-3.5 h-3.5" />
-                      {alb.photo_count || alb.photos?.length || 0} ảnh
+                      {alb.photo_count || alb.photos?.length || 0} {currentLang === 'en' ? 'photos' : 'ảnh'}
                     </span>
                     <span>•</span>
                     <span className="flex items-center gap-1">
@@ -403,22 +407,22 @@ export default function AlbumsTab({ albums = [], onAlbumsUpdated }) {
                   target="_blank"
                   rel="noreferrer"
                   className="p-1.5 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] hover:border-blue-600 dark:hover:border-[#7aa2f7] text-zinc-700 dark:text-[#c0caf5] transition-colors"
-                  title="Xem trang album công khai"
+                  title={currentLang === 'en' ? 'View public album page' : 'Xem trang album công khai'}
                 >
                   <ExternalLink className="w-4 h-4" />
                 </a>
                 <button
                   onClick={() => fetchAlbumDetail(alb)}
                   className="px-2.5 py-1.5 rounded text-xs font-semibold text-blue-600 dark:text-[#7aa2f7] hover:bg-blue-50 dark:hover:bg-[#7aa2f7]/15 border border-blue-300 dark:border-[#7aa2f7]/40 transition-colors flex items-center gap-1"
-                  title="Chỉnh sửa & quản lý ảnh"
+                  title={currentLang === 'en' ? 'Edit & manage photos' : 'Chỉnh sửa & quản lý ảnh'}
                 >
                   <Edit3 className="w-3.5 h-3.5" />
-                  <span>Sửa</span>
+                  <span>{currentLang === 'en' ? 'Edit' : 'Sửa'}</span>
                 </button>
                 <button
                   onClick={(e) => handleDeleteAlbum(alb.id, alb.title, e)}
                   className="p-1.5 rounded border border-red-300 dark:border-[#f7768e]/40 hover:bg-red-50 dark:hover:bg-[#f7768e]/15 text-red-600 dark:text-[#f7768e] transition-colors"
-                  title="Xóa album"
+                  title={currentLang === 'en' ? 'Delete album' : 'Xóa album'}
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>
@@ -451,7 +455,9 @@ export default function AlbumsTab({ albums = [], onAlbumsUpdated }) {
                 </div>
                 <div>
                   <h3 className="text-sm sm:text-base font-bold text-zinc-900 dark:text-[#c0caf5]">
-                    {selectedAlbumId ? 'Chỉnh Sửa Album & Quản Lý Ảnh' : 'Tạo Album Nhiếp Ảnh Mới'}
+                    {selectedAlbumId
+                      ? (currentLang === 'en' ? 'Edit Album & Manage Photos' : 'Chỉnh Sửa Album & Quản Lý Ảnh')
+                      : (currentLang === 'en' ? 'Create New Photography Album' : 'Tạo Album Nhiếp Ảnh Mới')}
                   </h3>
                   <p className="text-[11px] text-zinc-500 dark:text-[#828bb8]">
                     {selectedAlbumId ? `$ edit album --target="${albumForm.title}"` : '$ new album --init'}
@@ -546,14 +552,14 @@ export default function AlbumsTab({ albums = [], onAlbumsUpdated }) {
                 {/* Ảnh bìa */}
                 <div>
                   <label className="block text-xs font-semibold text-zinc-700 dark:text-[#828bb8] mb-1.5">
-                    Ảnh bìa đại diện
+                    {currentLang === 'en' ? 'Cover Image' : 'Ảnh bìa đại diện'}
                   </label>
                   {albumForm.cover_image ? (
                     <div className="relative rounded overflow-hidden border border-zinc-300 dark:border-[#292e42] bg-zinc-100 dark:bg-[#1a1b26] h-32 flex items-center justify-center group">
                       <img src={albumForm.cover_image} alt="" className="w-full h-full object-cover" />
                       <div className="absolute inset-0 bg-black/65 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
                         <label className="px-3 py-1.5 rounded bg-white hover:bg-zinc-100 text-zinc-900 text-xs font-semibold cursor-pointer border border-zinc-300 transition-colors">
-                          Đổi ảnh
+                          {currentLang === 'en' ? 'Change image' : 'Đổi ảnh'}
                           <input type="file" accept="image/*" onChange={handleUploadCover} className="hidden" />
                         </label>
                         <button
@@ -561,14 +567,14 @@ export default function AlbumsTab({ albums = [], onAlbumsUpdated }) {
                           onClick={() => setAlbumForm({ ...albumForm, cover_image: '' })}
                           className="px-3 py-1.5 rounded bg-red-600 text-white text-xs font-semibold hover:bg-red-700 transition-colors"
                         >
-                          Xóa
+                          {currentLang === 'en' ? 'Remove' : 'Xóa'}
                         </button>
                       </div>
                     </div>
                   ) : (
                     <label className="flex items-center justify-center gap-2 h-20 border border-dashed border-zinc-300 dark:border-[#292e42] rounded cursor-pointer hover:border-blue-600 dark:hover:border-[#7aa2f7] bg-white dark:bg-[#1a1b26] transition-colors">
                       <Upload className="w-4 h-4 text-zinc-400 dark:text-[#828bb8]" />
-                      <span className="text-xs text-zinc-600 dark:text-[#c0caf5] font-semibold">Tải ảnh bìa lên</span>
+                      <span className="text-xs text-zinc-600 dark:text-[#c0caf5] font-semibold">{currentLang === 'en' ? 'Upload cover image' : 'Tải ảnh bìa lên'}</span>
                       <input type="file" accept="image/*" onChange={handleUploadCover} className="hidden" />
                     </label>
                   )}
@@ -581,7 +587,11 @@ export default function AlbumsTab({ albums = [], onAlbumsUpdated }) {
                     className="px-4 py-2 rounded bg-blue-600 hover:bg-blue-700 dark:bg-[#7aa2f7] dark:hover:bg-[#7aa2f7]/90 text-white dark:text-[#1a1b26] text-xs font-bold transition-colors disabled:opacity-50 flex items-center gap-1.5"
                   >
                     {isSaving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
-                    <span>{selectedAlbumId ? 'Lưu Thông Tin Album' : 'Tạo Album Bước 1'}</span>
+                    <span>
+                      {selectedAlbumId
+                        ? (currentLang === 'en' ? 'Save Album Info' : 'Lưu Thông Tin Album')
+                        : (currentLang === 'en' ? 'Create Album (Step 1)' : 'Tạo Album Bước 1')}
+                    </span>
                   </button>
                 </div>
               </form>
@@ -591,7 +601,9 @@ export default function AlbumsTab({ albums = [], onAlbumsUpdated }) {
                 <div className="space-y-4 p-4 rounded bg-zinc-50 dark:bg-[#1e202f] border border-zinc-300 dark:border-[#292e42]">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <h4 className="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-[#7aa2f7]">
-                      2. Thư viện ảnh trong Album ({(selectedAlbumDetail?.photos || []).length} ảnh)
+                      {currentLang === 'en'
+                        ? `2. Album Photo Gallery (${(selectedAlbumDetail?.photos || []).length} photos)`
+                        : `2. Thư viện ảnh trong Album (${(selectedAlbumDetail?.photos || []).length} ảnh)`}
                     </h4>
                     <div className="flex flex-wrap items-center gap-3">
                       <label className="inline-flex items-center gap-1.5 text-xs text-zinc-700 dark:text-[#c0caf5] cursor-pointer">
@@ -601,11 +613,11 @@ export default function AlbumsTab({ albums = [], onAlbumsUpdated }) {
                           onChange={(e) => setApplyWatermark(e.target.checked)}
                           className="rounded-sm text-blue-600 dark:accent-[#7aa2f7]"
                         />
-                        <span>Đóng dấu Watermark tự động</span>
+                        <span>{currentLang === 'en' ? 'Auto Watermark' : 'Đóng dấu Watermark tự động'}</span>
                       </label>
                       <label className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-blue-600 hover:bg-blue-700 dark:bg-[#7aa2f7] dark:hover:bg-[#7aa2f7]/90 text-white dark:text-[#1a1b26] text-xs font-bold cursor-pointer transition-colors">
                         <Plus className="w-3.5 h-3.5" />
-                        <span>Thêm ảnh vào Album</span>
+                        <span>{currentLang === 'en' ? 'Add Photos to Album' : 'Thêm ảnh vào Album'}</span>
                         <input type="file" multiple accept="image/*" onChange={handleSelectPhotos} className="hidden" />
                       </label>
                     </div>
@@ -616,7 +628,7 @@ export default function AlbumsTab({ albums = [], onAlbumsUpdated }) {
                     <div className="p-3 bg-white dark:bg-[#1a1b26] border border-blue-300 dark:border-[#7aa2f7]/50 rounded space-y-3">
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-semibold text-blue-600 dark:text-[#7aa2f7]">
-                          Sẵn sàng tải lên: {uploadQueue.length} ảnh
+                          {currentLang === 'en' ? `Ready to upload: ${uploadQueue.length} photo(s)` : `Sẵn sàng tải lên: ${uploadQueue.length} ảnh`}
                         </span>
                         <button
                           type="button"
@@ -624,7 +636,9 @@ export default function AlbumsTab({ albums = [], onAlbumsUpdated }) {
                           disabled={isUploadingPhotos}
                           className="px-3 py-1 rounded bg-blue-600 hover:bg-blue-700 dark:bg-[#7aa2f7] dark:hover:bg-[#7aa2f7]/90 text-white dark:text-[#1a1b26] text-xs font-bold disabled:opacity-50"
                         >
-                          {isUploadingPhotos ? `Đang tải ${uploadProgress.current}/${uploadProgress.total}...` : 'Bắt đầu tải lên'}
+                          {isUploadingPhotos
+                            ? (currentLang === 'en' ? `Uploading ${uploadProgress.current}/${uploadProgress.total}...` : `Đang tải ${uploadProgress.current}/${uploadProgress.total}...`)
+                            : (currentLang === 'en' ? 'Start Upload' : 'Bắt đầu tải lên')}
                         </button>
                       </div>
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 max-h-48 overflow-y-auto">
@@ -633,7 +647,7 @@ export default function AlbumsTab({ albums = [], onAlbumsUpdated }) {
                             <img src={item.preview} alt="" className="w-full h-16 object-cover rounded-sm" />
                             <input
                               type="text"
-                              placeholder="Chú thích ảnh..."
+                              placeholder={currentLang === 'en' ? 'Photo caption...' : 'Chú thích ảnh...'}
                               value={item.caption}
                               onChange={(e) => updateQueueCaption(item.id, e.target.value)}
                               className="w-full text-[10px] p-1 rounded-sm border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] text-zinc-900 dark:text-[#c0caf5] focus:outline-none focus:border-blue-600 dark:focus:border-[#7aa2f7]"
@@ -653,7 +667,7 @@ export default function AlbumsTab({ albums = [], onAlbumsUpdated }) {
 
                   {/* Danh sách ảnh hiện có */}
                   {(selectedAlbumDetail?.photos || []).length === 0 ? (
-                    <p className="text-xs text-zinc-500 dark:text-[#828bb8] italic py-4 text-center">Album chưa có ảnh nào.</p>
+                    <p className="text-xs text-zinc-500 dark:text-[#828bb8] italic py-4 text-center">{currentLang === 'en' ? 'No photos in this album yet.' : 'Album chưa có ảnh nào.'}</p>
                   ) : (
                     <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-3 max-h-72 overflow-y-auto p-1">
                       {selectedAlbumDetail.photos.map((photo) => {
@@ -666,12 +680,12 @@ export default function AlbumsTab({ albums = [], onAlbumsUpdated }) {
                                 type="button"
                                 onClick={() => handleDeletePhoto(photo.id)}
                                 className="self-end p-1 rounded-sm bg-red-600 text-white hover:bg-red-700"
-                                title="Xóa ảnh"
+                                title={currentLang === 'en' ? 'Delete photo' : 'Xóa ảnh'}
                               >
                                 <Trash2 className="w-3 h-3" />
                               </button>
                               <div className="flex items-center justify-between text-white text-[10px]">
-                                <span className="truncate pr-1">{photo.caption || 'Không chú thích'}</span>
+                                <span className="truncate pr-1">{photo.caption || (currentLang === 'en' ? 'No caption' : 'Không chú thích')}</span>
                                 <button type="button" onClick={() => setPreviewPhoto(photo)} className="p-1 hover:text-[#7aa2f7]">
                                   <ZoomIn className="w-3.5 h-3.5" />
                                 </button>
@@ -693,7 +707,7 @@ export default function AlbumsTab({ albums = [], onAlbumsUpdated }) {
                 onClick={handleCloseModal}
                 className="px-4 py-1.5 rounded border border-zinc-300 dark:border-[#292e42] bg-white dark:bg-[#1a1b26] hover:bg-zinc-200 dark:hover:bg-[#24283b] text-zinc-800 dark:text-[#c0caf5] text-xs font-semibold transition-colors"
               >
-                Đóng
+                {currentLang === 'en' ? 'Close' : 'Đóng'}
               </button>
             </div>
           </div>

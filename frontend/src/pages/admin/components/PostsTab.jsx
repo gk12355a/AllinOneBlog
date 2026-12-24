@@ -587,7 +587,7 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                 </div>
                 <div>
                   <label className="block text-xs font-semibold text-zinc-700 dark:text-[#828bb8] mb-1">
-                    Tác giả
+                    {lang === 'en' ? 'Author' : 'Tác giả'}
                   </label>
                   <select
                     value={newPost.author_id || ''}
@@ -873,7 +873,9 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                       <span className="text-[10px] text-zinc-500 dark:text-[#828bb8] italic">{lang === 'en' ? 'No users excluded.' : 'Không có người dùng nào bị loại trừ.'}</span>
                     ) : (
                       <p className="w-full text-[10px] text-amber-700 dark:text-[#e0af68] italic mt-0.5">
-                        * Khách chưa có tài khoản và {newPost.excluded_user_ids.length} tài khoản trên sẽ không xem được bài viết này.
+                        {lang === 'en'
+                          ? `* Guests without an account and the ${newPost.excluded_user_ids.length} excluded account(s) above will not be able to view this post.`
+                          : `* Khách chưa có tài khoản và ${newPost.excluded_user_ids.length} tài khoản trên sẽ không xem được bài viết này.`}
                       </p>
                     )}
                   </div>

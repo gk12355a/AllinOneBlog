@@ -81,8 +81,8 @@ export default function SeriesList() {
   const filteredSeries = enrichedSeries.filter((s) => {
     const matchesSearch =
       !searchQuery.trim() ||
-      s.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      (s.description && s.description.toLowerCase().includes(searchQuery.toLowerCase())) ||
+      (lang === 'en' ? (s.title_en || s.title) : s.title).toLowerCase().includes(searchQuery.toLowerCase()) ||
+      ((lang === 'en' ? (s.description_en || s.description) : s.description) && (lang === 'en' ? (s.description_en || s.description) : s.description).toLowerCase().includes(searchQuery.toLowerCase())) ||
       (s.tags && s.tags.some((tag) => tag.toLowerCase().includes(searchQuery.toLowerCase())));
 
     const matchesLevel = selectedLevel === 'all' || s.calculatedLevel === selectedLevel;
@@ -172,7 +172,7 @@ export default function SeriesList() {
               <div className="lg:w-5/12 h-64 sm:h-80 overflow-hidden relative bg-zinc-900 border-b lg:border-b-0 lg:border-r border-zinc-300 dark:border-[#292e42]">
                 <img
                   src={s.cover_image || 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=1000&auto=format&fit=crop&q=80'}
-                  alt={s.title}
+                  alt={lang === 'en' ? (s.title_en || s.title) : s.title}
                   className="w-full h-full object-cover group-hover:opacity-90 transition-opacity duration-300"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#1a1b26]/90 via-[#1a1b26]/30 to-transparent pointer-events-none"></div>
@@ -216,11 +216,11 @@ export default function SeriesList() {
                   </div>
 
                   <h2 className="text-xl sm:text-3xl font-extrabold text-zinc-900 dark:text-[#c0caf5] group-hover:text-blue-600 dark:group-hover:text-[#7aa2f7] transition-colors leading-snug">
-                    {s.title}
+                    {lang === 'en' ? (s.title_en || s.title) : s.title}
                   </h2>
 
                   <p className="text-xs sm:text-sm text-zinc-600 dark:text-[#828bb8] line-clamp-3 leading-relaxed">
-                    {s.description || 'Lộ trình bài viết được cấu trúc tỉ mỉ từ cơ bản đến nâng cao.'}
+                    {(lang === 'en' ? (s.description_en || s.description) : s.description) || (lang === 'en' ? 'Structured learning path from basics to advanced.' : 'Lộ trình bài viết được cấu trúc tỉ mỉ từ cơ bản đến nâng cao.')}
                   </p>
 
                   {/* Tech stack tags */}
@@ -265,7 +265,7 @@ export default function SeriesList() {
               <div className="h-48 overflow-hidden bg-zinc-900 relative border-b border-zinc-300 dark:border-[#292e42]">
                 <img
                   src={s.cover_image || 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800&auto=format&fit=crop&q=80'}
-                  alt={s.title}
+                  alt={lang === 'en' ? (s.title_en || s.title) : s.title}
                   className="w-full h-full object-cover group-hover:opacity-90 transition-opacity duration-300"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#1a1b26]/85 via-[#1a1b26]/20 to-transparent pointer-events-none"></div>
@@ -297,11 +297,11 @@ export default function SeriesList() {
                   </div>
 
                   <h2 className="text-base font-bold text-zinc-900 dark:text-[#c0caf5] group-hover:text-blue-600 dark:group-hover:text-[#7aa2f7] transition-colors line-clamp-2">
-                    {s.title}
+                    {lang === 'en' ? (s.title_en || s.title) : s.title}
                   </h2>
 
                   <p className="text-xs text-zinc-600 dark:text-[#828bb8] line-clamp-3 leading-relaxed">
-                    {s.description}
+                    {lang === 'en' ? (s.description_en || s.description) : s.description}
                   </p>
                 </div>
 

@@ -93,7 +93,7 @@ export default function SeriesDetail() {
   const handleShare = () => {
     if (navigator.share) {
       navigator.share({
-        title: series?.title || t('series.default_title'),
+        title: (lang === 'en' ? (series?.title_en || series?.title) : series?.title) || t('series.default_title'),
         url: window.location.href
       }).catch(() => {});
     } else {
@@ -211,7 +211,7 @@ export default function SeriesDetail() {
             <div className="lg:w-5/12 h-64 sm:h-80 lg:h-auto overflow-hidden relative bg-zinc-900 shrink-0 border-b lg:border-b-0 lg:border-r border-zinc-300 dark:border-[#292e42]">
               <img
                 src={series.cover_image}
-                alt={series.title}
+                alt={lang === 'en' ? (series.title_en || series.title) : series.title}
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#1a1b26]/90 via-[#1a1b26]/40 to-transparent pointer-events-none"></div>
@@ -260,11 +260,11 @@ export default function SeriesDetail() {
                     );
 
                     const header = [
-                      `# Series: ${series.title}`,
+                      `# Series: ${lang === 'en' ? (series.title_en || series.title) : series.title}`,
                       '',
                       `> **URL:** ${window.location.href}`,
                       `> **Level:** ${levelLabel}`,
-                      series.description ? `> **Description:** ${series.description}` : null,
+                      (lang === 'en' ? (series.description_en || series.description) : series.description) ? `> **Description:** ${lang === 'en' ? (series.description_en || series.description) : series.description}` : null,
                       `> **Total Articles:** ${fullPosts.length}`,
                       '',
                       '---',
@@ -284,11 +284,11 @@ export default function SeriesDetail() {
               </div>
 
               <h1 className="text-2xl sm:text-4xl font-extrabold text-zinc-900 dark:text-[#c0caf5] tracking-tight leading-snug text-balance">
-                {series.title}
+                {lang === 'en' ? (series.title_en || series.title) : series.title}
               </h1>
 
               <p className="text-xs sm:text-sm text-zinc-600 dark:text-[#828bb8] leading-relaxed max-w-2xl text-pretty">
-                {series.description}
+                {lang === 'en' ? (series.description_en || series.description) : series.description}
               </p>
             </div>
 
