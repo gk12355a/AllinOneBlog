@@ -14,7 +14,7 @@ export default function Footer({ onOpenShortcuts }) {
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="text-center md:text-left">
             <span className="text-sm font-bold text-emerald-700 dark:text-[#9ece6a]">
-              kien@allinoneblog.dev
+              kien@allin-one-blog.vercel.app
             </span>
             <span className="text-xs text-zinc-500 dark:text-[#828bb8] ml-2">
               — {t('footer.subtitle')}

@@ -271,7 +271,7 @@
     "preview": "Preview",
     "preview_url_notice": "Draft Preview URL (Valid for 1 hour):",
     "open": "Open",
-    "upload_title": "Upload Image with Auto Watermark (© allinoneblog.dev)",
+    "upload_title": "Upload Image with Auto Watermark (© allin-one-blog.vercel.app)",
     "upload_subtitle": "Images are watermarked and sanitized to prevent malicious uploads.",
     "upload_btn": "Upload & Watermark",
     "uploading": "Processing...",
