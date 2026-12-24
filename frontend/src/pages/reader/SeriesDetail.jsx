@@ -208,11 +208,11 @@ export default function SeriesDetail() {
 
         <div className="flex flex-col lg:flex-row">
           {series.cover_image && (
-            <div className="lg:w-5/12 h-64 sm:h-80 lg:h-auto overflow-hidden relative bg-zinc-900 shrink-0 border-b lg:border-b-0 lg:border-r border-zinc-300 dark:border-[#292e42]">
+            <div className="lg:w-1/2 aspect-video overflow-hidden relative bg-[#1a1b26] shrink-0 border-b lg:border-b-0 lg:border-r border-zinc-300 dark:border-[#292e42]">
               <img
                 src={series.cover_image}
                 alt={lang === 'en' ? (series.title_en || series.title) : series.title}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-contain"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#1a1b26]/90 via-[#1a1b26]/40 to-transparent pointer-events-none"></div>
 
