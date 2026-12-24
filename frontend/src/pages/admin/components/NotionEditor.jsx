@@ -366,6 +366,8 @@ Ghi chú để lần sau không lặp lại.`
 export default function NotionEditor({ value = '', onChange, placeholder }) {
   const { lang, showToast } = useApp();
   const [mode, setMode] = useState('notion'); // 'notion' | 'markdown'
+  const modeRef = useRef(mode);
+  useEffect(() => { modeRef.current = mode; }, [mode]);
   const [isFocusMode, setIsFocusMode] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
   const [showTemplates, setShowTemplates] = useState(false);
@@ -526,6 +528,7 @@ export default function NotionEditor({ value = '', onChange, placeholder }) {
       }
     },
     onUpdate: ({ editor: ed }) => {
+      if (modeRef.current === 'markdown') return;
       isInternalUpdate.current = true;
       const md = ed.storage.markdown.getMarkdown();
       onChange?.(md);
