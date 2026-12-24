@@ -559,7 +559,7 @@ export default function NotionEditor({ value = '', onChange, placeholder }) {
     }
     const currentMd = editor.storage.markdown.getMarkdown();
     if (value !== currentMd) {
-      editor.commands.setContent(value || '');
+      editor.commands.setContent(value || '', false);
     }
   }, [value, editor]);
 
