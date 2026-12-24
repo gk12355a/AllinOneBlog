@@ -422,7 +422,7 @@ export default function NotionEditor({ value = '', onChange, placeholder }) {
   const editor = useEditor({
     extensions: [
       StarterKit.configure({
-        heading: { levels: [1, 2, 3] },
+        heading: { levels: [1, 2, 3, 4] },
         codeBlock: false
       }),
       CodeBlock.extend({

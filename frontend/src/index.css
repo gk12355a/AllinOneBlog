@@ -434,6 +434,15 @@ ul[data-type="taskList"] li[data-checked="true"] > div {
   margin-bottom: 0.35rem;
 }
 
+.ProseMirror h4,
+.notion-preview h4 {
+  font-size: 1.05rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+  margin-top: 0.75rem;
+  margin-bottom: 0.3rem;
+}
+
 .ProseMirror pre,
 .notion-preview pre {
   background-color: var(--t-surface-alt);
