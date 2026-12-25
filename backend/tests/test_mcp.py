@@ -583,3 +583,104 @@ def test_content_messages_search_stats_and_user_tools(client, app, monkeypatch):
     # Audit log stats
     is_err, audit_stats = _call_tool(client, admin_hdr, "get_audit_log_stats")
     assert not is_err and audit_stats["disabled_users"] == 1
+
+
+def test_upload_media_tool(client, app, monkeypatch):
+    import base64
+    import os
+    from app.services.watermark_service import WatermarkService
+
+    monkeypatch.setenv("MCP_API_KEY", "admin_secret_upload_test")
+    admin_hdr = {"Authorization": "Bearer admin_secret_upload_test"}
+
+    with app.app_context():
+        reader = User.query.filter_by(username="user_test").first()
+        _create_db_token(reader, "mcp_reader_upload_tok")
+    reader_hdr = {"Authorization": "Bearer mcp_reader_upload_tok"}
+
+    # 1x1 PNG bytes
+    png_b64 = (
+        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8"
+        "z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+    )
+
+    # Reader without 'media' permission is denied
+    is_err, _ = _call_tool(
+        client,
+        reader_hdr,
+        "upload_media",
+        {"filename": "pixel.png", "content_base64": png_b64},
+    )
+    assert is_err is True
+
+    # Invalid extension & invalid base64 rejected
+    is_err, _ = _call_tool(
+        client,
+        admin_hdr,
+        "upload_media",
+        {"filename": "malware.exe", "content_base64": png_b64},
+    )
+    assert is_err is True
+
+    is_err, _ = _call_tool(
+        client,
+        admin_hdr,
+        "upload_media",
+        {"filename": "bad.png", "content_base64": "!!!not-base64!!!"},
+    )
+    assert is_err is True
+
+    # Cloudinary upload path (mocked) with data URI prefix and folder sanitization
+    uploaded_calls = []
+
+    def fake_upload(path, folder=None, resource_type=None):
+        uploaded_calls.append({"path": path, "folder": folder, "resource_type": resource_type})
+        assert os.path.exists(path)
+        return {"secure_url": f"https://res.cloudinary.com/demo/{folder}/uploaded.png"}
+
+    monkeypatch.setattr(WatermarkService, "_is_cloudinary_configured", staticmethod(lambda: True))
+    monkeypatch.setattr("cloudinary.config", lambda **kwargs: None)
+    monkeypatch.setattr("cloudinary.uploader.upload", fake_upload)
+
+    is_err, uploaded = _call_tool(
+        client,
+        admin_hdr,
+        "upload_media",
+        {
+            "filename": "diagram.png",
+            "content_base64": f"data:image/png;base64,{png_b64}",
+            "folder": "../allinoneblog/diagrams/",
+        },
+    )
+    assert not is_err
+    assert uploaded["url"] == "https://res.cloudinary.com/demo/allinoneblog/diagrams/uploaded.png"
+    assert uploaded["file_url"] == uploaded["url"]
+    assert uploaded["file_type"] == "image"
+    assert uploaded_calls[0]["resource_type"] == "auto"
+    assert not os.path.exists(uploaded_calls[0]["path"])
+
+    # PDF uses resource_type="raw"
+    pdf_b64 = base64.b64encode(b"%PDF-1.4\n%test\n").decode("ascii")
+    is_err, pdf_res = _call_tool(
+        client,
+        admin_hdr,
+        "upload_media",
+        {"filename": "cert.pdf", "content_base64": pdf_b64, "folder": "certificates"},
+    )
+    assert not is_err
+    assert pdf_res["file_type"] == "document"
+    assert uploaded_calls[1]["resource_type"] == "raw"
+
+    # Local fallback works when Cloudinary is not configured
+    monkeypatch.setattr(WatermarkService, "_is_cloudinary_configured", staticmethod(lambda: False))
+    is_err, local_res = _call_tool(
+        client,
+        admin_hdr,
+        "upload_media",
+        {"filename": "local.png", "content_base64": png_b64},
+    )
+    assert not is_err and local_res["url"].startswith("/api/uploads/")
+
+    # Clean up local upload file & records
+    is_err, _ = _call_tool(client, admin_hdr, "delete_media", {"media_id": local_res["id"]})
+    assert not is_err

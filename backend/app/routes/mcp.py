@@ -1,11 +1,17 @@
+import base64
+import binascii
 import hashlib
+import io
 import json
 import os
+import re
 import secrets
 import uuid
 from datetime import datetime
 from flask import Blueprint, current_app, jsonify, request
 from flask_jwt_extended import get_jwt, get_jwt_identity, jwt_required
+from werkzeug.datastructures import FileStorage
+from werkzeug.utils import secure_filename
 from app.extensions import db
 from app.models import (
     Album,
@@ -42,6 +48,7 @@ from app.services.post_access_service import (
     visible_posts,
 )
 from app.services.realtime_service import RealtimeService
+from app.services.watermark_service import WatermarkService
 from app.utils.helpers import admin_required, api_response, generate_slug, sanitize_html
 
 mcp_bp = Blueprint("mcp", __name__)
@@ -2228,6 +2235,152 @@ def tool_delete_photo(args: dict, user: User):
     db.session.commit()
     _safe_audit("Xóa ảnh Album qua MCP", "Quản lý Album", user, "album_photo", str(photo_id), str(photo_id))
     return {"deleted": True, "photo_id": photo_id}
+
+
+@_register_tool(
+    name="upload_media",
+    description=(
+        "Tải ảnh hoặc tệp lên Cloudinary CDN / thư viện Media từ dữ liệu base64 "
+        "(yêu cầu quyền 'media'). Dùng cho PNG/JPG/WEBP/GIF/SVG hoặc tài liệu PDF/ZIP/Office tối đa 15MB."
+    ),
+    input_schema={
+        "type": "object",
+        "properties": {
+            "filename": {
+                "type": "string",
+                "description": "Tên file gốc kèm phần mở rộng, ví dụ: diagram.png",
+            },
+            "content_base64": {
+                "type": "string",
+                "description": "Nội dung file mã hóa base64 (hỗ trợ cả prefix data:image/png;base64,...).",
+            },
+            "folder": {
+                "type": "string",
+                "default": "allinoneblog",
+                "description": "Thư mục lưu trên Cloudinary (mặc định: allinoneblog).",
+            },
+            "apply_watermark": {
+                "type": "boolean",
+                "default": False,
+                "description": "Đóng dấu watermark lên ảnh nếu bật (chỉ áp dụng cho ảnh raster).",
+            },
+            "watermark_text": {
+                "type": "string",
+                "description": "Nội dung watermark tùy chỉnh khi apply_watermark=true.",
+            },
+        },
+        "required": ["filename", "content_base64"],
+    },
+    perm="media",
+)
+def tool_upload_media(args: dict, user: User):
+    raw_filename = (args.get("filename") or "").strip()
+    filename = secure_filename(raw_filename)
+    if not filename or "." not in filename:
+        raise ValueError("filename must include a valid file extension (e.g. image.png).")
+
+    ext = filename.rsplit(".", 1)[1].lower()
+    allowed_raster = {"png", "jpg", "jpeg", "webp", "gif"}
+    allowed_all = allowed_raster | {
+        "svg", "pdf", "doc", "docx", "xls", "xlsx", "txt", "zip", "rar", "tar", "gz"
+    }
+    if ext not in allowed_all:
+        raise ValueError(f"Unsupported file extension '.{ext}'.")
+
+    raw_b64 = (args.get("content_base64") or "").strip()
+    if not raw_b64:
+        raise ValueError("content_base64 is required.")
+    if "," in raw_b64 and raw_b64.lower().startswith("data:"):
+        raw_b64 = raw_b64.split(",", 1)[1]
+    raw_b64 = re.sub(r"\s+", "", raw_b64)
+
+    try:
+        file_bytes = base64.b64decode(raw_b64, validate=True)
+    except (binascii.Error, ValueError):
+        raise ValueError("Invalid base64 payload in content_base64.")
+
+    if not file_bytes:
+        raise ValueError("Decoded file content is empty.")
+    max_bytes = 15 * 1024 * 1024
+    if len(file_bytes) > max_bytes:
+        raise ValueError("File size exceeds the 15MB limit.")
+
+    is_raster_image = ext in allowed_raster
+    apply_watermark = bool(args.get("apply_watermark", False))
+    watermark_text = (args.get("watermark_text") or "").strip() or None
+
+    raw_folder = (args.get("folder") or "allinoneblog").strip()
+    folder_parts = [p for p in re.split(r"[\\/]+", raw_folder) if p and p not in {".", ".."}]
+    folder = "/".join(re.sub(r"[^A-Za-z0-9_-]", "", p) for p in folder_parts)
+    folder = folder.strip("/") or "allinoneblog"
+
+    if apply_watermark and is_raster_image:
+        file_storage = FileStorage(
+            stream=io.BytesIO(file_bytes),
+            filename=filename,
+            content_type=f"image/{'jpeg' if ext == 'jpg' else ext}",
+        )
+        file_url, wm_url, file_size = WatermarkService.process_and_save_image(
+            file_storage, custom_text=watermark_text
+        )
+    else:
+        upload_folder = current_app.config["UPLOAD_FOLDER"]
+        os.makedirs(upload_folder, exist_ok=True)
+        unique_name = f"mcp_{uuid.uuid4().hex[:12]}_{filename}"
+        file_path = os.path.join(upload_folder, unique_name)
+        with open(file_path, "wb") as f:
+            f.write(file_bytes)
+        file_size = len(file_bytes)
+        file_url = f"/api/uploads/{unique_name}"
+        wm_url = file_url
+
+        if WatermarkService._is_cloudinary_configured():
+            try:
+                import cloudinary
+                import cloudinary.uploader
+
+                cloudinary.config(
+                    cloud_name=current_app.config.get("CLOUDINARY_CLOUD_NAME"),
+                    api_key=current_app.config.get("CLOUDINARY_API_KEY"),
+                    api_secret=current_app.config.get("CLOUDINARY_API_SECRET"),
+                    secure=True,
+                )
+                res = cloudinary.uploader.upload(
+                    file_path,
+                    folder=folder,
+                    resource_type="raw" if ext == "pdf" else "auto",
+                )
+                cloud_url = res.get("secure_url")
+                if cloud_url:
+                    file_url = cloud_url
+                    wm_url = cloud_url
+                    if os.path.exists(file_path):
+                        os.remove(file_path)
+            except Exception as exc:
+                current_app.logger.warning(
+                    "MCP upload_media Cloudinary upload failed, falling back to local: %s", exc
+                )
+
+    media = Media(
+        filename=filename,
+        file_url=file_url,
+        watermark_url=wm_url,
+        file_type="image" if is_raster_image else "document",
+        file_size=file_size,
+    )
+    db.session.add(media)
+    db.session.commit()
+    _safe_audit(
+        "Tải lên Media qua MCP",
+        "Quản lý Media",
+        user,
+        "media",
+        str(media.id),
+        f"{filename} ({file_size}B)",
+    )
+    data = media.to_dict()
+    data["url"] = wm_url if (apply_watermark and wm_url) else file_url
+    return data
 
 
 @_register_tool(
