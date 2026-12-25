@@ -1,3 +1,4 @@
+import base64
 import hmac
 import hashlib
 import time
@@ -347,13 +348,26 @@ def get_admin_post(post_id: int):
         return api_response(success=False, message="Post not found.", status_code=404)
     return api_response(success=True, data=post.to_dict(include_content=True, include_access=True))
 
+def _decode_b64_content_fields(data: dict) -> dict:
+    """Decode optional base64-encoded content fields sent to bypass Cloudflare WAF false positives."""
+    if not isinstance(data, dict):
+        return {}
+    decoded = dict(data)
+    for b64_key, target_key in (("content_b64", "content"), ("content_en_b64", "content_en")):
+        if b64_key in decoded:
+            raw_val = decoded.pop(b64_key)
+            if isinstance(raw_val, str):
+                decoded[target_key] = base64.b64decode(raw_val.encode("ascii")).decode("utf-8")
+    return decoded
+
+
 @posts_bp.route("/posts", methods=["POST"])
 @posts_bp.route("/admin/posts", methods=["POST"])
 @admin_required()
 def create_post():
     admin_id = int(get_jwt_identity())
     admin_user = User.query.get(admin_id)
-    data = request.get_json() or {}
+    data = _decode_b64_content_fields(request.get_json() or {})
     title = data.get("title", "").strip()
     content = data.get("content", "").strip()
 
@@ -467,7 +481,7 @@ def update_post(post_id: int):
     if not post:
         return api_response(success=False, message="Post not found.", status_code=404)
 
-    data = request.get_json() or {}
+    data = _decode_b64_content_fields(request.get_json() or {})
     old_visibility = post.visibility or "public"
     old_series_id = post.series_id
 
