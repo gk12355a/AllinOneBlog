@@ -513,7 +513,10 @@ class Video(db.Model):
     series_id = db.Column(db.Integer, db.ForeignKey("series.id"), nullable=True)
     order_index = db.Column(db.Integer, default=0)
     title = db.Column(db.String(255), nullable=False)
+    title_en = db.Column(db.String(255), default="")
     description = db.Column(db.Text, default="")
+    description_en = db.Column(db.Text, default="")
+    content_en = db.Column(db.Text, default="")
     platform = db.Column(
         db.String(50), default="youtube"
     )  # "youtube" | "vimeo" | "custom"
@@ -1349,6 +1352,7 @@ class McpToken(db.Model):
     def to_dict(self):
         return {
             "id": self.id,
+            "user_id": self.user_id,
             "name": self.name,
             "token_prefix": self.token_prefix,
             "created_by": self.created_by,

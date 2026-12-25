@@ -1,4 +1,4 @@
-from datetime import datetime, date
+from datetime import datetime, date, timedelta
 from flask import Blueprint, request
 from flask_jwt_extended import jwt_required, get_jwt_identity, get_jwt
 from app.extensions import db, limiter
@@ -133,7 +133,7 @@ def update_user_permissions(user_id: int):
         return api_response(success=False, message="Bạn không thể tự hạ quyền Quản trị viên của chính mình.", status_code=403)
 
     if target_user.role == "admin" and new_role != "admin":
-        active_admins_count = User.query.filter_by(role="admin", is_active=True).count()
+        active_admins_count = User.query.filter_by(role="admin", is_active=True, is_deleted=False).count()
         if active_admins_count <= 1:
             return api_response(success=False, message="Hệ thống phải có ít nhất một Quản trị viên đang hoạt động.", status_code=403)
 
@@ -229,7 +229,7 @@ def update_user_status(user_id: int):
 
     # 2. Nếu đang cố vô hiệu hóa tài khoản admin, kiểm tra xem còn admin nào khác đang active không
     if not active and target_user.role == "admin":
-        active_admins_count = User.query.filter_by(role="admin", is_active=True).count()
+        active_admins_count = User.query.filter_by(role="admin", is_active=True, is_deleted=False).count()
         if active_admins_count <= 1:
             return api_response(
                 success=False, 
@@ -307,7 +307,7 @@ def update_user_role(user_id: int):
 
     # 2. Chống hạ quyền admin cuối cùng
     if target_user.role == "admin" and new_role != "admin":
-        active_admins_count = User.query.filter_by(role="admin", is_active=True).count()
+        active_admins_count = User.query.filter_by(role="admin", is_active=True, is_deleted=False).count()
         if active_admins_count <= 1:
             return api_response(
                 success=False, 
@@ -457,8 +457,12 @@ def get_audit_stats():
     """Lấy thống kê nhanh về nhật ký hoạt động trong 24 giờ qua."""
     now = datetime.utcnow()
     total_logs = AuditLog.query.count()
-    failed_auth_count = AuditLog.query.filter_by(feature="Xác thực", status="failed").count()
-    disabled_users_count = User.query.filter_by(is_active=False).count()
+    failed_auth_count = AuditLog.query.filter(
+        AuditLog.feature == "Xác thực",
+        AuditLog.status == "failed",
+        AuditLog.created_at >= now - timedelta(hours=24)
+    ).count()
+    disabled_users_count = User.query.filter_by(is_active=False, is_deleted=False).count()
 
     return api_response(
         success=True,

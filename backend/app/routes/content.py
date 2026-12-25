@@ -121,7 +121,7 @@ def delete_project(project_id: int):
 
 @content_bp.route("/videos", methods=["GET"])
 def get_videos():
-    admin = request.args.get("admin", "false").lower() == "true"
+    admin = request.args.get("admin", "false").lower() == "true" and is_admin_request()
     category = request.args.get("category", "").strip()
     status = request.args.get("status", "").strip()
     series_id = request.args.get("series_id", "").strip()
@@ -157,6 +157,8 @@ def get_video_detail(slug_or_id):
         video = Video.query.filter_by(slug=slug_or_id).first()
 
     if not video:
+        return api_response(success=False, message="Video not found.", status_code=404)
+    if video.status != "published" and not is_admin_request():
         return api_response(success=False, message="Video not found.", status_code=404)
 
     data = video.to_dict()
@@ -864,11 +866,21 @@ def user_delete_message(message_id: int):
         return api_response(success=False, message="Yêu cầu đăng nhập.", status_code=401)
 
     current_user = User.query.get(user_id)
+    if not current_user:
+        return api_response(success=False, message="Người dùng không hợp lệ.", status_code=401)
+
     msg = Message.query.get(message_id)
     if not msg or msg.deleted_at is not None:
         return api_response(success=False, message="Tin nhắn không tồn tại.", status_code=404)
 
-    if msg.user_id != user_id and msg.email != current_user.email:
+    can_delete = (
+        current_user.role == "admin" or
+        msg.user_id == user_id or
+        msg.sender_id == user_id or
+        msg.recipient_id == user_id or
+        msg.email == current_user.email
+    )
+    if not can_delete:
         return api_response(success=False, message="Bạn không có quyền xóa tin nhắn này.", status_code=403)
 
     msg.deleted_at = datetime.utcnow()

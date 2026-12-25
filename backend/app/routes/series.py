@@ -65,8 +65,10 @@ def create_series():
 
     series = Series(
         title=title,
+        title_en=data.get("title_en", "").strip(),
         slug=slug,
         description=data.get("description", "").strip(),
+        description_en=data.get("description_en", "").strip(),
         cover_image=data.get("cover_image", "").strip(),
         level=data.get("level", "beginner"),
         status=data.get("status", "updating"),
@@ -88,8 +90,12 @@ def update_series(series_id: int):
     data = request.get_json() or {}
     if "title" in data:
         series.title = data["title"].strip()
+    if "title_en" in data:
+        series.title_en = data["title_en"].strip()
     if "description" in data:
         series.description = data["description"].strip()
+    if "description_en" in data:
+        series.description_en = data["description_en"].strip()
     if "cover_image" in data:
         series.cover_image = data["cover_image"].strip()
     if "level" in data:
@@ -116,10 +122,16 @@ def delete_series(series_id: int):
     if not series:
         return api_response(success=False, message="Series not found.", status_code=404)
 
-    # Detach posts from this series before deletion
+    # Detach posts and videos from this series before deletion
     for p in series.posts:
         p.series_id = None
         p.order_index = 0
+
+    for v in series.videos:
+        v.series_id = None
+        v.order_index = 0
+
+    SeriesProgress.query.filter_by(series_id=series.id).delete()
 
     db.session.delete(series)
     db.session.commit()

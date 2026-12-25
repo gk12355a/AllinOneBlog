@@ -89,7 +89,7 @@ def create_app(config_class=Config):
         resources={r"/*": {"origins": app.config['CORS_ORIGINS']}},
         supports_credentials=True,
         methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-        allow_headers=["Content-Type", "Authorization"]
+        allow_headers=["Content-Type", "Authorization", "X-API-Key"]
     )
 
     # Đăng ký Blueprints với tiền tố /api
@@ -199,6 +199,11 @@ def create_app(config_class=Config):
                     "series": [
                         ("title_en", "ALTER TABLE series ADD COLUMN title_en VARCHAR(255) DEFAULT ''"),
                         ("description_en", "ALTER TABLE series ADD COLUMN description_en TEXT DEFAULT ''"),
+                    ],
+                    "videos": [
+                        ("title_en", "ALTER TABLE videos ADD COLUMN title_en VARCHAR(255) DEFAULT ''"),
+                        ("description_en", "ALTER TABLE videos ADD COLUMN description_en TEXT DEFAULT ''"),
+                        ("content_en", "ALTER TABLE videos ADD COLUMN content_en TEXT DEFAULT ''"),
                     ],
                 }
 

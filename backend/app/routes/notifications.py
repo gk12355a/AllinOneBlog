@@ -48,8 +48,8 @@ def mark_notification_read(notification_id: int):
     if not notif:
         return api_response(success=False, message="Notification not found.", status_code=404)
 
-    # Kiểm tra quyền: chỉ chủ sở hữu hoặc admin (với notif admin)
-    if notif.user_id is not None and notif.user_id != current_user_id and user.role != "admin":
+    # Kiểm tra quyền: chỉ chủ sở hữu hoặc admin (broadcast user_id=None chỉ admin)
+    if (notif.user_id is None or notif.user_id != current_user_id) and user.role != "admin":
         return api_response(success=False, message="Forbidden.", status_code=403)
 
     notif.is_read = True
@@ -88,7 +88,7 @@ def delete_notification(notification_id: int):
     if not notif:
         return api_response(success=False, message="Notification not found.", status_code=404)
 
-    if notif.user_id is not None and notif.user_id != current_user_id and user.role != "admin":
+    if (notif.user_id is None or notif.user_id != current_user_id) and user.role != "admin":
         return api_response(success=False, message="Forbidden.", status_code=403)
 
     db.session.delete(notif)

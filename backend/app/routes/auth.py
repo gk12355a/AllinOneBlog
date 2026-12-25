@@ -1,3 +1,4 @@
+import json
 import re
 import time
 from datetime import datetime, timedelta
@@ -252,7 +253,6 @@ def update_settings():
         curr = {}
 
     curr.update(data)
-    import json
     user.settings_json = json.dumps(curr)
     db.session.commit()
     return api_response(success=True, data=user.to_dict(), message="Cài đặt đã được lưu.")
