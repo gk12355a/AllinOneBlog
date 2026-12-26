@@ -415,7 +415,7 @@ export default function BlogList() {
                     </div>
 
                     <span className="inline-flex items-center gap-1 text-xs font-bold text-blue-600 dark:text-[#7aa2f7] group-hover:underline">
-                      <span>Đọc ngay</span>
+                      <span>{lang === 'en' ? 'Read now' : 'Đọc ngay'}</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </span>
                   </div>

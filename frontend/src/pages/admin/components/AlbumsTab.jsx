@@ -21,7 +21,7 @@ import { useApp } from '../../../contexts/AppContext';
 import PaginationControl from './PaginationControl';
 
 export default function AlbumsTab({ albums = [], onAlbumsUpdated }) {
-  const { t, currentLang, showToast } = useApp();
+  const { t, lang: currentLang, showToast } = useApp();
 
   const [selectedAlbumId, setSelectedAlbumId] = useState(null);
   const [selectedAlbumDetail, setSelectedAlbumDetail] = useState(null);
