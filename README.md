@@ -1,71 +1,68 @@
 # AllinOneBlog - Personal Portfolio & Modern Tech Blog
 
-> Nền tảng Portfolio & Blog công nghệ cá nhân hiện đại được xây dựng theo tiêu chuẩn Clean Architecture, bảo mật chuẩn OWASP và tích hợp đầy đủ hệ thống quản trị, xác thực, tương tác xã hội.
+> Nền tảng Portfolio & Blog công nghệ cá nhân được xây dựng theo kiến trúc Clean Architecture, giao diện Terminal UI, hỗ trợ song ngữ (VI/EN), bảo mật chuẩn OWASP và tích hợp đầy đủ hệ thống quản trị, xác thực, MCP Server và tương tác xã hội.
+
+## Đường dẫn triển khai (Production)
+
+- **Frontend (Vercel)**: [https://allin-one-blog.vercel.app](https://allin-one-blog.vercel.app)
+- **Backend API (Render)**: [https://allinoneblog.onrender.com](https://allinoneblog.onrender.com)
+- **Swagger UI (OpenAPI)**: [https://allinoneblog.onrender.com/apidocs/](https://allinoneblog.onrender.com/apidocs/)
+- **MCP Server Endpoint**: `https://allinoneblog.onrender.com/mcp`
+- **RSS Feed**: [https://allin-one-blog.vercel.app/rss.xml](https://allin-one-blog.vercel.app/rss.xml)
+- **Sitemap**: [https://allin-one-blog.vercel.app/sitemap.xml](https://allin-one-blog.vercel.app/sitemap.xml)
 
 ---
 
-## 🚀 Tính năng nổi bật
+## Tính năng nổi bật
 
-- **Portfolio & Hồ sơ chuyên nghiệp**: Giới thiệu bản thân, bộ kỹ năng, timeline quá trình học tập & làm việc, mục tiêu nghề nghiệp DevOps Engineer.
-- **Trang Chứng chỉ (Certifications)**: Trưng bày chứng chỉ uy tín (CKA - Certified Kubernetes Administrator, DEVOPS EDU, Google Coursera) kèm tính năng xem phóng to và liên kết xác thực online chính thức.
-- **Blog & Chuỗi bài viết (Series)**: Soạn thảo Markdown, ước tính thời gian đọc, mục lục tự động (TOC), chế độ đọc tập trung (Reader Mode) và chuyển đổi ngôn ngữ (VI/EN).
-- **Tương tác xã hội & Bình luận Facebook-style**:
-  - Tương tác thả tim, chia sẻ đa nền tảng (Facebook, X, LinkedIn, Telegram, Copy Link).
-  - Bình luận đa cấp (Nested Replies) lồng nhau như Facebook kèm chức năng tag `@username`.
-  - Hỗ trợ tải ảnh trực tiếp từ máy lên Cloudinary trong bình luận.
-- **Thư viện cá nhân (My Library)**: Lưu bài viết yêu thích (Bookmarks), xem lịch sử đã đọc (Reading History) và danh sách bài viết đã thích (Liked Posts).
-- **Quản trị đa phương tiện & Album ảnh**: Quản lý video, album hình ảnh sự kiện, tích hợp watermark ảnh.
+- **Portfolio & Hồ sơ chuyên nghiệp**: Giới thiệu bản thân, kỹ năng kỹ thuật, timeline học tập & làm việc, hỗ trợ nội dung song ngữ (VI/EN) cho Profile, Projects, Posts, Series, Albums và Videos.
+- **Trang Chứng chỉ (Certifications)**: Trưng bày chứng chỉ (CKA, DEVOPS EDU, Google Coursera) kèm xem phóng to, liên kết xác thực online và tải/xem PDF.
+- **Blog & Chuỗi bài viết (Series)**: Trình soạn thảo Notion-like WYSIWYG (Tiptap) + Markdown split-screen, ước tính thời gian đọc, mục lục tự động (TOC), chế độ đọc tập trung, nút Copy for LLM và SEO (OpenGraph, JSON-LD, RSS, Sitemap).
+- **Tương tác xã hội & Bình luận**:
+  - Biểu cảm bài viết (SVG custom), chia sẻ đa nền tảng (Facebook, X, LinkedIn, Telegram, Copy Link).
+  - Bình luận đa cấp (Nested Replies) kèm tải ảnh lên Cloudinary.
+- **Thư viện cá nhân (My Library)**: Lưu bài viết yêu thích (Bookmarks), lịch sử đã đọc (Reading History) và bài viết đã thích (Liked Posts).
+- **Quản trị đa phương tiện & Album ảnh**: Quản lý video, album hình ảnh sự kiện, tích hợp Cloudinary (ảnh & PDF `resource_type="raw"`) và watermark tùy chọn.
+- **MCP Server (72 tools)**: Hỗ trợ token theo từng tài khoản (`mcp_...`), phân quyền RBAC đồng bộ với Admin Workspace, upload media (Base64 lên Cloudinary), CRUD đầy đủ cho nội dung, tin nhắn và người dùng.
 - **Hệ thống Quản trị Toàn diện (Admin Workspace)**:
-  - **Phân trang phổ quát (Universal Pagination)**: Tùy chỉnh số lượng dòng (rows per page: 5, 10, 20, 50) và phân trang mượt mà trên tất cả 9 phân hệ quản trị (Users, Posts, Series, Videos, Albums, Media, Projects, Messages, Audit Logs).
-  - **Quản lý Thành viên & Phân quyền**: Đổi vai trò Admin/User, khóa/mở khóa tài khoản, giám sát trạng thái trực tuyến (Realtime Online Presence với Socket.IO).
-  - **Reset Mật khẩu User cho Admin**: Tự động sinh mật khẩu ngẫu nhiên an toàn, sao chép nhanh, thu hồi phiên đăng nhập tức thì trên mọi thiết bị qua cơ chế `token_version`.
-  - **Bảo vệ L7 Anti-DDoS & Rate Limiting**: Nhận diện IP thực qua `ProxyFix`, rate limit thông minh theo `user_id` và IP, phản hồi chuẩn kèm `Retry-After` và ghi nhật ký Audit Log.
-  - **Tab Ẩn Bí Mật (Secret 28-Day Cycle Tracker)**: Vô hình trên thanh menu, mở bằng phím tắt `Ctrl + Shift + H`, bảo vệ bằng mã PIN độc lập, đồng hồ tròn 28 ngày trực quan hóa 4 giai đoạn sinh học và gợi ý chăm sóc tâm lý cho người yêu.
+  - **Phân trang phổ quát (Universal Pagination)**: Tùy chỉnh số dòng hiển thị trên toàn bộ các tab quản trị.
+  - **Quản lý Thành viên & Phân quyền chi tiết**: Tạo user, phân quyền theo từng tab (`permissions_json`), xóa mềm (`is_deleted`), khóa/mở khóa tài khoản, reset mật khẩu kèm thu hồi phiên qua `token_version`, theo dõi online realtime (Socket.IO).
+  - **Tin nhắn liên hệ 2 chiều**: Hỗ trợ đính kèm ảnh/file qua Cloudinary cho cả User và Admin, ghi chú nội bộ và trạng thái hội thoại.
+  - **Bảo vệ L7 Anti-DDoS & Rate Limiting**: Nhận diện IP thực qua `ProxyFix`, rate limit theo `user_id`/IP, phản hồi `Retry-After` và ghi Audit Log.
 - **Bảo mật & Tối ưu hóa**:
-  - JWT Authentication & RBAC (Role-Based Access Control).
-  - Chống XSS (Bleach sanitization), Rate Limiting (Flask-Limiter), CSRF protection.
-  - Tối ưu bộ nhớ đệm tăng view thông minh chống đếm trùng khi tải trang.
+  - JWT Authentication, tự động đăng xuất & chuyển hướng `/login` khi token hết hạn (`401`).
+  - Mã hóa Base64 nội dung bài viết khi gửi `POST`/`PUT` để tránh Cloudflare WAF chặn nhầm bài kỹ thuật.
+  - Chống XSS (Bleach / DOMPurify), CSRF protection, bộ nhớ đệm tăng view chống đếm trùng.
 
 ---
 
-## 🛠️ Công nghệ sử dụng
+## Công nghệ sử dụng
 
-- **Frontend**: React 19, Vite 8, Tailwind CSS v4, Lucide Icons, Axios, React Router v7.
-- **Backend**: Python 3.11, Flask, SQLAlchemy ORM, Flask-JWT-Extended, Flask-Limiter, Pillow, Bleach.
-- **Cloud & Storage**: Cloudinary (Image & PDF storage).
-- **Cơ sở dữ liệu**: SQLite / PostgreSQL ready.
-
----
-
-## 🌿 Cấu trúc nhánh Git (Branch Strategy)
-
-- **`main`**: Nhánh chính, tài liệu dự án và thông tin tổng quan.
-- **`develop`**: Nhánh phát triển chính chứa toàn bộ mã nguồn Frontend, Backend và tài liệu kỹ thuật chi tiết.
-
-Để xem toàn bộ mã nguồn dự án, vui lòng chuyển sang nhánh **`develop`**:
-```bash
-git checkout develop
-```
+- **Frontend**: React 19, Vite 8, Tailwind CSS v4, Tiptap, Lucide Icons, Axios, React Router v7, Vercel.
+- **Backend**: Python 3.11, Flask, Gunicorn (`gthread`), Flask-SocketIO, SQLAlchemy ORM, Flask-JWT-Extended, Flask-Limiter, Flasgger (Swagger), Pillow, Bleach, Render.
+- **Cloud & Storage**: Cloudinary (Image, File & PDF storage).
+- **Cơ sở dữ liệu**: Neon PostgreSQL (Production) / SQLite (Local).
 
 ---
 
-## 💻 Hướng dẫn chạy thử dự án (Local Development)
+## Cấu trúc nhánh Git (Branch Strategy)
 
-Vui lòng checkout sang nhánh `develop` để xem chi tiết mã nguồn và cài đặt:
+- **`main`**: Nhánh production (Vercel và Render tự động deploy từ nhánh này).
+- **`feat/terminal-ui` / `develop`**: Nhánh phát triển giao diện Terminal UI và tính năng mới.
+
+---
+
+## Hướng dẫn chạy thử dự án (Local Development)
 
 ```bash
-# 1. Chuyển sang nhánh develop
-git checkout develop
-
-# 2. Khởi chạy Backend (Flask)
+# 1. Khởi chạy Backend (Flask)
 cd backend
 python -m venv venv
 .\venv\Scripts\activate
 pip install -r requirements.txt
-python seed.py
-python app.py
+python run.py
 
-# 3. Khởi chạy Frontend (Vite)
+# 2. Khởi chạy Frontend (Vite)
 cd ../frontend
 npm install
 npm run dev
@@ -73,9 +70,10 @@ npm run dev
 
 ---
 
-## 👤 Tác giả
+## Tác giả
 
 **Đỗ Trí Kiên**  
-*DevOps Engineer \| Cloud & Infrastructure Specialist*  
+*DevOps Engineer | Cloud & Infrastructure Specialist*  
+- **Website**: [https://allin-one-blog.vercel.app](https://allin-one-blog.vercel.app)  
 - **GitHub**: [@gk12355a](https://github.com/gk12355a)  
 - **Email**: kiendotri@gmail.com
