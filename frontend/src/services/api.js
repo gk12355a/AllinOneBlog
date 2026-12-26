@@ -29,9 +29,17 @@ api.interceptors.response.use(
   (response) => response.data,
   (error) => {
     if (error.response?.status === 401) {
-      // Hết hạn hoặc sai token -> Xóa token
+      const hadToken = Boolean(localStorage.getItem('token'));
+      const reqUrl = error.config?.url || '';
+      const isAuthEndpoint = reqUrl.includes('/auth/login') || reqUrl.includes('/auth/register');
+
+      // Hết hạn hoặc sai token -> Xóa token & báo cho AppContext đăng xuất
       localStorage.removeItem('token');
       localStorage.removeItem('user');
+
+      if (hadToken && !isAuthEndpoint) {
+        window.dispatchEvent(new CustomEvent('auth:expired'));
+      }
     }
     return Promise.reject(error.response?.data || error.message);
   }

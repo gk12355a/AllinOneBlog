@@ -60,7 +60,12 @@ export const AppProvider = ({ children }) => {
 
   // 3. User Authentication State
   const [user, setUser] = useState(() => {
+    const token = localStorage.getItem('token');
     const saved = localStorage.getItem('user');
+    if (!token) {
+      if (saved) localStorage.removeItem('user');
+      return null;
+    }
     return saved ? JSON.parse(saved) : null;
   });
 
@@ -88,6 +93,34 @@ export const AppProvider = ({ children }) => {
     setUser(null);
     disconnectSocket();
   };
+
+  // Tự động đăng xuất & chuyển về /login khi API trả về 401 (token hết hạn)
+  useEffect(() => {
+    const handleAuthExpired = () => {
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      setUser(null);
+      disconnectSocket();
+      setToast({
+        message: lang === 'en'
+          ? 'Session expired. Please sign in again.'
+          : 'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.',
+        type: 'error',
+      });
+      setTimeout(() => setToast(null), 3500);
+
+      const path = window.location.pathname || '';
+      const isProtected = ['/admin', '/settings', '/inbox', '/messages', '/library'].some(
+        (prefix) => path.startsWith(prefix)
+      );
+      if (isProtected && path !== '/login') {
+        window.location.href = '/login';
+      }
+    };
+
+    window.addEventListener('auth:expired', handleAuthExpired);
+    return () => window.removeEventListener('auth:expired', handleAuthExpired);
+  }, [lang]);
 
   const updateUserData = (updatedUser) => {
     const merged = { ...user, ...updatedUser };
