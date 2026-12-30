@@ -512,9 +512,9 @@ def tool_list_posts(args: dict, user: User):
         )
 
     if sort_by == "views":
-        query = query.order_by(Post.views.desc(), Post.created_at.desc())
+        query = query.order_by(Post.is_pinned.desc(), Post.pinned_at.desc(), Post.views.desc(), Post.created_at.desc())
     else:
-        query = query.order_by(Post.created_at.desc())
+        query = query.order_by(Post.is_pinned.desc(), Post.pinned_at.desc(), Post.created_at.desc())
 
     return [p.to_dict(include_content=False) for p in query.limit(limit).all()]
 
@@ -1394,6 +1394,7 @@ def tool_get_blog_stats(args: dict, user: User):
             "content_type": {"type": "string", "enum": ["markdown", "richtext"], "default": "markdown"},
             "cover_image": {"type": "string"},
             "status": {"type": "string", "enum": ["draft", "published"], "default": "draft"},
+            "is_pinned": {"type": "boolean", "default": False},
             "visibility": {"type": "string", "enum": list(VALID_VISIBILITIES), "default": "public"},
             "author_id": {"type": "integer"},
             "tags": {"description": "Chuỗi phân tách dấu phẩy hoặc mảng tags"},
@@ -1442,6 +1443,7 @@ def tool_create_post(args: dict, user: User):
     if args.get("series_id") is not None:
         series_id = _require_entity(Series, args["series_id"], "series").id
 
+    is_pinned = bool(args.get("is_pinned", False))
     slug = _unique_slug(Post, (args.get("slug") or "").strip() or title, fallback="post")
     post = Post(
         author_id=author_id,
@@ -1455,6 +1457,8 @@ def tool_create_post(args: dict, user: User):
         content_type=content_type,
         cover_image=str(args.get("cover_image") or "").strip(),
         status=status,
+        is_pinned=is_pinned,
+        pinned_at=datetime.utcnow() if is_pinned else None,
         visibility=visibility,
         tags=_normalize_csv_or_list(args.get("tags")),
         lang=str(args.get("lang") or "vi").strip() or "vi",
@@ -1505,6 +1509,7 @@ def tool_create_post(args: dict, user: User):
             "content_type": {"type": "string", "enum": ["markdown", "richtext"]},
             "cover_image": {"type": "string"},
             "status": {"type": "string", "enum": ["draft", "published"]},
+            "is_pinned": {"type": "boolean"},
             "visibility": {"type": "string", "enum": list(VALID_VISIBILITIES)},
             "author_id": {"type": "integer"},
             "tags": {},
@@ -1562,6 +1567,14 @@ def tool_update_post(args: dict, user: User):
         if post.status != "published" and new_status == "published":
             post.published_at = datetime.utcnow()
         post.status = new_status
+
+    if "is_pinned" in args and args["is_pinned"] is not None:
+        new_pinned = bool(args["is_pinned"])
+        if new_pinned and not post.is_pinned:
+            post.pinned_at = datetime.utcnow()
+        elif not new_pinned:
+            post.pinned_at = None
+        post.is_pinned = new_pinned
 
     if "visibility" in args and args["visibility"] is not None:
         new_vis = str(args["visibility"]).strip()

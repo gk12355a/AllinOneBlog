@@ -1,6 +1,6 @@
 ﻿import React, { useState, useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { BookOpen, Clock, Tag, Eye, Search, Sparkles, Calendar, ChevronDown, ChevronUp, ArrowRight } from 'lucide-react';
+import { BookOpen, Clock, Tag, Eye, Search, Sparkles, Calendar, ChevronDown, ChevronUp, ArrowRight, Pin } from 'lucide-react';
 import api from '../../services/api';
 import { useApp } from '../../contexts/AppContext';
 import useSEO from '../../hooks/useSEO';
@@ -351,8 +351,8 @@ export default function BlogList() {
                     <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 dark:bg-[#9ece6a]" />
                   </div>
                   <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-amber-50 dark:bg-[#1a1b26] border border-amber-300 dark:border-[#e0af68]/60 text-amber-700 dark:text-[#e0af68] font-bold text-[11px] shrink-0">
-                    <Sparkles className="w-3 h-3" />
-                    <span>{t('blog.featured_badge')}</span>
+                    {featuredPost.is_pinned ? <Pin className="w-3 h-3" /> : <Sparkles className="w-3 h-3" />}
+                    <span>{featuredPost.is_pinned ? (lang === 'en' ? 'PINNED' : 'Đã ghim') : t('blog.featured_badge')}</span>
                   </span>
                   <span className="hidden sm:inline text-zinc-600 dark:text-[#828bb8] truncate">
                     ~/posts/{featuredPost.slug}.md
@@ -437,9 +437,17 @@ export default function BlogList() {
                   <span className="text-emerald-700 dark:text-[#9ece6a] truncate">
                     -rw-r--r-- {post.created_at ? formatDate(post.created_at) : ''}
                   </span>
-                  <span className="px-1.5 py-0.5 rounded-sm bg-zinc-900 dark:bg-[#1a1b26] border border-zinc-700 dark:border-[#292e42] text-amber-300 dark:text-[#e0af68] text-[10px] font-bold uppercase tracking-wider shrink-0">
-                    {post.lang}
-                  </span>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    {post.is_pinned && (
+                      <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-sm bg-amber-50 dark:bg-[#1a1b26] border border-amber-300 dark:border-[#e0af68]/60 text-amber-700 dark:text-[#e0af68] text-[10px] font-bold uppercase shrink-0">
+                        <Pin className="w-2.5 h-2.5" />
+                        <span>{lang === 'en' ? 'PINNED' : 'Đã ghim'}</span>
+                      </span>
+                    )}
+                    <span className="px-1.5 py-0.5 rounded-sm bg-zinc-900 dark:bg-[#1a1b26] border border-zinc-700 dark:border-[#292e42] text-amber-300 dark:text-[#e0af68] text-[10px] font-bold uppercase tracking-wider shrink-0">
+                      {post.lang}
+                    </span>
+                  </div>
                 </div>
 
                 {/* Card Thumbnail */}

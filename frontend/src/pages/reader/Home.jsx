@@ -1,6 +1,6 @@
 ﻿import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Download, Mail, ExternalLink, Sparkles, Briefcase, Code, Terminal, CheckCircle2, Lock, LogIn } from 'lucide-react';
+import { ArrowRight, Download, Mail, ExternalLink, Sparkles, Briefcase, Code, Terminal, CheckCircle2, Lock, LogIn, Pin } from 'lucide-react';
 import { GithubIcon } from '../../components/SocialIcons';
 import api from '../../services/api';
 import { useApp } from '../../contexts/AppContext';
@@ -469,9 +469,17 @@ export default function Home() {
                 to={`/blog/${post.slug}`}
                 className="group rounded overflow-hidden bg-white dark:bg-[#24283b] border border-zinc-300 dark:border-[#292e42] hover:border-blue-600 dark:hover:border-[#7aa2f7] transition-colors flex flex-col"
               >
-                <div className="px-3.5 py-2 bg-zinc-100 dark:bg-[#1e202f] border-b border-zinc-300 dark:border-[#292e42] flex items-center justify-between text-[11px]">
-                  <span className="text-emerald-700 dark:text-[#9ece6a]">-rw-r--r--</span>
-                  <span className="text-blue-700 dark:text-[#7aa2f7] font-semibold">
+                <div className="px-3.5 py-2 bg-zinc-100 dark:bg-[#1e202f] border-b border-zinc-300 dark:border-[#292e42] flex items-center justify-between gap-2 text-[11px]">
+                  <div className="flex items-center gap-1.5 min-w-0">
+                    <span className="text-emerald-700 dark:text-[#9ece6a]">-rw-r--r--</span>
+                    {post.is_pinned && (
+                      <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-sm bg-amber-50 dark:bg-[#1a1b26] border border-amber-300 dark:border-[#e0af68]/60 text-amber-700 dark:text-[#e0af68] text-[10px] font-bold uppercase shrink-0">
+                        <Pin className="w-2.5 h-2.5" />
+                        <span>{lang === 'en' ? 'PINNED' : 'Đã ghim'}</span>
+                      </span>
+                    )}
+                  </div>
+                  <span className="text-blue-700 dark:text-[#7aa2f7] font-semibold shrink-0">
                     {post.reading_time} {t('blog.reading_time')}
                   </span>
                 </div>

@@ -309,6 +309,8 @@ class Post(db.Model):
     status = db.Column(
         db.String(20), default="draft", index=True
     )  # "draft" | "published"
+    is_pinned = db.Column(db.Boolean, default=False, nullable=False)
+    pinned_at = db.Column(db.DateTime, nullable=True)
     visibility = db.Column(
         db.String(20), default="public", index=True
     )  # "public" | "logged_in" | "role" | "custom" | "unlisted"
@@ -407,6 +409,8 @@ class Post(db.Model):
             "cover_image": self.cover_image,
             "thumbnail": self.cover_image,
             "status": self.status,
+            "is_pinned": bool(self.is_pinned),
+            "pinned_at": format_datetime_utc7(self.pinned_at),
             "visibility": self.visibility or "public",
             "tags": tags_list,
             "views": self.views,

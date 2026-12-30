@@ -107,9 +107,9 @@ def get_posts():
         query = query.filter(Post.tags.ilike(f"%{tag}%"))
 
     if sort_by in ("views", "popular", "most_viewed"):
-        query = query.order_by(Post.views.desc(), Post.created_at.desc())
+        query = query.order_by(Post.is_pinned.desc(), Post.pinned_at.desc(), Post.views.desc(), Post.created_at.desc())
     else:
-        query = query.order_by(Post.created_at.desc())
+        query = query.order_by(Post.is_pinned.desc(), Post.pinned_at.desc(), Post.created_at.desc())
 
     pagination = query.paginate(page=page, per_page=limit, error_out=False)
     
@@ -337,7 +337,7 @@ def get_tags():
 @posts_bp.route("/admin/posts", methods=["GET"])
 @admin_required()
 def get_admin_posts():
-    posts = Post.query.order_by(Post.created_at.desc()).all()
+    posts = Post.query.order_by(Post.is_pinned.desc(), Post.pinned_at.desc(), Post.created_at.desc()).all()
     return api_response(success=True, data=[p.to_dict(include_content=True, include_access=True) for p in posts])
 
 @posts_bp.route("/admin/posts/<int:post_id>", methods=["GET"])
@@ -391,6 +391,8 @@ def create_post():
 
     status = data.get("status", "draft")
     published_at = datetime.utcnow() if status == "published" else None
+    is_pinned = bool(data.get("is_pinned", False))
+    pinned_at = datetime.utcnow() if is_pinned else None
     visibility = data.get("visibility", "public")
     if visibility not in ("public", "logged_in", "role", "custom", "unlisted"):
         visibility = "public"
@@ -418,6 +420,8 @@ def create_post():
         content_type=content_type,
         cover_image=data.get("cover_image", "").strip(),
         status=status,
+        is_pinned=is_pinned,
+        pinned_at=pinned_at,
         visibility=visibility,
         tags=",".join([t.strip() for t in data.get("tags", [])]) if isinstance(data.get("tags"), list) else data.get("tags", "").strip(),
         lang=data.get("lang", "vi"),
@@ -511,6 +515,13 @@ def update_post(post_id: int):
         if post.status != "published" and data["status"] == "published":
             post.published_at = datetime.utcnow()
         post.status = data["status"]
+    if "is_pinned" in data:
+        new_pinned = bool(data["is_pinned"])
+        if new_pinned and not post.is_pinned:
+            post.pinned_at = datetime.utcnow()
+        elif not new_pinned:
+            post.pinned_at = None
+        post.is_pinned = new_pinned
     if "tags" in data:
         post.tags = ",".join([t.strip() for t in data["tags"]]) if isinstance(data["tags"], list) else data["tags"].strip()
     if "lang" in data or "language" in data:
@@ -628,6 +639,48 @@ def delete_post(post_id: int):
     db.session.delete(post)
     db.session.commit()
     return api_response(success=True, message="Post deleted successfully.")
+
+
+@posts_bp.route("/admin/posts/<int:post_id>/pin", methods=["POST"])
+@admin_required()
+def toggle_pin_post(post_id: int):
+    admin_id = int(get_jwt_identity())
+    admin_user = User.query.get(admin_id)
+    post = Post.query.get(post_id)
+    if not post:
+        return api_response(success=False, message="Post not found.", status_code=404)
+
+    data = request.get_json(silent=True) or {}
+    if "is_pinned" in data:
+        new_pinned = bool(data["is_pinned"])
+    else:
+        new_pinned = not bool(post.is_pinned)
+
+    if new_pinned and not post.is_pinned:
+        post.pinned_at = datetime.utcnow()
+    elif not new_pinned:
+        post.pinned_at = None
+    post.is_pinned = new_pinned
+    db.session.commit()
+
+    AuditService.log(
+        action="Ghim bài viết" if new_pinned else "Bỏ ghim bài viết",
+        feature="Quản lý bài viết",
+        status="success",
+        user_id=admin_id,
+        username=admin_user.username if admin_user else "Admin",
+        target_type="post",
+        target_id=str(post.id),
+        target_name=post.title,
+        details={"is_pinned": new_pinned},
+        commit=True,
+    )
+
+    return api_response(
+        success=True,
+        data=post.to_dict(include_content=True, include_access=True),
+        message="Post pinned successfully." if new_pinned else "Post unpinned successfully.",
+    )
 
 
 @posts_bp.route("/admin/posts/<int:post_id>/create-translation", methods=["POST"])

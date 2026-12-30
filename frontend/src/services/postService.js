@@ -38,6 +38,8 @@ export const postService = {
   createPost: (data) => api.post('/admin/posts', encodePostPayload(data)),
   updatePost: (id, data) => api.put(`/admin/posts/${id}`, encodePostPayload(data)),
   deletePost: (id) => api.delete(`/admin/posts/${id}`),
+  togglePinPost: (id, isPinned) =>
+    api.post(`/admin/posts/${id}/pin`, isPinned !== undefined ? { is_pinned: isPinned } : {}),
   createPostTranslation: (postId, targetLanguage) =>
     api.post(`/admin/posts/${postId}/create-translation`, targetLanguage ? { target_language: targetLanguage } : {}),
   // Comment APIs

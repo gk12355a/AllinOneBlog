@@ -2,7 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import {
   Eye, Edit3, Trash2, Upload, Loader2, X, Image as ImageIcon,
   Layers, Lock, Globe, Users, ShieldAlert, UserCheck, AlertTriangle,
-  UserX, Search, Plus, Calendar, Clock
+  UserX, Search, Plus, Calendar, Clock, Pin
 } from 'lucide-react';
 import { postApi, mediaApi, seriesApi } from '../../../services/api';
 import userService from '../../../services/userService';
@@ -48,6 +48,7 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
     tags: 'python, web',
     series_id: '',
     order_index: 0,
+    is_pinned: false,
     author_id: '',
     translation_group_id: ''
   };
@@ -133,6 +134,7 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
       tags: Array.isArray(post.tags) ? post.tags.join(', ') : (post.tags || ''),
       series_id: post.series_id || '',
       order_index: post.order_index || 0,
+      is_pinned: Boolean(post.is_pinned),
       author_id: post.author_id ? String(post.author_id) : (post.author?.id ? String(post.author.id) : ''),
       translation_group_id: post.translation_group_id || ''
     });
@@ -160,6 +162,7 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
             excluded_user_ids: exUids.length > 0 ? exUids : prev.excluded_user_ids,
             series_id: data.series_id || prev.series_id,
             order_index: data.order_index ?? prev.order_index,
+            is_pinned: data.is_pinned !== undefined ? Boolean(data.is_pinned) : prev.is_pinned,
             author_id: data.author_id ? String(data.author_id) : prev.author_id,
             tags: Array.isArray(data.tags) ? data.tags.join(', ') : (data.tags || prev.tags),
             translation_group_id: data.translation_group_id ?? prev.translation_group_id
@@ -269,6 +272,16 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
       if (onPostsUpdated) onPostsUpdated();
     } catch (err) {
       alert('Error deleting post');
+    }
+  };
+
+  const handleTogglePin = async (post, e) => {
+    if (e) e.stopPropagation();
+    try {
+      await postApi.togglePinPost(post.id, !post.is_pinned);
+      if (onPostsUpdated) onPostsUpdated();
+    } catch (err) {
+      alert(err.response?.data?.message || err?.message || (lang === 'en' ? 'Error updating pin status' : 'Lỗi khi cập nhật trạng thái ghim'));
     }
   };
 
@@ -405,6 +418,13 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                         {post.status === 'published' ? t('admin.published') : t('admin.draft')}
                       </span>
 
+                      {post.is_pinned && (
+                        <span className="px-2 py-0.5 rounded-sm text-[10px] font-bold uppercase bg-amber-50 text-amber-700 border border-amber-300 dark:bg-[#e0af68]/15 dark:text-[#e0af68] dark:border-[#e0af68]/40 flex items-center gap-1">
+                          <Pin className="w-2.5 h-2.5" />
+                          <span>{lang === 'en' ? 'PINNED' : 'Đã ghim'}</span>
+                        </span>
+                      )}
+
                       {/* Visibility Badges */}
                       {post.visibility === 'public' && (
                         <span className="px-2 py-0.5 rounded-sm text-[10px] font-semibold bg-blue-50 text-blue-700 border border-blue-300 dark:bg-[#7aa2f7]/15 dark:text-[#7aa2f7] dark:border-[#7aa2f7]/40 flex items-center gap-1">
@@ -468,6 +488,17 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                       <span className="hidden md:inline">{t('admin.preview')}</span>
                     </button>
                   )}
+                  <button
+                    onClick={(e) => handleTogglePin(post, e)}
+                    title={post.is_pinned ? (lang === 'en' ? 'Unpin post' : 'Bỏ ghim bài viết') : (lang === 'en' ? 'Pin post' : 'Ghim bài viết')}
+                    className={`p-1.5 rounded border transition-colors ${
+                      post.is_pinned
+                        ? 'border-amber-400 dark:border-[#e0af68]/60 bg-amber-50 dark:bg-[#e0af68]/15 text-amber-700 dark:text-[#e0af68]'
+                        : 'border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1a1b26] hover:border-amber-400 dark:hover:border-[#e0af68]/60 text-zinc-500 dark:text-[#828bb8]'
+                    }`}
+                  >
+                    <Pin className="w-3.5 h-3.5" />
+                  </button>
                   <button
                     onClick={() => handleOpenEditModal(post)}
                     className="px-2.5 py-1.5 rounded text-xs font-semibold text-blue-600 dark:text-[#7aa2f7] hover:bg-blue-50 dark:hover:bg-[#7aa2f7]/15 border border-blue-300 dark:border-[#7aa2f7]/40 transition-colors flex items-center gap-1"
@@ -615,6 +646,17 @@ export default function PostsTab({ posts = [], onPostsUpdated }) {
                   />
                 </div>
               </div>
+
+              <label className="inline-flex items-center gap-2 text-xs font-semibold text-zinc-800 dark:text-[#c0caf5] cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  checked={Boolean(newPost.is_pinned)}
+                  onChange={(e) => setNewPost({ ...newPost, is_pinned: e.target.checked })}
+                  className="rounded-sm border-zinc-300 dark:border-[#292e42] accent-amber-600 dark:accent-[#e0af68]"
+                />
+                <Pin className="w-3.5 h-3.5 text-amber-600 dark:text-[#e0af68]" />
+                <span>{lang === 'en' ? 'Pin this post to top' : 'Ghim bài viết lên đầu'}</span>
+              </label>
 
               {editingPostId && (
                 <div className="p-3 rounded border border-zinc-300 dark:border-[#292e42] bg-zinc-50 dark:bg-[#1e202f] space-y-2.5">

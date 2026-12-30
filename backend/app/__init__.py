@@ -182,6 +182,8 @@ def create_app(config_class=Config):
                         ("title_en", "ALTER TABLE posts ADD COLUMN title_en VARCHAR(255) DEFAULT ''"),
                         ("excerpt_en", "ALTER TABLE posts ADD COLUMN excerpt_en TEXT DEFAULT ''"),
                         ("content_en", "ALTER TABLE posts ADD COLUMN content_en TEXT DEFAULT ''"),
+                        ("is_pinned", "ALTER TABLE posts ADD COLUMN is_pinned BOOLEAN DEFAULT FALSE NOT NULL"),
+                        ("pinned_at", "ALTER TABLE posts ADD COLUMN pinned_at TIMESTAMP"),
                     ],
                     "profile": [
                         ("headline_en", "ALTER TABLE profile ADD COLUMN headline_en VARCHAR(200) DEFAULT ''"),
